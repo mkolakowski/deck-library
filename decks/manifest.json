@@ -574,5 +574,41 @@
     ],
     "added": "2026-11-27",
     "updated": "2026-11-27"
+  },
+  {
+    "id": "gisa-s-ghoul-factory",
+    "title": "Gisa's Ghoul Factory",
+    "format": "Commander",
+    "pitch": "Mono-black aristocrats: Ghoulcaller Gisa sacrifices big creatures for one zombie per point of power, and Blood Artist-style drains turn every death into damage.",
+    "file": "gisa-s-ghoul-factory.dck",
+    "colors": "B",
+    "power": 3,
+    "face": {
+      "set": "C14",
+      "num": "23"
+    },
+    "tags": [
+      "mytodayforever"
+    ],
+    "added": "2026-11-28",
+    "updated": "2026-11-28"
+  },
+  {
+    "id": "gisa-s-graveyard-shift",
+    "title": "Gisa's Graveyard Shift",
+    "format": "Modern",
+    "pitch": "Mono-black zombie aristocrats in Gisa's style: cheap recursive zombies grow Champion of the Perished, then get sacrificed for cards and Blood Artist drains while Gisa, Glorious Resurrector steals whatever the opponent loses.",
+    "file": "gisa-s-graveyard-shift.dck",
+    "colors": "B",
+    "power": 2,
+    "face": {
+      "set": "MID",
+      "num": "314"
+    },
+    "tags": [
+      "mytodayforever"
+    ],
+    "added": "2026-11-28",
+    "updated": "2026-11-28"
   }
 ]

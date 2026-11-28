@@ -1,0 +1,79 @@
+{
+ "rating": {
+  "verdict": "A solid upper-casual aristocrats deck. Gisa turns every big body into a pile of zombies, and the drain effects close games without needing to attack. It folds to graveyard hate and to fast combo tables.",
+  "strengths": [
+   "Gisa makes a lot of zombies from one creature: Grave Titan alone becomes six",
+   "Blood Artist, Zulaport Cutthroat, Syr Konrad and Bastion of Remembrance drain the whole table as things die",
+   "Plenty of recursion (Animate Dead, Victimize, Sheoldred) to rebuild after a board wipe"
+  ],
+  "weaknesses": [
+   "Gisa needs a turn to lose summoning sickness before she can tap",
+   "Graveyard exile (Rest in Peace, Leyline of the Void) shuts down the recursion half of the deck",
+   "Mono-black has few answers to enchantments and artifacts"
+  ],
+  "bracket": 2,
+  "rated": "2026-11-28"
+ },
+ "wins": "Sacrifice creatures to Gisa for zombie armies, let Blood Artist-style triggers drain everyone with each death, then swing with the horde or finish with Gray Merchant.",
+ "plan": [
+  [
+   "Turns 1–3",
+   "Ramp with Arcane Signet or Mind Stone and set up a sacrifice outlet (Viscera Seer, Carrion Feeder) and a drain payoff (Blood Artist, Zulaport Cutthroat)."
+  ],
+  [
+   "Turns 4–5",
+   "Cast Ghoulcaller Gisa. Next turn, start feeding her: each creature you sacrifice becomes 2/2 zombies equal to its power."
+  ],
+  [
+   "Turns 6+",
+   "Land a big body (Grave Titan, Lord of the Pit, Massacre Wurm) and cash it in for a huge army. Grave Pact makes opponents lose a creature every time."
+  ],
+  [
+   "Win",
+   "Gray Merchant of Asphodel, a big sacrifice turn with drains out, or an overwhelming zombie attack through Rogue's Passage."
+  ]
+ ],
+ "keys": [
+  [
+   "Ghoulcaller Gisa",
+   "{B}, tap, sacrifice another creature: create 2/2 zombies equal to its power. The whole deck feeds her."
+  ],
+  [
+   "Phyrexian Dreadnought",
+   "A 12/12 for one mana. With its sacrifice trigger on the stack, sacrifice it to Gisa for twelve zombies."
+  ],
+  [
+   "Geralf's Messenger",
+   "Undying: sacrifice it for three zombies, it returns as a 4/3 and drains 2 again, then sacrifice it for four more."
+  ],
+  [
+   "Puppeteer Clique",
+   "Steals a creature from an opponent's graveyard for the turn; sacrifice it to Gisa before it gets exiled."
+  ],
+  [
+   "Blood Artist",
+   "Every creature death drains a player for 1. With a big Gisa turn it adds up fast."
+  ],
+  [
+   "Grave Pact",
+   "Each time one of your creatures dies, every opponent sacrifices a creature."
+  ],
+  [
+   "Supernatural Stamina",
+   "+2/+0 means two more zombies from Gisa, and the creature comes right back."
+  ],
+  [
+   "Skullclamp",
+   "On a 2/2 zombie it is +1/-1: sacrifice the zombie to draw two cards."
+  ]
+ ],
+ "tips": [
+  "Gisa taps to activate, so she works once per turn and not the turn she arrives. Protect her: she is the engine.",
+  "Sacrificing in response to removal still gets you the zombies.",
+  "Lord of the Pit demands a sacrifice each upkeep: feed it a zombie token, or sacrifice the Lord itself to Gisa for seven zombies.",
+  "Skirsdag High Priest's 5/5 demon becomes five zombies with Gisa.",
+  "Phyrexian Tower and Ashnod's Altar turn your sacrifices into mana for a big turn.",
+  "Toxic Deluge kills your own board too: cast it when you are behind, or after Gisa has turned your best creatures into zombies you can sacrifice first."
+ ],
+ "mulligan": "Keep 3–4 lands with a mana rock or a cheap sacrifice outlet. Gisa is always available from the command zone, so you don't need her in hand."
+}

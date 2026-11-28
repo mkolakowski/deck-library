@@ -1,0 +1,87 @@
+{
+ "rating": {
+  "verdict": "A fun, casual Modern aristocrats deck in Gisa's style (Ghoulcaller Gisa herself isn't Modern legal). It beats slower midrange and casual decks, but is too fragile for the top of the format.",
+  "strengths": [
+   "Cheap zombies that come back from the graveyard (Gravecrawler, Bloodghast) make the deck hard to grind out",
+   "Champion of the Perished grows quickly from every new zombie",
+   "Blood Artist and Zulaport Cutthroat turn every chump block and sacrifice into reach"
+  ],
+  "weaknesses": [
+   "Graveyard hate and sweepers hit it hard",
+   "Small creatures struggle against big blockers",
+   "No way to interact with spells on the stack"
+  ],
+  "rated": "2026-11-28"
+ },
+ "wins": "Flood the board with cheap zombies, grow Champion of the Perished, then sacrifice the horde for cards while Blood Artist and Zulaport Cutthroat drain the opponent out.",
+ "plan": [
+  [
+   "Turn 1",
+   "Champion of the Perished, Cryptbreaker or Gravecrawler."
+  ],
+  [
+   "Turns 2–3",
+   "Blood Artist or Zulaport Cutthroat, plus more zombies. Viscera Seer gives you a free sacrifice outlet."
+  ],
+  [
+   "Turn 4",
+   "Gisa, Glorious Resurrector: every opposing creature that dies comes back on your side next upkeep."
+  ],
+  [
+   "Win",
+   "Attack, then sacrifice everything that would die anyway; each death drains 1–2 life. Gravecrawler and Bloodghast come back to do it again."
+  ]
+ ],
+ "keys": [
+  [
+   "Champion of the Perished",
+   "A 1-drop that gets a +1/+1 counter whenever another zombie enters under your control."
+  ],
+  [
+   "Cryptbreaker",
+   "Discard a card to make a 2/2 zombie. With three zombies, tap them to draw a card."
+  ],
+  [
+   "Gisa, Glorious Resurrector",
+   "Opposing creatures that die are exiled and return under your control in your upkeep, with decayed: perfect sacrifice fodder."
+  ],
+  [
+   "Gisa's Bidding",
+   "Two zombies. Discard it to Cryptbreaker or Bitter Triumph and cast it for its madness cost of three."
+  ],
+  [
+   "Blood Artist",
+   "Any creature dying drains 1, yours or theirs."
+  ],
+  [
+   "Undead Augur",
+   "Draws a card whenever a zombie of yours dies, itself included."
+  ],
+  [
+   "Gravecrawler",
+   "Cast it again from your graveyard as long as you control another zombie."
+  ]
+ ],
+ "tips": [
+  "Fatal Push hits mana value 4 or less if a permanent of yours left the battlefield this turn: sacrifice something first.",
+  "Decayed creatures from Gisa can't block and are sacrificed when they attack, so sacrifice them to Viscera Seer or Village Rites first.",
+  "Bloodghast comes back from your graveyard whenever a land enters under your control. Hold a land if you expect it to die.",
+  "Diregraf Colossus enters with a +1/+1 counter for each zombie card in your graveyard, and makes a 2/2 zombie whenever you cast a zombie spell, including Gravecrawler from the graveyard.",
+  "Takenuma can be discarded (channel) late to bring back Gisa or a payoff."
+ ],
+ "mulligan": "Keep 2–3 lands with at least two 1- or 2-drops. A hand with only lands and 4-drops is a mulligan.",
+ "sideboard": [
+  [
+   "Graveyard decks (Living End, reanimator)",
+   "+3 Cling to Dust, -2 Gisa's Bidding, -1 Diregraf Colossus"
+  ],
+  [
+   "Combo and control",
+   "+3 Duress, -2 Bitter Triumph, -1 Fatal Push"
+  ],
+  [
+   "Big creatures or hexproof threats",
+   "+3 Go for the Throat, +3 Bone Shards, +3 Plaguecrafter; -3 Fatal Push, -2 Zulaport Cutthroat, -2 Undead Augur, -2 Gisa's Bidding"
+  ]
+ ]
+}

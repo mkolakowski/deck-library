@@ -45,6 +45,8 @@ are © Wizards of the Coast. This is an unofficial fan page.
 | [Scholomance Night Class](https://mkolakowski.github.io/deck-library/#scholomance-night-class) | Commander | 3/5 Solid | terrafirma | [.dck](decks/scholomance-night-class.dck) |
 | [Moonlit Roost](https://mkolakowski.github.io/deck-library/#moonlit-roost) | Commander | 2/5 Casual | flowerbear | [.dck](decks/moonlit-roost.dck) |
 | [The Spirit Library](https://mkolakowski.github.io/deck-library/#the-spirit-library) | Commander | 3/5 Solid | flowerbear | [.dck](decks/the-spirit-library.dck) |
+| [Gisa's Ghoul Factory](https://mkolakowski.github.io/deck-library/#gisa-s-ghoul-factory) | Commander | 3/5 Solid | mytodayforever | [.dck](decks/gisa-s-ghoul-factory.dck) |
+| [Gisa's Graveyard Shift](https://mkolakowski.github.io/deck-library/#gisa-s-graveyard-shift) | Modern | 2/5 Casual | mytodayforever | [.dck](decks/gisa-s-graveyard-shift.dck) |
 
 ## Publishing with GitHub Pages
 
