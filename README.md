@@ -47,6 +47,7 @@ are © Wizards of the Coast. This is an unofficial fan page.
 | [The Spirit Library](https://mkolakowski.github.io/deck-library/#the-spirit-library) | Commander | 3/5 Solid | flowerbear | [.dck](decks/the-spirit-library.dck) |
 | [Gisa's Ghoul Factory](https://mkolakowski.github.io/deck-library/#gisa-s-ghoul-factory) | Commander | 3/5 Solid | mytodayforever | [.dck](decks/gisa-s-ghoul-factory.dck) |
 | [Gisa's Graveyard Shift](https://mkolakowski.github.io/deck-library/#gisa-s-graveyard-shift) | Modern | 2/5 Casual | mytodayforever | [.dck](decks/gisa-s-graveyard-shift.dck) |
+| [Captain Kirk's Boros Energy](https://mkolakowski.github.io/deck-library/#captain-kirk-s-boros-energy) | Modern | 5/5 Top tier | mytodayforever | [.dck](decks/captain-kirk-s-boros-energy.dck) |
 
 ## Publishing with GitHub Pages
 

@@ -610,5 +610,23 @@
     ],
     "added": "2026-11-28",
     "updated": "2026-11-28"
+  },
+  {
+    "id": "captain-kirk-s-boros-energy",
+    "title": "Captain Kirk's Boros Energy",
+    "format": "Modern",
+    "pitch": "Modern's most consistent aggro deck: a pile of one- and two-drops (Ragavan, Guide of Souls, Ocelot Pride, Ajani) floods the board with tokens and energy, Captain Kirk and Seasoned Pyromancer refill the hand, and Goblin Bombardment turns every creature into burn.",
+    "file": "captain-kirk-s-boros-energy.dck",
+    "colors": "WR",
+    "power": 5,
+    "face": {
+      "set": "TRK",
+      "num": "1701"
+    },
+    "tags": [
+      "mytodayforever"
+    ],
+    "added": "2026-12-01",
+    "updated": "2026-12-01"
   }
 ]

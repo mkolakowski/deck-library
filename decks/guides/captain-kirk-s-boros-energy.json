@@ -1,0 +1,107 @@
+{
+ "rating": {
+  "verdict": "Top tier. Boros Energy is one of the most-played and winningest Modern decks going into December 2026 (1st and top-8 finishes in the Nov 22–30 Modern Challenges), even after Phlage was banned in May. It is good against nearly everything and almost never stumbles on its draw.",
+  "strengths": [
+   "Very consistent: 31 one- and two-mana spells, so about 74% of opening 7s are keepable and about 94% of games have a keepable hand by 6 cards (200,000-hand simulation; 2–4 lands plus a 1–2 drop)",
+   "Over 9 in 10 keepable hands have a turn-1 play",
+   "Ocelot Pride, Guide of Souls and Ajani snowball into a wide board fast; Goblin Bombardment turns that board into reach",
+   "Voice of Victory stops opponents casting spells on your turn, so combat tricks and counterspells can't stop your attacks"
+  ],
+  "weaknesses": [
+   "Sweepers (Wrath of the Skies, Anger of the Gods) and cheap blockers slow it down",
+   "Big lifegain or a fast combo turn can outrace it",
+   "Floods past about 4 lands, since most of the deck costs 1–2"
+  ],
+  "rated": "2026-12-01"
+ },
+ "wins": "Go wide with cheap creatures and tokens, make Angels with Guide of Souls' energy, and finish with attacks plus Goblin Bombardment pings.",
+ "plan": [
+  [
+   "Turn 1",
+   "Ragavan (attack if the coast is clear), Ocelot Pride or Guide of Souls. With nothing to play, hold Galvanic Discharge for their first creature."
+  ],
+  [
+   "Turns 2–3",
+   "Ajani, Nacatl Pariah (brings a 2/1 Cat; flips when a Cat dies), Voice of Victory, Goblin Bombardment. Gain a little life each turn so Ocelot Pride makes a Cat at your end step."
+  ],
+  [
+   "Turns 3–4",
+   "Captain Kirk or Seasoned Pyromancer to refill. With an empty hand Kirk picks every mode: loot, a 1/1 Officer and +1/+0 to your team."
+  ],
+  [
+   "Win",
+   "Spend 3 energy with Guide of Souls to make an attacker a 4-power flying Angel; sacrifice blockers or chump-blocked creatures to Goblin Bombardment to finish."
+  ]
+ ],
+ "keys": [
+  [
+   "Guide of Souls",
+   "Every creature you make (tokens too) gives 1 life and 1 energy. Pay 3 energy when attacking to turn a creature into a flying Angel with +2/+2."
+  ],
+  [
+   "Ocelot Pride",
+   "If you gained life this turn, it makes a Cat at your end step. With 10 permanents (city's blessing) it copies every token you made."
+  ],
+  [
+   "Ajani, Nacatl Pariah",
+   "Two bodies for 2 mana. When a Cat you control dies, it flips into a planeswalker that deals damage and makes more Cats."
+  ],
+  [
+   "Captain James T. Kirk",
+   "Whenever he enters or attacks: loot, make a 1/1, or pump the team. With no cards in hand you get all three."
+  ],
+  [
+   "Voice of Victory",
+   "Mobilize 2 makes two attacking 1/1s, and opponents can't cast spells during your turn."
+  ],
+  [
+   "Galvanic Discharge",
+   "Gives 3 energy; spend as much energy as you like for damage. Leftover energy fuels Guide of Souls."
+  ],
+  [
+   "Goblin Bombardment",
+   "Sacrifice a creature: 1 damage to any target. Turns tokens and doomed creatures into burn."
+  ],
+  [
+   "Ragavan, Nimble Pilferer",
+   "Makes a Treasure and steals a card whenever it hits. Dash it later to dodge sorcery-speed removal."
+  ],
+  [
+   "Arena of Glory",
+   "Exert for RR and haste: a surprise hasty Kirk or Pyromancer."
+  ]
+ ],
+ "tips": [
+  "Energy carries over between turns; don't spend all of it on Galvanic Discharge if an Angel would win the game.",
+  "Fetch lands make the deck thin and let Ragavan and Kirk find spells; fetch for Sacred Foundry first, then basics against Blood Moon or land destruction.",
+  "Voice of Victory only stops spells on your turn; opponents can still act at the end of your turn or on theirs.",
+  "Thraben Charm deals damage equal to twice your creature count; with 4 creatures it kills almost anything."
+ ],
+ "mulligan": "Keep 2–4 lands with at least one 1-drop. One-landers are a mulligan unless you're on the draw with two or more 1-drops and a fetch. A hand of only lands and Charmaws is a mulligan.",
+ "sideboard": [
+  [
+   "Affinity / artifacts",
+   "Meltdown, Wear // Tear, Wrath of the Skies"
+  ],
+  [
+   "Graveyard decks (Living End, Rakdos Delirium, reanimator)",
+   "Rest in Peace, Thraben Charm stays in"
+  ],
+  [
+   "Amulet Titan, Eldrazi Ramp, greedy mana",
+   "Blood Moon"
+  ],
+  [
+   "Combo and spell-heavy decks",
+   "High Noon"
+  ],
+  [
+   "Rakdos / black-red midrange",
+   "Celestial Purge, Sanctifier en-Vec"
+  ],
+  [
+   "Go-wide token mirrors",
+   "Wrath of the Skies"
+  ]
+ ]
+}
