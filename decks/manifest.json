@@ -628,5 +628,23 @@
     ],
     "added": "2026-12-01",
     "updated": "2026-12-01"
+  },
+  {
+    "id": "cat-food",
+    "title": "Cat Food",
+    "format": "Modern",
+    "pitch": "Feed Cauldron Familiar to Witch's Oven, eat the Food to bring the Cat back, and drain the opponent a point at a time while Mayhem Devil pings and Trail of Crumbs digs for more fuel.",
+    "file": "cat-food.dck",
+    "colors": "BRG",
+    "power": 3,
+    "face": {
+      "set": "ELD",
+      "num": "81"
+    },
+    "tags": [
+      "mytodayforever"
+    ],
+    "added": "2026-12-07",
+    "updated": "2026-12-07"
   }
 ]

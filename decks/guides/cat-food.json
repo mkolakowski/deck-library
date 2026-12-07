@@ -1,0 +1,108 @@
+{
+ "rating": {
+  "verdict": "Solid but fringe. Cat-and-Oven Food decks are a known Modern sacrifice engine, but they haven't posted recent results in 2026. It grinds well against fair creature and removal decks; fast combo, big lifegain and graveyard hate give it trouble.",
+  "strengths": [
+   "Hard to kill for good: Cauldron Familiar keeps coming back from the graveyard as long as you have Food",
+   "Mayhem Devil turns every sacrifice, yours or theirs, into 1 damage, so the engine clears small creatures and burns face",
+   "Trail of Crumbs, Deadly Dispute and Ravenous Squirrel keep drawing cards in long games",
+   "Urza's Saga finds Witch's Oven or The Underworld Cookbook and makes Construct tokens"
+  ],
+  "weaknesses": [
+   "Graveyard hate (Leyline of the Void, Rest in Peace, Endurance) shuts off the Cat loop",
+   "Drains 1–2 life per turn, so fast decks can outrace it",
+   "Three-color mana with fetches and shocks costs life; Blood Moon is a problem"
+  ],
+  "rated": "2026-12-07"
+ },
+ "wins": "Build the Cat-and-Oven loop, then chip in 1-point drains and Mayhem Devil pings every turn while drawing extra cards, until a Ravenous Squirrel, a Construct or Asmoranomardicadaistinaculdacar can attack for the rest.",
+ "plan": [
+  [
+   "Turn 1",
+   "Gilded Goose (makes a Food), Cauldron Familiar, or Witch's Oven. Fatal Push their 1-drop if needed."
+  ],
+  [
+   "Turn 2",
+   "Ravenous Squirrel or The Underworld Cookbook. Cookbook lets you discard for a Food, which turns on Asmoranomardicadaistinaculdacar for just {B/R} that turn."
+  ],
+  [
+   "Turns 3–4",
+   "Mayhem Devil or Trail of Crumbs, then start the loop: tap Witch's Oven to sacrifice the Cat for a Food, then sacrifice a Food to bring it back. Each return drains 1."
+  ],
+  [
+   "Win",
+   "Keep looping every turn. With Mayhem Devil out, each Oven sacrifice and each Food eaten deals 1 more damage."
+  ]
+ ],
+ "keys": [
+  [
+   "Cauldron Familiar",
+   "Drains each opponent for 1 when it enters. Sacrifice a Food to return it from your graveyard to the battlefield."
+  ],
+  [
+   "Witch's Oven",
+   "Tap, sacrifice a creature: make a Food (two if the creature had 4+ toughness). Once per turn, it turns the Cat into fuel."
+  ],
+  [
+   "Mayhem Devil",
+   "Whenever any player sacrifices a permanent, deal 1 damage to any target. Food, Treasure, fetch lands and the Cat all count."
+  ],
+  [
+   "Trail of Crumbs",
+   "Whenever you sacrifice a Food, pay 1 to look at the top two cards and take a permanent card."
+  ],
+  [
+   "Gilded Goose",
+   "Comes with a Food; can turn Food into mana of any color to fix the three-color mana."
+  ],
+  [
+   "Ravenous Squirrel",
+   "Grows every time you sacrifice something; pay 1BG and sacrifice an artifact or creature to gain 1 and draw."
+  ],
+  [
+   "The Underworld Cookbook",
+   "Discard a card for a Food. Later, sacrifice it to return a creature card (like Mayhem Devil) to your hand."
+  ],
+  [
+   "Asmoranomardicadaistinaculdacar",
+   "Cast it for {B/R} on a turn you discarded a card. It fetches The Underworld Cookbook, and sacrificing two Food makes a creature deal 6 damage to itself."
+  ],
+  [
+   "Urza's Saga",
+   "Makes Construct tokens and, on chapter III, finds Witch's Oven or The Underworld Cookbook."
+  ],
+  [
+   "Deadly Dispute",
+   "Sacrifice a Food, Treasure or the Cat to draw two and make a Treasure."
+  ]
+ ],
+ "tips": [
+  "Witch's Oven taps to sacrifice, so it only works once per turn each; with two Ovens you can loop twice.",
+  "Bring the Cat back at the end of the opponent's turn or in response to removal, so it can't be answered on the stack and drains at instant speed.",
+  "Cauldron Familiar's return is from the graveyard: exile effects (Leyline of the Void, Bojuka Bog) stop it. Side in Abrupt Decay or Kolaghan's Command to clear artifact hate.",
+  "Mayhem Devil also triggers on the opponent's fetch lands and Treasures.",
+  "Fetch lands: get Overgrown Tomb first (green and black run the engine), then the shock or basic for red."
+ ],
+ "mulligan": "Keep 2–4 lands with at least two engine pieces (Cauldron Familiar, Witch's Oven, Gilded Goose, Cookbook, Trail of Crumbs, Mayhem Devil). A hand with Oven but no creature to sacrifice is weak; Urza's Saga counts as an Oven.",
+ "sideboard": [
+  [
+   "Combo and spell-heavy decks",
+   "Thoughtseize, Kolaghan's Command"
+  ],
+  [
+   "Graveyard decks (Living End, reanimator, Dredge)",
+   "Leyline of the Void"
+  ],
+  [
+   "Affinity and artifact decks",
+   "Kolaghan's Command, Abrupt Decay"
+  ],
+  [
+   "Small-creature aggro (Boros Energy, elves, tokens)",
+   "Plague Engineer, Fatal Push"
+  ],
+  [
+   "Flyers and enchantments",
+   "Pick Your Poison, Abrupt Decay"
+  ]
+ ]
+}
