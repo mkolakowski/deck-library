@@ -49,6 +49,10 @@ are © Wizards of the Coast. This is an unofficial fan page.
 | [Gisa's Graveyard Shift](https://mkolakowski.github.io/deck-library/#gisa-s-graveyard-shift) | Modern | 2/5 Casual | mytodayforever | [.dck](decks/gisa-s-graveyard-shift.dck) |
 | [Captain Kirk's Boros Energy](https://mkolakowski.github.io/deck-library/#captain-kirk-s-boros-energy) | Modern | 5/5 Top tier | mytodayforever | [.dck](decks/captain-kirk-s-boros-energy.dck) |
 | [Cat Food](https://mkolakowski.github.io/deck-library/#cat-food) | Modern | 3/5 Solid | mytodayforever | [.dck](decks/cat-food.dck) |
+| [Federation Fleet](https://mkolakowski.github.io/deck-library/#federation-fleet) | Commander | 2/5 Casual | mytodayforever | [.dck](decks/federation-fleet.dck) |
+| [Landing Party](https://mkolakowski.github.io/deck-library/#landing-party) | Commander | 2/5 Casual | mytodayforever | [.dck](decks/landing-party.dck) |
+| [Klingon Fury](https://mkolakowski.github.io/deck-library/#klingon-fury) | Commander | 2/5 Casual | mytodayforever | [.dck](decks/klingon-fury.dck) |
+| [We Are the Borg](https://mkolakowski.github.io/deck-library/#we-are-the-borg) | Commander | 2/5 Casual | mytodayforever | [.dck](decks/we-are-the-borg.dck) |
 
 ## Publishing with GitHub Pages
 

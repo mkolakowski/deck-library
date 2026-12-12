@@ -646,5 +646,77 @@
     ],
     "added": "2026-12-07",
     "updated": "2026-12-07"
+  },
+  {
+    "id": "federation-fleet",
+    "title": "Federation Fleet",
+    "format": "Commander",
+    "pitch": "Official Star Trek precon: Jean-Luc Picard draws cards as legends, artifacts and Sagas arrive, and every second card drawn each turn grows the crew and charges the starships.",
+    "file": "federation-fleet.dck",
+    "colors": "WUR",
+    "power": 2,
+    "face": {
+      "set": "TRC",
+      "num": "3"
+    },
+    "tags": [
+      "mytodayforever"
+    ],
+    "added": "2026-12-12",
+    "updated": "2026-12-12"
+  },
+  {
+    "id": "landing-party",
+    "title": "Landing Party",
+    "format": "Commander",
+    "pitch": "Official Star Trek precon: explore differently named lands so Commander Spock can cast bigger and bigger spells for free, while landfall powers the Enterprise.",
+    "file": "landing-party.dck",
+    "colors": "WUG",
+    "power": 2,
+    "face": {
+      "set": "TRC",
+      "num": "2"
+    },
+    "tags": [
+      "mytodayforever"
+    ],
+    "added": "2026-12-12",
+    "updated": "2026-12-12"
+  },
+  {
+    "id": "klingon-fury",
+    "title": "Klingon Fury",
+    "format": "Commander",
+    "pitch": "Official Star Trek precon: Worf rewards attacking every opponent at once with a stream of cards to play, while the Klingon Warriors pile on.",
+    "file": "klingon-fury.dck",
+    "colors": "WBR",
+    "power": 2,
+    "face": {
+      "set": "TRC",
+      "num": "4"
+    },
+    "tags": [
+      "mytodayforever"
+    ],
+    "added": "2026-12-12",
+    "updated": "2026-12-12"
+  },
+  {
+    "id": "we-are-the-borg",
+    "title": "We Are the Borg",
+    "format": "Commander",
+    "pitch": "Official Star Trek precon, led for now by Locutus of Borg: artifact creatures share their abilities and every hit on a player adds another drone.",
+    "file": "we-are-the-borg.dck",
+    "colors": "WUB",
+    "power": 2,
+    "face": {
+      "set": "TRC",
+      "num": "209"
+    },
+    "tags": [
+      "mytodayforever"
+    ],
+    "added": "2026-12-12",
+    "updated": "2026-12-12"
   }
 ]

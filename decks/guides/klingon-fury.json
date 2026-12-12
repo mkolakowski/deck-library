@@ -1,0 +1,65 @@
+{
+ "rating": {
+  "verdict": "The official Mardu precon, with 9 stand-ins for cards Playmat lacks. It is the fastest and most direct of the four: good pressure at a casual table, but it struggles when its attackers are wiped out.",
+  "strengths": [
+   "Aggressive Klingon and Warrior creatures that work together",
+   "Worf replaces spent cards by attacking",
+   "Strong removal, including Ruinous Ultimatum"
+  ],
+  "weaknesses": [
+   "Board wipes hurt",
+   "Attacking everyone leaves you open on the way back",
+   "Wins almost only through combat"
+  ],
+  "bracket": 2,
+  "rated": "2026-12-12"
+ },
+ "wins": "Attack as many opponents as possible each turn for battlefront triggers, then end the game with Shared Animosity, World at War or Kor.",
+ "plan": [
+  [
+   "Turns 1–3",
+   "Mana rock and cheap Klingons such as Blood-Sport Champion and Gagh Slinger."
+  ],
+  [
+   "Turns 4–5",
+   "Cast Worf and attack. Send at least one creature at each opponent."
+  ],
+  [
+   "Middle turns",
+   "Play the cards Worf exiles first; you have until the end of your next turn."
+  ],
+  [
+   "Win",
+   "Glory to the Empire!, Shared Animosity or an extra combat from World at War finishes the table."
+  ]
+ ],
+ "keys": [
+  [
+   "Worf, Defiant Commander",
+   "Exiles a card to play for each opponent you attacked this turn."
+  ],
+  [
+   "Kor, Cause of Vengeance",
+   "Sacrifice a token on attack to draw a card and give Klingons and Warriors +2/+2."
+  ],
+  [
+   "Rite of Ascension",
+   "A new attacking Klingon for every opponent you attack."
+  ],
+  [
+   "Shared Animosity",
+   "Each attacker gets +1/+0 for every other attacker that shares a type with it."
+  ],
+  [
+   "Curzon Dax, Bound by Blood",
+   "Punishes opponents for killing your Klingons."
+  ]
+ ],
+ "tips": [
+  "Battlefront counts opponents attacked, so spread your attackers.",
+  "Name Klingon for Herald's Horn unless your hand is mostly other Warriors.",
+  "Keep a few creatures back if an opponent has a large board.",
+  "Stand-ins for cards Playmat does not have yet (swap them back once it does): L'Rell, Fierce Visionary for Ambassador K'Ehleyr; Test of Identity for Merciful Mandate; Encounter the Unknown for Right of Vengeance; U.S.S. Reliant, From Hell's Heart for The Promise of Kahless; Klingon Strike Force for Grilka, Widowed Warrior; Kruge, Genesis Seeker for Kang, Suspicious Captain; Munitions Enthusiast for Qo'noS Quartermaster; Worf, Still Not Merry for Alexander, Ship's Fool; In the Pale Moonlight for Sins of the Father."
+ ],
+ "mulligan": "Keep 3 lands with two colors and something to cast on turn 2 or 3."
+}

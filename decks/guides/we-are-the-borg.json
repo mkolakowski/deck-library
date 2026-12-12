@@ -1,0 +1,65 @@
+{
+ "rating": {
+  "verdict": "The official Esper precon, with 9 stand-ins for cards Playmat lacks. Its printed commander, The Borg Queen, is one of them, so Locutus leads and the assimilate theme is mostly missing. The artifact army still grows quickly at a casual table.",
+  "strengths": [
+   "Every Borg makes the rest better",
+   "Locutus turns combat damage into more attackers",
+   "Plenty of artifact mana and card draw"
+  ],
+  "weaknesses": [
+   "Artifact removal and board wipes hurt twice as much",
+   "Few assimilate cards until Playmat adds the missing ones",
+   "Needs to connect in combat to grow"
+  ],
+  "bracket": 2,
+  "rated": "2026-12-12"
+ },
+ "wins": "Build a group of artifact creatures that share keywords, connect with Locutus in play to add drones, then finish with One, Borg Evolved or an anthem.",
+ "plan": [
+  [
+   "Turns 1–3",
+   "Mana rocks and cheap drones such as Command Subadjunct and Optimization Annex."
+  ],
+  [
+   "Turn 4",
+   "Cast Locutus and attack where you will not be blocked."
+  ],
+  [
+   "Middle turns",
+   "Add drones that share abilities, and keep Emergency Regeneration ready for a board wipe."
+  ],
+  [
+   "Win",
+   "One, Borg Evolved gives everyone flying and double strike. Tempered Steel adds +2/+2."
+  ]
+ ],
+ "keys": [
+  [
+   "Locutus of Borg",
+   "Each artifact creature that hits a player makes a 1/1 Borg."
+  ],
+  [
+   "One, Borg Evolved",
+   "Flying, double strike, vigilance, menace, lifelink and ward 2 for all your artifact creatures."
+  ],
+  [
+   "Tempered Steel",
+   "+2/+2 for your artifact creatures."
+  ],
+  [
+   "Hugh, First of Many",
+   "Pay extra to copy your artifact spells."
+  ],
+  [
+   "Ambulatory Reactor",
+   "Your artifact creatures tap for artifact mana."
+  ]
+ ],
+ "tips": [
+  "When Playmat adds The Borg Queen, make her the commander, remove Bio-Asset Allocator and put Locutus in the main deck.",
+  "Name Borg for Door of Destinies.",
+  "Battle of Wolf 359 and Dispatch are much stronger once you have several artifacts.",
+  "Stand-ins for cards Playmat does not have yet (swap them back once it does): Bio-Asset Allocator for The Borg Queen; Resistance Is Futile for Gift of Perfection; Seven of Nine, Unassimilated for Seven of Nine, Tertiary Adjunct; Primary Unimatrix Adjunct for Võx, Child of the Collective; Impossible Choice for Assimilate the Wounded; Collective Drone for Assimilation Assessor; Organic Avulsion Unit for Extraction Integrant; Antagonist Incorporator for The Best of Both Worlds; The Unicomplex for Shore Leave Planet."
+ ],
+ "mulligan": "Keep 3–4 lands and a mana rock or a cheap Borg."
+}

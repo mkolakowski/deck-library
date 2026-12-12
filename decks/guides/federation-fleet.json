@@ -1,0 +1,65 @@
+{
+ "rating": {
+  "verdict": "The official Jeskai precon, with 13 stand-ins for cards Playmat lacks. Picard keeps your hand full at a casual table, but the deck builds slowly and is light on fast finishes.",
+  "strengths": [
+   "Picard turns most of your 3-plus mana permanents into extra cards",
+   "Many payoffs for drawing a second card each turn",
+   "Board wipes and flexible removal such as Supreme Verdict and Cryptic Command"
+  ],
+  "weaknesses": [
+   "Slow first few turns",
+   "Relies on Picard staying in play",
+   "Howling Mine and Fevered Visions also give opponents cards"
+  ],
+  "bracket": 2,
+  "rated": "2026-12-12"
+ },
+ "wins": "Draw a second card every turn to trigger seek out, build a board of legends and charged Spacecraft, then attack with Tom Paris giving the team flying and double strike.",
+ "plan": [
+  [
+   "Turns 1–3",
+   "Lands, mana rocks and a cheap crew member. Howling Mine helps you draw your second card each turn."
+  ],
+  [
+   "Turn 4",
+   "Cast Picard, ideally with a historic permanent to follow next turn."
+  ],
+  [
+   "Middle turns",
+   "Play legends, artifacts and Sagas that cost 3 or more. Each draws a card, which triggers seek out."
+  ],
+  [
+   "Win",
+   "Fly in with charged starships, or use Tom Paris for one big attack."
+  ]
+ ],
+ "keys": [
+  [
+   "Jean-Luc Picard, Luminary",
+   "Draws a card for each other historic permanent with mana value 3 or more, then grows a creature and charges a Spacecraft on your second draw."
+  ],
+  [
+   "Data, Exploring Humanity",
+   "Discover 4 on your second draw each turn: a free spell most turns."
+  ],
+  [
+   "Tom Paris, Risk-Taker",
+   "Your second draw gives the whole team flying, double strike, vigilance and haste."
+  ],
+  [
+   "Chief Miles O'Brien",
+   "Doubles counters, so a half-charged ship can come online at once."
+  ],
+  [
+   "U.S.S. Enterprise-E, Sovereign",
+   "Destroys all tapped creatures when it enters."
+  ]
+ ],
+ "tips": [
+  "Historic means artifacts, legendaries and Sagas.",
+  "Station is sorcery speed: tap creatures that are not going to attack.",
+  "Draw your second card before combat when Tom Paris is in play.",
+  "Stand-ins for cards Playmat does not have yet (swap them back once it does): Captain Jean-Luc Picard for Ambassador K'Ehleyr; Picard, Leading by Example for Ensign Harry Kim, Operations; Deanna Troi, Psychic Counsel for Ezri Dax, Newly Joined; Dr. Beverly Crusher for Julian Bashir, Frontier Doctor; Spock, Logical Choice for Kes, Evolving Telepath; Seven of Nine, Unassimilated for Seven of Nine, Tertiary Adjunct; Subcommander T'Pol for Tuvok, Chief Tactical Officer; Spock, Always Your Friend for B'Elanna Torres, Scrapper; Troi, Winging It for Cmdr. Troi, Outgoing Empath; Data, Professor of Humanities for Reg Barclay, Fidgety Fantasist; Year of Hell for Unification; U.S.S. Enterprise-D, Galaxy-Class for U.S.S. Enterprise-C, Time-Tossed; U.S.S. Enterprise-A, Free Spirit for U.S.S. Stargazer, Here and There."
+ ],
+ "mulligan": "Keep 3–4 lands with at least two of your colors and a mana rock or a cheap legend."
+}

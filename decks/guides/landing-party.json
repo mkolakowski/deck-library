@@ -1,0 +1,65 @@
+{
+ "rating": {
+  "verdict": "The official Bant precon, with 13 stand-ins for cards Playmat lacks. The ramp and landfall are steady and it does well in long casual games, though it can spend early turns only playing lands.",
+  "strengths": [
+   "Plenty of ramp, so you rarely run short of mana",
+   "Spock gives a free spell, a land or a card on every attack",
+   "Landfall payoffs make a wide board"
+  ],
+  "weaknesses": [
+   "Little pressure in the first turns",
+   "Spock has to attack to keep his engine running",
+   "Free spells depend on what is on top of your library"
+  ],
+  "bracket": 2,
+  "rated": "2026-12-12"
+ },
+ "wins": "Get as many differently named lands into play as you can, attack with Spock for free spells, and finish with landfall tokens or a fully charged Starship Enterprise.",
+ "plan": [
+  [
+   "Turns 1–3",
+   "Ramp with Farseek, Nature's Lore, Rampant Growth or Lotus Cobra. Choose lands with new names."
+  ],
+  [
+   "Turns 4–5",
+   "Cast Spock or a landfall payoff such as Scute Swarm or Shuttlecraft Galileo."
+  ],
+  [
+   "Middle turns",
+   "Attack with Spock every turn. Use Brainstorm or Ponder to set up the top card first."
+  ],
+  [
+   "Win",
+   "Four landfalls fully charge Starship Enterprise; Captain Kirk gives charged ships +3/+3."
+  ]
+ ],
+ "keys": [
+  [
+   "Commander Spock",
+   "Casts the top card free if its mana value is no more than your number of differently named lands."
+  ],
+  [
+   "Starship Enterprise",
+   "Four charge counters per landfall, and draws cards equal to its combat damage."
+  ],
+  [
+   "Captain Kirk, Boldly Going",
+   "Finds a basic land or Starship Enterprise when he enters or attacks."
+  ],
+  [
+   "Scute Swarm",
+   "Makes an Insect with every land, or a copy of itself once you have six lands."
+  ],
+  [
+   "Ancient Greenwarden",
+   "Plays lands from your graveyard and doubles landfall triggers."
+  ]
+ ],
+ "tips": [
+  "Spock counts different land names: a second Forest adds nothing.",
+  "Hold a land until after Scute Swarm or Enterprise is in play when you can.",
+  "Fetch lands such as Evolving Wilds and Fabled Passage give two landfalls from one card.",
+  "Stand-ins for cards Playmat does not have yet (swap them back once it does): 70,000 Light-Years from Home for Merciful Mandate; Excalbian Gamemaster for Colossal Clone Master; Uhura, Xenolinguist for Lieutenant Nyota Uhura; Captain Kathryn Janeway for Janice Rand, Essential Aide; Scotty, Chief Engineer for Chief Montgomery Scott; The Traveler for Lt. Arex, Ever-Adapting; Mr. Spock, Science Officer for Pavel Chekov, First Posting; Amok Time for T'Pring, Never Parted; Ghost of Illyria for The Guardian of Forever; Crystalline Entity for Planet Killer; U.S.S. Voyager, Lone Wanderer for S.S. Botany Bay; U.S.S. Discovery, at Black Alert for U.S.S. Farragut, Bold Explorer; Gaseous Anomaly for Shore Leave Planet."
+ ],
+ "mulligan": "Keep 3–4 lands with green mana and at least one ramp spell."
+}
