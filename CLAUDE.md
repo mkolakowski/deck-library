@@ -109,8 +109,8 @@ card data and images live from the Scryfall API, so there is no build step and n
 - The design target is the iPhone Duo's cover display. Safari gives a page 382 × 580 there (594 × 368 on its side), 669 × 867 on
   the inner display (951 × 585 on its side) and 385 × 571 in split view. The life board, turn controls included, must fit 382 × 580
   without scrolling, with up to 6 players. Also check 320 wide and a desktop size, in light and dark.
-- `app.css` turns one nav into a bottom bar (phones), a left rail (short and wide) or a top bar (roomy). `--nb`, `--nl`, `--nt` are the
-  space it takes. Use `--st`, `--sr`, `--sb`, `--sl` for safe areas, each side on its own: the Duo's left and right differ.
+- `app.css` keeps one nav across the top at every size, by Matthew's choice: five tabs with the icon over the label (phones), one slim
+  row (short and wide), or brand plus tabs (roomy). `--nt` is the space it takes; `--nb` and `--nl` stay 0 but are kept for the pages that read them. Use `--st`, `--sr`, `--sb`, `--sl` for safe areas, each side on its own: the Duo's left and right differ.
 - `sw.js` needs no version bump. Pages and scripts load from the cache, refresh in the background, and offer a reload if they
   changed; decks and binder plans are network first. Add any new page, script, style or font to `FILES` in `sw.js`.
 - The `<header class="shell">` markup is the same in all three pages. Change it in all three.
