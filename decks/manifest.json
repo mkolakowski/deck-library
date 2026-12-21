@@ -718,5 +718,23 @@
     ],
     "added": "2026-12-12",
     "updated": "2026-12-12"
+  },
+  {
+    "id": "blight-curse",
+    "title": "Blight Curse",
+    "format": "Commander",
+    "pitch": "Official Lorwyn Eclipsed precon: Auntie Ool turns every -1/-1 counter into a card for you or lost life for an opponent, while sweepers and persist creatures grind the table down.",
+    "file": "blight-curse.dck",
+    "colors": "BRG",
+    "power": 2,
+    "face": {
+      "set": "ECC",
+      "num": "2"
+    },
+    "tags": [
+      "mytodayforever"
+    ],
+    "added": "2026-12-20",
+    "updated": "2026-12-20"
   }
 ]

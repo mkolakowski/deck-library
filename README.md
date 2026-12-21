@@ -53,6 +53,7 @@ are © Wizards of the Coast. This is an unofficial fan page.
 | [Landing Party](https://mkolakowski.github.io/deck-library/#landing-party) | Commander | 2/5 Casual | mytodayforever | [.dck](decks/landing-party.dck) |
 | [Klingon Fury](https://mkolakowski.github.io/deck-library/#klingon-fury) | Commander | 2/5 Casual | mytodayforever | [.dck](decks/klingon-fury.dck) |
 | [We Are the Borg](https://mkolakowski.github.io/deck-library/#we-are-the-borg) | Commander | 2/5 Casual | mytodayforever | [.dck](decks/we-are-the-borg.dck) |
+| [Blight Curse](https://mkolakowski.github.io/deck-library/#blight-curse) | Commander | 2/5 Casual | mytodayforever | [.dck](decks/blight-curse.dck) |
 
 ## Publishing with GitHub Pages
 
