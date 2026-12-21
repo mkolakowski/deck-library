@@ -31,6 +31,7 @@ a{color:inherit}
 .switch{display:flex;gap:8px;align-items:center}
 .switch select{background:rgba(255,255,255,.12);color:var(--on-felt);border-color:rgba(255,255,255,.25);max-width:min(78vw,340px)}
 .switch select option,.switch select optgroup{color:#16201a;background:#fffdf7}
+.navl{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:var(--on-felt);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}.navl:hover{background:rgba(255,255,255,.2)}.switch .switch{flex:1 1 auto}
 main{padding:24px max(5vw,16px) 56px;max-width:1240px;margin:0 auto}
 #backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;background:center 25%/cover no-repeat;opacity:0;transition:opacity .5s;-webkit-mask-image:linear-gradient(to bottom,#000 0,rgba(0,0,0,.55) 45%,transparent 90%);mask-image:linear-gradient(to bottom,#000 0,rgba(0,0,0,.55) 45%,transparent 90%)}
 #backdrop.on{opacity:.22}
@@ -200,7 +201,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--s
 <header class="top">
   <div class="row">
     <div><h1><a href="#library">Deck Library</a></h1><p id="intro">Magic: The Gathering decks built for a Playmat server.</p></div>
-    <label class="switch"><select id="jump" aria-label="Jump to a deck"><option value="library">All decks</option></select></label>
+    <div class="switch"><a class="navl" href="binders.html">Binders</a><label class="switch"><select id="jump" aria-label="Jump to a deck"><option value="library">All decks</option></select></label></div>
   </div>
 </header>
 <div id="backdrop" aria-hidden="true"></div>

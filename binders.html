@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binders · Deck Library</title>
+<meta name="description" content="A page-by-page binder plan for a Magic: The Gathering Star Trek master set, with card art in every pocket.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%226%22 y=%223%22 width=%2220%22 height=%2226%22 rx=%223%22 fill=%22%231f4a33%22/%3E%3Crect x=%229%22 y=%226%22 width=%2214%22 height=%2210%22 rx=%221%22 fill=%22%23e0b04f%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Same felt-and-brass look as index.html. The binder opens on the mat: one two-page spread at a time,
+   nine pockets a side, each card's art with its number and name underneath. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#e9efe8,#0f1a14);--felt:light-dark(#1f4a33,#163826);--felt2:light-dark(#2b5e42,#1d4630);
+  --card:light-dark(#fffdf7,#1b2620);--ink:light-dark(#16201a,#e8eee9);--soft:light-dark(#566559,#9fb0a5);
+  --line:light-dark(#d6ddd5,#2c3b32);--brass:light-dark(#a8741a,#e0b04f);--on-felt:#f3efe2;--page:light-dark(#22302a,#0b120e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05}
+a{color:inherit}
+button,input{font:16px Inter,sans-serif}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:radial-gradient(120% 140% at 20% 0%,var(--felt2),var(--felt));color:var(--on-felt);padding:22px max(5vw,16px)}
+.top .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:flex-end;justify-content:space-between;max-width:1240px;margin:0 auto}
+.top h1{margin:0;font-size:clamp(30px,5vw,46px);font-weight:700}
+.top h1 a{text-decoration:none}
+.top p{margin:4px 0 0;opacity:.85;max-width:64ch;font-size:15px}
+.crumb{display:inline-flex;align-items:center;min-height:36px;font-weight:600;font-size:14px;text-decoration:none;opacity:.9}
+.stats{display:flex;flex-wrap:wrap;gap:8px 24px}
+.stats div{display:flex;flex-direction:column}.stats b{font:700 30px/1 "Barlow Condensed",sans-serif;color:var(--brass)}
+.top .stats b{color:#e0b04f}.stats span{font-size:13px;opacity:.85}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:var(--card);color:var(--ink);min-height:44px;padding:0 14px;cursor:pointer;font-weight:600;font-size:15px}
+.seg button[aria-selected=true]{background:var(--felt);color:var(--on-felt)}
+#tabs:has(button:only-child){display:none}
+.nav{display:flex;gap:6px;align-items:center}
+.nav button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:700;font-size:18px}
+.nav button:disabled{opacity:.4;cursor:default}
+#where{font:700 21px "Barlow Condensed",sans-serif;min-width:9ch;text-align:center}
+.find{flex:1 1 220px;position:relative}
+.find input{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
+#hits{position:absolute;left:0;right:0;top:48px;background:var(--card);border:1px solid var(--line);border-radius:10px;max-height:340px;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+#hits[hidden]{display:none}
+#hits button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 14px;cursor:pointer;color:var(--ink)}
+#hits button:hover,#hits button:focus{background:var(--bg)}
+#hits small{color:var(--soft);margin-left:auto;white-space:nowrap}
+main{padding:20px max(5vw,16px) 40px;max-width:1240px;margin:0 auto}
+.bt{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin:0 0 10px}
+.bt h2{margin:0;font-size:28px}.bt span{color:var(--soft);font-size:14px}
+.spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--page);border-radius:16px;padding:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+.side{padding:4px 12px 8px}
+.side+.side{border-left:2px solid rgba(0,0,0,.55);box-shadow:inset 14px 0 18px -14px rgba(0,0,0,.7)}
+.side h3{margin:2px 0 8px;font-size:19px;color:#cfd8d2;display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.side h3 em{font:500 12px Inter,sans-serif;font-style:normal;color:#e0b04f;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:10px 8px}
+.g4 .cap{font-size:11px}.g4 .pk .ph{font-size:11px;padding:6px}
+.pk{aspect-ratio:488/680;border-radius:6px;background:#16211b;border:1px solid #2a3a31;position:relative;overflow:hidden;padding:0;cursor:zoom-in;display:block;width:100%;color:#e8eee9}
+.pk.empty{background:repeating-linear-gradient(135deg,#131c17 0 6px,#111914 6px 12px);cursor:default}
+.tl .pk{border:3px solid #4a5d53;box-shadow:inset 0 0 0 2px #0d1410}.tl .pk img{inset:5px;width:calc(100% - 10px);height:calc(100% - 10px)}
+.pk img{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:cover;border-radius:4px}
+.pk .ph{position:absolute;inset:6px;border-radius:4px;display:flex;flex-direction:column;justify-content:space-between;padding:8px;text-align:left;font:600 12px/1.2 Inter,sans-serif}
+.pk .ph i{font-style:normal;font-size:11px;opacity:.8}
+.pk.surge::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 47%,rgba(126,243,255,.22) 53%,transparent 64%);mix-blend-mode:screen;pointer-events:none}
+.pk.hit{outline:3px solid var(--brass);outline-offset:2px}
+.cap{font-size:12px;line-height:1.3;color:#e8eee9;text-align:center;margin-top:5px;min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.cap b{color:#e0b04f;font-weight:600}
+.cover{display:grid;place-items:center;height:100%;min-height:200px;color:#9fb0a5;font-size:14px;border:1px dashed #2c3b32;border-radius:10px;text-align:center;padding:20px}
+.status{color:var(--soft);font-size:13px;margin:10px 0 0}
+@media(max-width:700px){.spread{grid-template-columns:minmax(0,1fr);padding:8px}.side+.side{border-left:0;border-top:2px solid rgba(0,0,0,.55);box-shadow:none;margin-top:10px;padding-top:12px}.cap{font-size:11px}}
+.secs{margin:30px 0 0}
+.secs h2{font-size:30px;margin:0 0 6px}
+.secs h3{font-size:21px;margin:18px 0 8px;color:var(--soft)}
+.sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.sl button{display:grid;grid-template-columns:6px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;min-height:44px;color:var(--ink)}
+.sl button:hover{border-color:var(--brass)}
+.sl i{width:6px;height:100%;border-radius:3px}
+.sl b{display:block;font-weight:600;font-size:14px;line-height:1.25}.sl em{font-style:normal;color:var(--soft);font-size:12px}
+.sl small{color:var(--soft);font-size:12px;white-space:nowrap}
+.kit{margin:30px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.kit div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kit h3{margin:0 0 4px;font-size:21px}.kit p{margin:0;color:var(--soft);font-size:14.5px}
+.zoom{position:fixed;inset:0;z-index:8;background:rgba(6,12,9,.88);display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;padding:16px;gap:10px}
+.zoom[hidden]{display:none}
+.zoom img{width:min(92vw,460px,calc((100vh - 140px) * 488 / 680));aspect-ratio:488/680;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);object-fit:cover;background:#16211b}
+.zoom .zb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;color:#f3efe2;font-size:15px;text-align:center}
+.zoom .zb a,.zoom .zb button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#f3efe2;font:600 15px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:13px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row">
+    <div><a class="crumb" href="./">← Deck Library</a><h1>Star Trek master set binders</h1>
+    <p>Every pocket of the binder plan, with each card's art. Two plans: three zip binders (sleeves, toploaders, Commander), or everything in one 16-pocket XXL binder. Signed headliners aren't counted.</p></div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+<div class="bar"><div class="row">
+  <div class="seg" role="tablist" aria-label="Plan" id="plans"><button role="tab" data-p="three">Three binders</button><button role="tab" data-p="xxl">One XXL binder</button></div>
+  <div class="seg" role="tablist" aria-label="Binder" id="tabs"></div>
+  <div class="nav"><button id="prev" aria-label="Previous spread">‹</button><span id="where" aria-live="polite"></span><button id="next" aria-label="Next spread">›</button></div>
+  <div class="find"><input id="q" type="search" placeholder="Find a card, or a number like 359, SDS 8, T13, TRC 180" autocomplete="off" aria-label="Find a card"><div id="hits" hidden></div></div>
+</div></div>
+<main>
+  <div class="bt"><h2 id="btitle"></h2><span id="bnote"></span></div>
+  <div class="spread" id="spread"><div class="cover">Loading the binder plan…</div></div>
+  <p class="status" id="status">Tap a card to enlarge it. Pages are numbered front (F) and back (B); pockets run left to right, top to bottom.</p>
+  <section class="secs" id="secs"></section>
+  <section class="kit" id="kit"></section>
+</main>
+<footer>Card data and images from <a href="https://scryfall.com">Scryfall</a>. Magic: The Gathering cards and art © Wizards of the Coast; Star Trek © CBS Studios. This is an unofficial fan page, not endorsed by Wizards or Scryfall.</footer>
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Card"><img id="zimg" alt=""><div class="zb"><span id="zt"></span><a id="zs" href="#">Scryfall</a><button id="zx">Close</button></div></div>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {get(k, d){ try { return JSON.parse(localStorage.getItem('decklib.' + k)) ?? d; } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem('decklib.' + k, JSON.stringify(v)); } catch(e){} }};
+const COL = {White:'#d8cca6',Blue:'#6fa6d6',Black:'#6b6270',Red:'#d9633b',Green:'#5c9b5c',Multicolor:'#c9a640',Artifact:'#98a3ad',Land:'#a68b67'};
+const GRP = {Borderless:'#8b77d9',Scenes:'#f08a3c','Extended art':'#4fa8c9',LCARS:'#cc6fd9','Classic Enterprise':'#d94a3b',Klingon:'#a83232',Promos:'#3d6fd9',Chase:'#ff4fa3',Stardates:'#2a9b86','Basic lands':'#a68b67',Tokens:'#b0a48a','Commander borderless':'#3aa0e0','Commander extended art':'#6aa84f'};
+const colorOf = c => c.group === 'Main set' ? COL[c.section.split(' — ')[1]] || '#888' : GRP[c.group] || '#888';
+const PLANS = {three: 'binders/star-trek.json', xxl: 'binders/star-trek-xxl.json'};
+const LOADED = {};
+let PLAN = 'three', DATA = null, CARDS = [], MAP = {}, MAX = {}, B = 1, CUR = 0;
+const bdr = () => DATA.binders.find(x => x.id === B);
+const spreads = () => (bdr().sides >> 1) + 1;
+const perSide = () => bdr().cols * bdr().rows;
+
+/* Scryfall: same batching and 14-day cache as index.html (keys decklib.c.<set>-<num>), so the two pages share it. */
+const SCRY = {}; const TTL = 14 * 864e5;
+const key = (set, num) => `${set}-${num}`.toLowerCase();
+function cached(k){ const v = store.get('c.' + k, null); return v && Date.now() - v.t < TTL ? v.c : null; }
+function trim(card){
+  const f = card.card_faces?.[0] || {}; const img = card.image_uris || f.image_uris || {};
+  const type = card.type_line || f.type_line || ''; const front = type.split(' // ')[0];
+  const TYPES = ['Creature', 'Planeswalker', 'Battle', 'Instant', 'Sorcery', 'Artifact', 'Enchantment', 'Land'];
+  return {name: card.name, type, cost: card.mana_cost || f.mana_cost || '', mv: Math.round(card.cmc || 0),
+    colors: (card.colors || f.colors || []).join(''), text: (card.oracle_text || f.oracle_text || '').replace(/\n/g, ' · '),
+    pt: card.power != null ? `${card.power}/${card.toughness}` : (f.power != null ? `${f.power}/${f.toughness}` : ''),
+    main: /\bLand\b/.test(front) ? 'Land' : (TYPES.find(t => front.includes(t)) || 'Other'),
+    img: img.normal || '', big: img.large || img.normal || '', uri: card.scryfall_uri || ''};
+}
+let queue = Promise.resolve();
+function scryfall(ids){
+  queue = queue.then(async () => {
+    const need = ids.filter(i => !SCRY[key(i.set, i.num)] && !(SCRY[key(i.set, i.num)] = cached(key(i.set, i.num))));
+    for (let i = 0; i < need.length; i += 75){
+      const chunk = need.slice(i, i + 75);
+      const r = await fetch('https://api.scryfall.com/cards/collection', {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify({identifiers: chunk.map(c => ({set: c.set, collector_number: c.num}))})});
+      if (!r.ok) throw new Error(r.status);
+      const res = await r.json();
+      for (const card of res.data){
+        const c = chunk.find(x => x.set === card.set && x.num.toLowerCase() === String(card.collector_number).toLowerCase());
+        if (c){ const t = trim(card); SCRY[key(c.set, c.num)] = t; store.set('c.' + key(c.set, c.num), {t: Date.now(), c: t}); }
+      }
+      if (i + 75 < need.length) await new Promise(r => setTimeout(r, 120));
+    }
+  }).catch(() => { $('#status').textContent = 'Scryfall did not answer, so some pockets show placeholders. Reload to try again.'; });
+  return queue;
+}
+const safeImg = u => /^https:\/\/cards\.scryfall\.io\//.test(u || '') ? u : '';
+
+const sideCards = (b, s) => MAP[b + '-' + s] || {};
+const pg = s => `${(s + 1) >> 1}${s % 2 ? 'F' : 'B'}`;
+const label = s => `Page ${(s + 1) >> 1} · ${s % 2 ? 'front' : 'back'}`;
+const strip = n => n.replace(/ — (White|Blue|Black|Red|Green|Multicolor|Artifact|Land)$/, '');
+const pid = c => 'p-' + c.label.replace(/\s/g, '');
+
+function pocket(c){
+  if (!c) return `<div><div class="pk empty"></div><div class="cap"></div></div>`;
+  const s = SCRY[key(c.set, c.num)], img = safeImg(s && s.img);
+  const tag = c.finish === 'Surge foil' ? 'Surge' : c.finish === 'Token' ? 'Token' : /foil/i.test(c.finish) ? 'Foil' : '';
+  return `<div><button class="pk${c.finish === 'Surge foil' ? ' surge' : ''}" id="${esc(pid(c))}" data-k="${esc(c.label)}" aria-label="${esc(c.name + ', #' + c.label)}">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` :
+    `<span class="ph" style="background:linear-gradient(160deg,${colorOf(c)},#1b2620)"><span>${esc(c.name)}</span><i>${esc(tag)}</i></span>`}</button><div class="cap"><b>#${esc(c.label)}</b> ${esc(c.name)}</div></div>`;
+}
+function side(b, s){
+  if (s < 1) return `<div class="side"><div class="cover">Inside front cover</div></div>`;
+  if (s > bdr().sides) return `<div class="side"><div class="cover">Inside back cover</div></div>`;
+  const m = sideCards(b, s), list = Object.values(m);
+  if (!list.length) return `<div class="side"><h3>${label(s)}<em>spare</em></h3><div class="grid">${Array.from({length: perSide()}, () => pocket(null)).join('')}</div></div>`;
+  const secs = [...new Set(list.map(c => strip(c.section)))].join(' · ');
+  return `<div class="side"><h3>${label(s)}<em>${esc(secs)}</em></h3><div class="grid">${Array.from({length: perSide()}, (_, i) => pocket(m[i + 1])).join('')}</div></div>`;
+}
+let hitId = null;
+function draw(){
+  const sp = $('#spread'); const bd = bdr();
+  sp.classList.toggle('tl', bd.holder === 'toploader'); sp.classList.toggle('g4', bd.cols > 3); sp.style.setProperty('--cols', bd.cols);
+  sp.innerHTML = side(B, CUR * 2) + side(B, CUR * 2 + 1);
+  if (hitId){ const el = document.getElementById(hitId); if (el) el.classList.add('hit'); }
+}
+function show(b, k, hit){
+  B = DATA.binders.some(x => x.id === b) ? b : 1; CUR = Math.max(0, Math.min(spreads() - 1, k)); hitId = hit || null;
+  const bd = bdr();
+  $('#btitle').textContent = bd.title; $('#bnote').textContent = `${bd.product} · ${bd.note}`;
+  $('#where').textContent = CUR === 0 ? 'Page 1' : `Pages ${CUR}–${CUR + 1}`;
+  $('#prev').disabled = CUR === 0; $('#next').disabled = CUR === spreads() - 1;
+  for (const t of document.querySelectorAll('#tabs button')) t.setAttribute('aria-selected', +t.dataset.b === B);
+  for (const t of document.querySelectorAll('#plans button')) t.setAttribute('aria-selected', t.dataset.p === PLAN);
+  try { history.replaceState(null, '', `#${PLAN === 'xxl' ? 'xxl-' : ''}b${B}-${CUR}`); } catch(e){}
+  draw();
+  const want = [CUR * 2, CUR * 2 + 1, CUR * 2 + 2, CUR * 2 + 3].flatMap(s => Object.values(sideCards(B, s)));
+  const at = [PLAN, B, CUR];
+  scryfall(want).then(() => { if (at[0] === PLAN && at[1] === B && at[2] === CUR) draw(); });
+}
+
+const parseHash = () => { const m = location.hash.match(/^#(?:(xxl)-)?b(\d)-(\d+)$/); return m ? {plan: m[1] || 'three', b: +m[2], k: +m[3]} : null; };
+async function loadPlan(plan, b, k, hit){
+  if (!LOADED[plan]){
+    try { const r = await fetch(PLANS[plan]); if (!r.ok) throw new Error(r.status); LOADED[plan] = await r.json(); }
+    catch(e){ $('#spread').innerHTML = '<div class="cover">The binder plan did not load. Reload to try again.</div>'; return; }
+  }
+  PLAN = plan; DATA = LOADED[plan]; const F = DATA.fields;
+  CARDS = DATA.cards.map(a => Object.fromEntries(F.map((f, i) => [f, a[i]]))); MAP = {}; MAX = {};
+  for (const c of CARDS){ (MAP[c.binder + '-' + c.side] ??= {})[c.pocket] = c; MAX[c.binder] = Math.max(MAX[c.binder] || 0, c.side); }
+  const n = DATA.counts;
+  $('#stats').innerHTML = [[n.core, 'core cards'], ['+' + n.chase, 'surge foil chase'], [n.tokens, 'tokens'], [n.commander, 'Commander cards']].map(([v, t]) => `<div><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join('');
+  $('#tabs').innerHTML = DATA.binders.map(b => `<button role="tab" data-b="${b.id}">${esc(b.short)}</button>`).join('');
+  $('#secs').innerHTML = '<h2>Sections</h2>' + DATA.binders.map(b => {
+    const secs = []; for (const c of CARDS){ if (c.binder !== b.id) continue; const l = secs[secs.length - 1]; if (!l || l.n !== c.section) secs.push({n: c.section, a: c, z: c, k: 0}); secs[secs.length - 1].z = c; secs[secs.length - 1].k++; }
+    return `<h3>${esc(b.title)}</h3><div class="sl">${secs.map(s => `<button data-b="${b.id}" data-s="${s.a.side}"><i style="background:${colorOf(s.a)}"></i><span><b>${esc(s.n)}</b><em>#${esc(s.a.label)}–${esc(s.z.label)} · ${s.k} cards</em></span><small>p. ${pg(s.a.side)}${s.a.side !== s.z.side ? '–' + pg(s.z.side) : ''}</small></button>`).join('')}</div>`;
+  }).join('');
+  $('#kit').innerHTML = DATA.binders.map(b => `<div><h3>${esc(b.short)}</h3><p>${esc(b.product)}. ${CARDS.filter(c => c.binder === b.id).length} cards on ${MAX[b.id]} of ${b.sides} sides, ${b.cols}×${b.rows} pockets a side. ${b.holder === 'toploader' ? 'Penny sleeve, then a 35pt 3×4 toploader, then the pocket.' : 'Penny sleeves.'}</p></div>`).join('')
+    + (plan === 'xxl' ? '<div><h3>Trade-offs</h3><p>One place for everything, but it is big (about 46 × 35 cm) and heavy when full, and its pockets take sleeved cards, not toploaders. Double-sleeve the pricier cards instead.</p></div>' : '');
+  show(b, k, hit);
+}
+function start(){ const h = parseHash(); loadPlan(h ? h.plan : 'three', h ? h.b : 1, h ? h.k : 0); }
+
+$('#prev').onclick = () => show(B, CUR - 1);
+$('#next').onclick = () => show(B, CUR + 1);
+$('#tabs').onclick = e => { const t = e.target.closest('button'); if (t) show(+t.dataset.b, 0); };
+$('#plans').onclick = e => { const t = e.target.closest('button'); if (t && t.dataset.p !== PLAN) loadPlan(t.dataset.p, 1, 0); };
+$('#secs').onclick = e => { const t = e.target.closest('button[data-s]'); if (!t) return; show(+t.dataset.b, (+t.dataset.s) >> 1); $('#spread').scrollIntoView({behavior: 'smooth', block: 'start'}); };
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){ $('#zoom').hidden = true; $('#hits').hidden = true; return; }
+  if (e.target.tagName === 'INPUT' || !$('#zoom').hidden) return;
+  if (e.key === 'ArrowLeft') show(B, CUR - 1); if (e.key === 'ArrowRight') show(B, CUR + 1);
+});
+const q = $('#q'), hits = $('#hits');
+q.oninput = () => {
+  const v = q.value.trim().toLowerCase(); if (!v){ hits.hidden = true; return; }
+  const m = v.match(/^#?(sds|trc|t)?\s*(\d+)$/); const nv = m ? (m[1] === 't' ? 't' + m[2] : m[1] ? m[1] + ' ' + m[2] : m[2]) : null;
+  const r = CARDS.filter(c => c.name.toLowerCase().includes(v) || (nv && c.label.toLowerCase() === nv)).slice(0, 30);
+  hits.innerHTML = r.length ? r.map(c => `<button data-b="${c.binder}" data-s="${c.side}" data-p="${esc(pid(c))}"><span>#${esc(c.label)} ${esc(c.name)}</span><small>Binder ${c.binder} · p. ${pg(c.side)} · pocket ${c.pocket}</small></button>`).join('') : '<div style="padding:10px 14px;color:var(--soft)">No match</div>';
+  hits.hidden = false;
+};
+hits.onclick = e => { const t = e.target.closest('button'); if (!t) return; hits.hidden = true; q.value = ''; show(+t.dataset.b, (+t.dataset.s) >> 1, t.dataset.p); $('#spread').scrollIntoView({behavior: 'smooth', block: 'start'}); };
+document.addEventListener('click', e => { if (!e.target.closest('.find')) hits.hidden = true; });
+$('#spread').addEventListener('click', e => {
+  const b = e.target.closest('.pk[data-k]'); if (!b) return;
+  const c = CARDS.find(x => x.label === b.dataset.k); if (!c) return;
+  const s = SCRY[key(c.set, c.num)];
+  const z = $('#zoom'), im = $('#zimg'); const u = safeImg(s && (s.big || s.img));
+  im.src = u || ''; im.alt = c.name; im.hidden = !u;
+  $('#zt').textContent = `#${c.label} ${c.name} · ${strip(c.section)} · ${c.finish} · Binder ${c.binder}, ${label(c.side)}, pocket ${c.pocket}`;
+  const zs = $('#zs'); zs.href = s && /^https:\/\/scryfall\.com\//.test(s.uri) ? s.uri : `https://scryfall.com/card/${encodeURIComponent(c.set)}/${encodeURIComponent(c.num)}`;
+  z.hidden = false; $('#zx').focus();
+});
+$('#zx').onclick = () => { $('#zoom').hidden = true; };
+$('#zoom').addEventListener('click', e => { if (e.target.id === 'zoom' || e.target.id === 'zimg') $('#zoom').hidden = true; });
+window.addEventListener('hashchange', () => { const h = parseHash(); if (!h) return; if (h.plan !== PLAN) loadPlan(h.plan, h.b, h.k); else if (h.b !== B || h.k !== CUR) show(h.b, h.k); });
+start();
+}
+</script>
+</body>
+</html>

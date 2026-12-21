@@ -55,6 +55,17 @@ are © Wizards of the Coast. This is an unofficial fan page.
 | [We Are the Borg](https://mkolakowski.github.io/deck-library/#we-are-the-borg) | Commander | 2/5 Casual | mytodayforever | [.dck](decks/we-are-the-borg.dck) |
 | [Blight Curse](https://mkolakowski.github.io/deck-library/#blight-curse) | Commander | 2/5 Casual | mytodayforever | [.dck](decks/blight-curse.dck) |
 
+## Binders
+
+[Binders](https://mkolakowski.github.io/deck-library/binders.html) is a pocket-by-pocket plan for a Star Trek (TRK)
+master set, with each card's art loaded live from Scryfall. It has two plans:
+
+- **Three binders:** the main set, basics and tokens in a 9-pocket zip binder; alternate art, Stardates and the surge foil
+  chase in a 9-pocket toploader binder; the Commander set's Collector Booster cards in a third 9-pocket binder.
+- **One XXL binder:** all 864 cards in a Vault X 16-Pocket Exo-Tec Zip Binder XXL (4×4 pockets, 1,088 capacity).
+
+The plans live in `binders/star-trek.json` and `binders/star-trek-xxl.json`.
+
 ## Publishing with GitHub Pages
 
 1. In the repository, go to **Settings → Pages**.

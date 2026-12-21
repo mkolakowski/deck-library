@@ -73,6 +73,16 @@ card data and images live from the Scryfall API, so there is no build step and n
 7. **Validate:** `python tools/validate.py --playmat <path to playmat checkout>` must report 0 errors.
 8. **Commit and push to `main`.** GitHub Pages publishes within a minute or two.
 
+## Binders page
+
+- `binders.html` shows collection binder plans spread by spread (one file, same look and Scryfall cache as `index.html`).
+- Each plan is a JSON file in `binders/`: `binders` lists each binder (`id`, `title`, `short`, `holder` sleeve or
+  toploader, `cols`, `rows`, `sides`, `product`, `note`); `cards` rows follow `fields`
+  (binder, side, pocket, Scryfall set code, collector number, label shown as "#label", name, section, group, finish).
+  Sides count from 1 (page 1 front); pockets run left to right, top to bottom.
+- `star-trek.json` is the three-binder plan, `star-trek-xxl.json` the one-binder plan; both are listed in `PLANS` in
+  `binders.html`. When a plan changes, regenerate its JSON and keep every (binder, side, pocket) unique.
+
 ## Things to keep
 
 - The site must keep working with no build step: plain HTML, CSS and JavaScript, no frameworks.
