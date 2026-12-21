@@ -110,7 +110,10 @@ card data and images live from the Scryfall API, so there is no build step and n
   the inner display (951 × 585 on its side) and 385 × 571 in split view. The life board, turn controls included, must fit 382 × 580
   without scrolling, with up to 6 players. Also check 320 wide and a desktop size, in light and dark.
 - `app.css` keeps one nav across the top at every size, by Matthew's choice: five tabs with the icon over the label (phones), one slim
-  row (short and wide), or brand plus tabs (roomy). `--nt` is the space it takes; `--nb` and `--nl` stay 0 but are kept for the pages that read them. Use `--st`, `--sr`, `--sb`, `--sl` for safe areas, each side on its own: the Duo's left and right differ.
+  row (short and wide), or brand plus tabs (roomy). `--nt` is the space it takes; `--nb` and `--nl` stay 0 but are kept for the pages that read them.
+  When the top safe area is tall (over 20px: the Duo's status bar keeps only time and Wi-Fi in the top-right corner), the nav moves up
+  into it (`--stt` 0), keeps 120px clear on the right (`--rs`) and is `--nh` tall to clear the status icons; `--nt` is worked out so
+  `calc(var(--nt) + var(--st))` still marks where the nav ends. Use `--st`, `--sr`, `--sb`, `--sl` for safe areas, each side on its own: the Duo's left and right differ.
 - `sw.js` needs no version bump. Pages and scripts load from the cache, refresh in the background, and offer a reload if they
   changed; decks and binder plans are network first. Add any new page, script, style or font to `FILES` in `sw.js`.
 - The `<header class="shell">` markup is the same in all three pages. Change it in all three.
