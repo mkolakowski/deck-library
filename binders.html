@@ -2,12 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Binders · Deck Library</title>
 <meta name="description" content="A page-by-page binder plan for a Magic: The Gathering Star Trek master set, with card art in every pocket.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%226%22 y=%223%22 width=%2220%22 height=%2226%22 rx=%223%22 fill=%22%231f4a33%22/%3E%3Crect x=%229%22 y=%226%22 width=%2214%22 height=%2210%22 rx=%221%22 fill=%22%23e0b04f%22/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#e9efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1a14" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Deck Library">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 /* Same felt-and-brass look as index.html. The binder opens on the mat: one two-page spread at a time,
    nine pockets a side, each card's art with its number and name underneath. */
@@ -23,17 +27,11 @@ a{color:inherit}
 button,input{font:16px Inter,sans-serif}
 :focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.top{background:radial-gradient(120% 140% at 20% 0%,var(--felt2),var(--felt));color:var(--on-felt);padding:22px max(5vw,16px)}
-.top .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:flex-end;justify-content:space-between;max-width:1240px;margin:0 auto}
-.top h1{margin:0;font-size:clamp(30px,5vw,46px);font-weight:700}
-.top h1 a{text-decoration:none}
-.top p{margin:4px 0 0;opacity:.85;max-width:64ch;font-size:15px}
-.crumb{display:inline-flex;align-items:center;min-height:36px;font-weight:600;font-size:14px;text-decoration:none;opacity:.9}
 .stats{display:flex;flex-wrap:wrap;gap:8px 24px}
 .stats div{display:flex;flex-direction:column}.stats b{font:700 30px/1 "Barlow Condensed",sans-serif;color:var(--brass)}
-.top .stats b{color:#e0b04f}.stats span{font-size:13px;opacity:.85}
-.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.bar .row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
+.stats span{font-size:13px;opacity:.85}
+.plans{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.plans .seg{flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}.plans .seg button{flex:none}
+.bar{position:sticky;top:calc(var(--nt) + var(--st));z-index:5;background:var(--bg);margin:0 calc(var(--pad)*-1) 6px;padding:6px var(--pad);display:flex;gap:8px;align-items:center}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-wrap:wrap}
 .seg button{border:0;background:var(--card);color:var(--ink);min-height:44px;padding:0 14px;cursor:pointer;font-weight:600;font-size:15px}
 .seg button[aria-selected=true]{background:var(--felt);color:var(--on-felt)}
@@ -41,15 +39,14 @@ button,input{font:16px Inter,sans-serif}
 .nav{display:flex;gap:6px;align-items:center}
 .nav button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:700;font-size:18px}
 .nav button:disabled{opacity:.4;cursor:default}
-#where{font:700 21px "Barlow Condensed",sans-serif;min-width:9ch;text-align:center}
-.find{flex:1 1 220px;position:relative}
+#where{font:700 19px "Barlow Condensed",sans-serif;min-width:5.6em;text-align:center;white-space:nowrap}
+.find{flex:1 1 0;position:relative}
 .find input{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
 #hits{position:absolute;left:0;right:0;top:48px;background:var(--card);border:1px solid var(--line);border-radius:10px;max-height:340px;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 #hits[hidden]{display:none}
 #hits button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 14px;cursor:pointer;color:var(--ink)}
 #hits button:hover,#hits button:focus{background:var(--bg)}
 #hits small{color:var(--soft);margin-left:auto;white-space:nowrap}
-main{padding:20px max(5vw,16px) 40px;max-width:1240px;margin:0 auto}
 .bt{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin:0 0 10px}
 .bt h2{margin:0;font-size:28px}.bt span{color:var(--soft);font-size:14px}
 .spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--page);border-radius:16px;padding:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
@@ -71,8 +68,11 @@ main{padding:20px max(5vw,16px) 40px;max-width:1240px;margin:0 auto}
 .cap b{color:#e0b04f;font-weight:600}
 .cover{display:grid;place-items:center;height:100%;min-height:200px;color:#9fb0a5;font-size:14px;border:1px dashed #2c3b32;border-radius:10px;text-align:center;padding:20px}
 .status{color:var(--soft);font-size:13px;margin:10px 0 0}
-@media(max-width:700px){.spread{grid-template-columns:minmax(0,1fr);padding:8px}.side+.side{border-left:0;border-top:2px solid rgba(0,0,0,.55);box-shadow:none;margin-top:10px;padding-top:12px}.cap{font-size:11px}}
+@media(max-width:700px){.side:has(>.cover){display:none}.side:has(>.cover)+.side{border:0;margin:0;padding-top:4px}.spread{grid-template-columns:minmax(0,1fr);padding:8px}.side+.side{border-left:0;border-top:2px solid rgba(0,0,0,.55);box-shadow:none;margin-top:10px;padding-top:12px}.cap{font-size:11px}}
+.about{margin:26px 0 0}.about p{margin:0 0 12px;color:var(--soft);max-width:64ch}
 .secs{margin:30px 0 0}
+@media(max-width:700px),(max-height:480px){.bt h2{font-size:23px}.seg button{padding:0 10px;font-size:14px}#hits{right:auto;left:auto;right:0;width:min(86vw,340px)}}
+@media(max-height:480px) and (min-width:500px){.zoom{grid-template:minmax(0,1fr)/auto minmax(0,200px);justify-content:center;gap:18px}.zoom img{width:calc((100dvh - 32px) * 488 / 680)}}
 .secs h2{font-size:30px;margin:0 0 6px}
 .secs h3{font-size:21px;margin:18px 0 8px;color:var(--soft)}
 .sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
@@ -86,37 +86,43 @@ main{padding:20px max(5vw,16px) 40px;max-width:1240px;margin:0 auto}
 .kit h3{margin:0 0 4px;font-size:21px}.kit p{margin:0;color:var(--soft);font-size:14.5px}
 .zoom{position:fixed;inset:0;z-index:8;background:rgba(6,12,9,.88);display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;padding:16px;gap:10px}
 .zoom[hidden]{display:none}
-.zoom img{width:min(92vw,460px,calc((100vh - 140px) * 488 / 680));aspect-ratio:488/680;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);object-fit:cover;background:#16211b}
+.zoom img{width:min(92vw,460px,calc((100dvh - 120px) * 488 / 680));aspect-ratio:488/680;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);object-fit:cover;background:#16211b}
 .zoom .zb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;color:#f3efe2;font-size:15px;text-align:center}
 .zoom .zb a,.zoom .zb button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#f3efe2;font:600 15px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
-footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:13px}
+footer{max-width:1240px;margin:0 auto;color:var(--soft);font-size:13px}
 </style>
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header class="top">
-  <div class="row">
-    <div><a class="crumb" href="./">← Deck Library</a><h1>Star Trek master set binders</h1>
-    <p>Every pocket of the binder plan, with each card's art. Two plans: three zip binders (sleeves, toploaders, Commander), or everything in one 16-pocket XXL binder. Signed headliners aren't counted.</p></div>
-    <div class="stats" id="stats"></div>
-  </div>
+<header class="shell">
+  <a class="brand" href="./"><img src="icons/icon.svg" alt="" width="32" height="32">Deck Library</a>
+  <nav aria-label="Main">
+    <a data-n="home" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+    <a data-n="life" href="cheatsheet.html#track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.600A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.400C19 15.6 12 20 12 20z"/></svg>Life</a>
+    <a data-n="rules" href="cheatsheet.html#rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2zM12 6v14"/></svg>Rules</a>
+    <a data-n="words" href="cheatsheet.html#words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18L7.5 6h1L13 18M4.6 14h6.8M20.5 12v6"/><circle cx="17.7" cy="15" r="2.8"/></svg>Keywords</a>
+    <a data-n="decks" href="./#library"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="11" height="14" rx="2"/><path d="M9 3h9a2 2 0 0 1 2 2v12"/></svg>Decks</a>
+  </nav>
 </header>
-<div class="bar"><div class="row">
-  <div class="seg" role="tablist" aria-label="Plan" id="plans"><button role="tab" data-p="three">Three binders</button><button role="tab" data-p="xxl">One XXL binder</button></div>
-  <div class="seg" role="tablist" aria-label="Binder" id="tabs"></div>
-  <div class="nav"><button id="prev" aria-label="Previous spread">‹</button><span id="where" aria-live="polite"></span><button id="next" aria-label="Next spread">›</button></div>
-  <div class="find"><input id="q" type="search" placeholder="Find a card, or a number like 359, SDS 8, T13, TRC 180" autocomplete="off" aria-label="Find a card"><div id="hits" hidden></div></div>
-</div></div>
 <main>
-  <div class="bt"><h2 id="btitle"></h2><span id="bnote"></span></div>
+  <div class="ph"><h1>Binders</h1><a href="./#library">Decks →</a></div>
+  <div class="plans"><div class="seg" role="tablist" aria-label="Plan" id="plans"><button role="tab" data-p="three">Three binders</button><button role="tab" data-p="xxl">One XXL binder</button></div>
+  <div class="seg" role="tablist" aria-label="Binder" id="tabs"></div></div>
+  <div class="bar"><div class="nav"><button id="prev" aria-label="Previous spread">‹</button><span id="where" aria-live="polite"></span><button id="next" aria-label="Next spread">›</button></div>
+  <div class="find"><input id="q" type="search" placeholder="Find a card" autocomplete="off" aria-label="Find a card by name, or a number like 359, SDS 8, T13 or TRC 180"><div id="hits" hidden></div></div></div>
+  <div class="bt"><h2 id="btitle"></h2></div>
   <div class="spread" id="spread"><div class="cover">Loading the binder plan…</div></div>
   <p class="status" id="status">Tap a card to enlarge it. Pages are numbered front (F) and back (B); pockets run left to right, top to bottom.</p>
+  <section class="about"><p>Every pocket of a Star Trek master set, with each card's art. Two plans: three zip binders (sleeves, toploaders, Commander), or everything in one 16-pocket XXL binder. Signed headliners aren't counted.</p><p id="bnote"></p><div class="stats" id="stats"></div></section>
   <section class="secs" id="secs"></section>
   <section class="kit" id="kit"></section>
 </main>
 <footer>Card data and images from <a href="https://scryfall.com">Scryfall</a>. Magic: The Gathering cards and art © Wizards of the Coast; Star Trek © CBS Studios. This is an unofficial fan page, not endorsed by Wizards or Scryfall.</footer>
 <div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Card"><img id="zimg" alt=""><div class="zb"><span id="zt"></span><a id="zs" href="#">Scryfall</a><button id="zx">Close</button></div></div>
+<script src="app.js"></script>
 <script>
 {
+APP.nav('decks');
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {get(k, d){ try { return JSON.parse(localStorage.getItem('decklib.' + k)) ?? d; } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem('decklib.' + k, JSON.stringify(v)); } catch(e){} }};

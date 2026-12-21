@@ -3,37 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Commander cheat sheet · Deck Library</title>
+<title>Life counter · Deck Library</title>
 <meta name="description" content="A phone-friendly Commander cheat sheet with a life counter, commander damage and poison trackers, keyword search, and printable PDFs.">
-<meta name="theme-color" content="#1f4a33">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%226%22 y=%223%22 width=%2220%22 height=%2226%22 rx=%223%22 fill=%22%231f4a33%22/%3E%3Crect x=%229%22 y=%226%22 width=%2214%22 height=%2210%22 rx=%221%22 fill=%22%23e0b04f%22/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#e9efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1a14" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Deck Library">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
-/* Same felt-and-brass look as index.html. Phone first: the tracker opens first, tabs sit at the bottom under the thumb. */
+/* Life counter, rules, keywords, deck building and the printable sheets. Shell and nav: app.css. Words and rules: ref.js. */
 :root{color-scheme:light dark;
   --bg:light-dark(#e9efe8,#0f1a14);--felt:light-dark(#1f4a33,#163826);--felt2:light-dark(#2b5e42,#1d4630);
   --card:light-dark(#fffdf7,#1b2620);--ink:light-dark(#16201a,#e8eee9);--soft:light-dark(#566559,#9fb0a5);
-  --line:light-dark(#d6ddd5,#2c3b32);--brass:light-dark(#a8741a,#e0b04f);--on-felt:#f3efe2;--bad:light-dark(#b9412f,#e07a63)}
+  --line:light-dark(#d6ddd5,#2c3b32);--brass:light-dark(#a8741a,#e0b04f);--on-felt:#f3efe2}
 *{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0}
 p{margin:0}a{color:inherit}
 button,input,select{font:16px Inter,sans-serif}
 button{touch-action:manipulation}
 :focus-visible{outline:3px solid var(--brass);outline-offset:2px}
-.top{background:radial-gradient(120% 140% at 20% 0%,var(--felt2),var(--felt));color:var(--on-felt);padding:10px max(5vw,16px) 12px}
-.wrap{max-width:900px;margin:0 auto}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px}
-.crumb{display:inline-flex;align-items:center;min-height:36px;font-weight:600;font-size:14px;text-decoration:none;opacity:.9}
-.top h1{font-size:clamp(26px,6vw,40px);font-weight:700}
-main{padding:14px max(4vw,12px) 32px}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabs button{border:0;background:none;color:var(--soft);min-height:60px;padding:6px 2px;font:600 17px "Barlow Condensed",Inter,sans-serif;cursor:pointer;border-top:3px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tabs button[aria-selected=true]{color:var(--ink);border-top-color:var(--brass)}
-@media(min-width:760px){body{padding-bottom:0}.tabs{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);grid-template-columns:repeat(5,130px);justify-content:center;padding:0}.tabs button{flex-direction:row;gap:8px;min-height:52px;font-size:19px;border-top:0;border-bottom:3px solid transparent}.tabs button[aria-selected=true]{border-bottom-color:var(--brass)}main{padding-top:20px}}
 .act{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-weight:600;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
 .act.main{background:var(--brass);border-color:var(--brass);color:#1b1305}
 .act[aria-pressed=true]{background:var(--felt);border-color:var(--felt);color:var(--on-felt)}
@@ -42,41 +33,51 @@ main{padding:14px max(4vw,12px) 32px}
 .soft{color:var(--soft);font-size:14px}
 
 /* tracker */
-.tiles{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ /* The board fills the screen under the nav: tiles stretch, the turn panel sits below them, tools are one scroll away. */
+.board{display:flex;flex-direction:column;gap:8px;min-height:calc(100svh - var(--nt) - var(--nb) - var(--st) - var(--sb) - 16px)}
+#track{margin-top:-6px}
+.tiles{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(126px,1fr);flex:1}
+.tiles:is([data-n="5"],[data-n="6"]){grid-auto-rows:minmax(116px,1fr)}.tiles:is([data-n="5"],[data-n="6"]) .nm{min-height:38px}
 .tiles[data-n="1"],.tiles.flip2{grid-template-columns:minmax(0,1fr)}
 .tiles[data-n="3"] .tile:last-child,.tiles[data-n="5"] .tile:last-child{grid-column:1/-1}
-@media(min-width:760px){.tiles[data-n="3"],.tiles[data-n="5"],.tiles[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles[data-n="3"] .tile:last-child,.tiles[data-n="5"] .tile:last-child{grid-column:auto}}
-.tile{--c:#1f4a33;background:var(--c);color:#fff;border-radius:14px;position:relative;overflow:hidden;min-height:172px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;-webkit-user-select:none;user-select:none;border:3px solid transparent}
+@media(min-width:760px){.board{min-height:min(calc(100svh - var(--nt) - 44px),760px)}#track{margin-top:0}.tiles[data-n="3"],.tiles[data-n="5"],.tiles[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles[data-n="3"] .tile:last-child,.tiles[data-n="5"] .tile:last-child{grid-column:auto}}
+.tile{--c:#1f4a33;background:var(--c);color:#fff;border-radius:14px;position:relative;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;-webkit-user-select:none;user-select:none;border:3px solid transparent}
 .tile.turn{border-color:#e0b04f}
 .tile.flip{transform:rotate(180deg)}
 .tile .nm{border:0;background:none;color:#fff;font:600 19px/1.1 "Barlow Condensed",Inter,sans-serif;min-height:44px;padding:0 12px;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}
 .tile .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tile .nm em{font:600 13px Inter,sans-serif;background:rgba(255,255,255,.18);border-radius:99px;padding:4px 10px;flex:none}
-.mid{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:88px}
+.mid{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:48px;container-type:size}
 .mid button{border:0;background:none;color:rgba(255,255,255,.75);font:600 32px/1 Inter,sans-serif;cursor:pointer;display:flex;align-items:center;-webkit-touch-callout:none}
 .mid .dn{justify-content:flex-start;padding-left:14px}.mid .up{justify-content:flex-end;padding-right:14px}
 .mid button:active{background:rgba(255,255,255,.12)}
-.life{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:700 clamp(58px,17vw,84px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.life{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:700 clamp(46px,min(46cqw,92cqh),150px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
 .delta{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font:700 18px Inter,sans-serif;color:#ffe2a6;opacity:0;transition:opacity .2s;pointer-events:none}
 .delta.on{opacity:1}
-.bad{display:flex;flex-wrap:wrap;gap:4px;padding:0 10px 10px;min-height:34px;align-items:flex-end}
+.bad{display:flex;flex-wrap:wrap;gap:4px;padding:0 8px 8px;min-height:12px;align-items:flex-end}
 .bad span{font:600 13px/1 Inter,sans-serif;background:rgba(0,0,0,.32);border-radius:6px;padding:5px 7px}
 .bad .hot{background:#ffd9a0;color:#2b1a00}
 .tile.out{filter:grayscale(.85);opacity:.75}
 .tile .dead{position:absolute;left:0;right:0;top:44px;text-align:center;font:700 17px "Barlow Condensed",sans-serif;pointer-events:none;color:#ffd9a0}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
-.turnbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
-.turnbar b{font:700 24px/1.1 "Barlow Condensed",sans-serif;display:block}
-.phases{display:flex;gap:6px;overflow-x:auto;margin:12px -14px 0;padding:2px 14px 6px;scrollbar-width:none}
-.phases::-webkit-scrollbar{display:none}
-.phases button{flex:none;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:600 17px "Barlow Condensed",Inter,sans-serif;cursor:pointer}
-.phases button[aria-pressed=true]{background:var(--felt);border-color:var(--felt);color:var(--on-felt)}
+.board .panel{margin:0;padding:8px 8px 8px 12px}
+.turnbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.turnbar>div{overflow:hidden}.turnbar b{font:700 22px/1.1 "Barlow Condensed",sans-serif;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.turnbar .soft{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
+.turnbar .act{padding:0 12px}#undo{width:44px;padding:0}
+.phases{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0 0 -4px}
+.phases button{min-height:46px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0;font:600 15px/1.1 "Barlow Condensed",Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.phases button i{font-style:normal;display:block;font-size:13px;color:var(--soft)}
+.phases button[aria-pressed=true],.phases button[aria-pressed=true] i{background:var(--felt);border-color:var(--felt);color:var(--on-felt)}
+@media(min-width:600px){.phases button{font-size:18px}.phases button i{display:inline;font-size:inherit}.phases button i::after{content:" :"}}
+/* Cover screen on its side, or a phone in landscape: tiles left, turn panel right */
+@media(min-width:500px) and (max-height:480px){.board{display:grid;grid-template-columns:minmax(0,1fr) 172px}.board .tiles{grid-auto-rows:minmax(104px,1fr)}.board .panel{display:flex;flex-direction:column;justify-content:space-between;padding:10px}.turnbar{grid-template-columns:44px minmax(0,1fr)}.turnbar>div{grid-column:1/-1;order:-1}.phases{grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0 0}.phases button{min-height:38px;font-size:16px}.phases button i{display:inline;font-size:inherit}.phases button i::after{content:" :"}.phases button:last-child{grid-column:1/-1}}
 .roll{font:700 20px "Barlow Condensed",sans-serif}.roll:not(:empty){margin-top:10px}
 .storm{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
 .storm button,.step button{border:0;background:none;color:var(--ink);width:46px;min-height:46px;font-size:22px;font-weight:600;cursor:pointer}
 .storm b{min-width:6.2ch;text-align:center;font-size:15px}
 details.panel{padding:0 14px}
-details.panel>summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:8px;list-style:none;font:700 21px "Barlow Condensed",Inter,sans-serif}
+details.panel>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;list-style:none;font:700 21px "Barlow Condensed",Inter,sans-serif}
 details.panel>summary::-webkit-details-marker{display:none}
 details.panel>summary::before{content:'▸';color:var(--brass)}details.panel[open]>summary::before{content:'▾'}
 details.panel>div{padding:0 0 16px;display:flex;flex-direction:column;gap:10px}
@@ -99,8 +100,8 @@ dialog::backdrop{background:rgba(6,12,9,.6)}
 /* reference */
 .lose{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media(min-width:600px){.lose{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.lose div{background:var(--felt);color:var(--on-felt);border-radius:12px;padding:12px}
-.lose b{display:block;font:700 44px/1 "Barlow Condensed",sans-serif;color:#e0b04f}.lose span{font-size:14px;line-height:1.3;display:block;margin-top:4px}
+.lose div{background:var(--felt);color:var(--on-felt);border-radius:12px;padding:8px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:center;min-height:58px}
+.lose b{font:700 36px/1 "Barlow Condensed",sans-serif;color:#e0b04f}.lose span{font-size:13.5px;line-height:1.25}
 ol.turn{margin:0;padding:0;list-style:none;counter-reset:s}
 ol.turn li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 10px;padding:8px 0;border-bottom:1px solid var(--line)}
 ol.turn li:last-child{border:0}
@@ -110,15 +111,11 @@ ul.pl{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}thead th{font-size:14px;color:var(--soft)}
 td.y{font-weight:600;color:light-dark(#1f6b43,#7fd0a0)}
-.find{position:sticky;top:0;z-index:3;background:var(--bg);padding:4px 0 8px}
-@media(min-width:760px){.find{top:55px}}
+.find{position:sticky;top:calc(var(--nt) + var(--st));z-index:3;background:var(--bg);padding:6px 0;margin-top:-6px}
 .find input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-weight:600;font-size:14px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--felt);border-color:var(--felt);color:var(--on-felt)}
-.kws{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
-.kw{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 10px}
-.kw svg{width:24px;height:24px;margin-top:1px}.kw h3{font-size:20px}.kw h3 small{font:600 12px Inter,sans-serif;color:var(--brass);margin-left:6px}.kw p{font-size:15px;line-height:1.4;margin-top:2px}
 .mix{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}.mix i{aspect-ratio:2/3;border-radius:2px;border:1px solid light-dark(rgba(0,0,0,.35),rgba(255,255,255,.45))}
 .mixl{display:grid;grid-template-columns:16px 32px minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:15px}.mixl i{width:16px;height:16px;border-radius:3px;border:1px solid light-dark(rgba(0,0,0,.35),rgba(255,255,255,.45))}.mixl b{text-align:right}.mixl em{font-style:normal;color:var(--soft)}
 .br{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
@@ -127,30 +124,38 @@ td.y{font-weight:600;color:light-dark(#1f6b43,#7fd0a0)}
 .prints{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .prints .panel{margin:0}.prints h2{font-size:25px}.prints .pv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 .prints img{width:100%;height:auto;aspect-ratio:612/792;border-radius:6px;border:1px solid var(--line);background:#fff;display:block}
-footer{max-width:900px;margin:0 auto;padding:0 max(4vw,12px) 28px;color:var(--soft);font-size:13px}
+.wrap{max-width:1000px;margin:0 auto}
+.sub{display:flex;gap:6px;margin:0 0 12px}.sub a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);text-decoration:none;font:600 18px/1 "Barlow Condensed",Inter,sans-serif;white-space:nowrap}.sub a[aria-current]{background:var(--felt);border-color:var(--felt);color:var(--on-felt)}
+.gh{font-size:22px;margin:18px 0 0}.gh+.panel{margin-top:8px}
+footer{max-width:1000px;margin:0 auto;color:var(--soft);font-size:13px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header class="top"><div class="wrap"><h1>Commander cheat sheet</h1><a class="crumb" href="./">← Deck Library</a></div></header>
-<nav class="tabs" role="tablist" aria-label="Sections">
-  <button role="tab" id="t-track" aria-controls="track" data-t="track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.600 12 20 12 20z"/></svg>Life</button>
-  <button role="tab" id="t-rules" aria-controls="rules" data-t="rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h9"/></svg>Rules</button>
-  <button role="tab" id="t-words" aria-controls="words" data-t="words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.500-4.500"/></svg>Keywords</button>
-  <button role="tab" id="t-build" aria-controls="build" data-t="build"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="11" height="14" rx="2"/><path d="M9 3h9a2 2 0 0 1 2 2v12"/></svg>Build</button>
-  <button role="tab" id="t-print" aria-controls="print" data-t="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4v-8h16v8h-3M7 14h10v6H7z"/></svg>Print</button>
-</nav>
+<header class="shell">
+  <a class="brand" href="./"><img src="icons/icon.svg" alt="" width="32" height="32">Deck Library</a>
+  <nav aria-label="Main">
+    <a data-n="home" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+    <a data-n="life" href="cheatsheet.html#track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.600A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.400C19 15.600 12 20 12 20z"/></svg>Life</a>
+    <a data-n="rules" href="cheatsheet.html#rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.500-4.500-2-8-2v14c3.500 0 6 .5 8 2 2-1.500 4.500-2 8-2V4c-3.500 0-6 .5-8 2zM12 6v14"/></svg>Rules</a>
+    <a data-n="words" href="cheatsheet.html#words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18L7.5 6h1L13 18M4.6 14h6.8M20.5 12v6"/><circle cx="17.7" cy="15" r="2.8"/></svg>Keywords</a>
+    <a data-n="decks" href="./#library"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="11" height="14" rx="2"/><path d="M9 3h9a2 2 0 0 1 2 2v12"/></svg>Decks</a>
+  </nav>
+</header>
 <main class="wrap">
 
-<section id="track" role="tabpanel" aria-labelledby="t-track">
+<section id="track" aria-label="Life counter">
+  <h1 class="vh">Life counter</h1>
+  <div class="board">
   <div class="tiles" id="tiles"></div>
   <div class="panel">
-    <div class="turnbar"><div><b id="tline"></b><span class="soft" id="phint"></span></div><button class="act main" id="next">Next turn</button></div>
+    <div class="turnbar"><div><b id="tline"></b><span class="soft" id="phint"></span></div><button class="act" id="undo" aria-label="Undo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11H9"/></svg></button><button class="act main" id="next">Next turn</button></div>
     <div class="phases" id="phases" role="group" aria-label="Phase"></div>
+  </div>
   </div>
   <div class="panel">
     <div class="row">
-      <button class="act" id="undo">Undo</button>
       <button class="act" data-roll="20">D20</button><button class="act" data-roll="6">D6</button><button class="act" data-roll="coin">Coin</button><button class="act" data-roll="player">Who starts?</button>
       <button class="act" id="day"></button>
       <span class="storm"><button data-storm="-1" aria-label="One less spell this turn">−</button><b id="storm"></b><button data-storm="1" aria-label="One more spell this turn">+</button></span>
@@ -169,38 +174,36 @@ footer{max-width:900px;margin:0 auto;padding:0 max(4vw,12px) 28px;color:var(--so
   <p class="soft" style="margin-top:12px">Tap − or + for 1. Hold for 10. Tap a name for commander damage, poison, tax and more.</p>
 </section>
 
-<section id="rules" role="tabpanel" aria-labelledby="t-rules" hidden>
-  <div class="lose"><div><b>0</b><span>life</span></div><div><b>21</b><span>combat damage from one commander</span></div><div><b>10</b><span>poison counters</span></div><div><b>Empty</b><span>library when you have to draw</span></div></div>
-  <details class="panel" open><summary>Your turn</summary><div>
-    <ol class="turn"><li><b>Untap</b><span>All your permanents. Nobody can respond.</span></li><li><b>Upkeep</b><span>Upkeep triggers happen.</span></li><li><b>Draw</b><span>One card. In a multiplayer game everyone draws on their first turn.</span></li><li><b>Main 1</b><span>Cast spells and play a land. You get one land per turn, in either main phase.</span></li><li><b>Combat</b><span>Attack one or more opponents.</span></li><li><b>Main 2</b><span>Same as Main 1. Play your land here if you haven't yet.</span></li><li><b>End</b><span>End triggers, then discard down to 7. Damage wears off.</span></li></ol>
-    <p><b>Timing:</b> instants, flash and activated abilities work any time you have priority. Everything else needs your main phase and an empty stack. The stack resolves last in, first out.</p></div></details>
-  <details class="panel"><summary>Combat</summary><div><ul class="pl"><li><b>Attack:</b> each attacker can go at a different opponent.</li><li><b>Block:</b> only the player being attacked can block.</li><li><b>Damage:</b> first strike hits first, then everyone else.</li><li>New creatures need haste to attack or use tap abilities.</li></ul></div></details>
-  <details class="panel"><summary>Setup and mulligans</summary><div><ul class="pl"><li>Start at 40 life with 7 cards.</li><li>The first mulligan is free. After that, draw 7 and put one card on the bottom for each extra mulligan.</li><li>When a player leaves, every card they own leaves too, and anything they had stolen goes back.</li></ul></div></details>
-  <details class="panel"><summary>Commander tax and damage</summary><div><ul class="pl"><li><b>Tax:</b> +2 mana for each time you already cast that commander from the command zone, even if it was countered. Casting it from your hand costs no tax.</li><li><b>Damage:</b> only combat damage counts toward 21, and each commander is counted separately.</li><li>The total never resets, even if the commander dies, comes back or is stolen.</li><li>Copies of a commander are not commanders.</li><li>Partners each have their own tax and their own 21.</li></ul></div></details>
-  <details class="panel"><summary>When your commander dies</summary><div><ul class="pl"><li>It goes to the graveyard or exile first. Then you may move it to the command zone.</li><li>Death triggers happen if it went to the graveyard, not if it was exiled.</li><li>If it would go to your hand or library, you can send it to the command zone instead.</li></ul></div></details>
-  <details class="panel"><summary>Will my creature live?</summary><div>
-    <table><thead><tr><th scope="col">Effect</th><th scope="col">Indestructible</th><th scope="col">Hexproof</th></tr></thead><tbody>
-    <tr><th scope="row">Destroy one</th><td class="y">Lives</td><td class="y">Lives</td></tr><tr><th scope="row">Destroy all</th><td class="y">Lives</td><td>Gone</td></tr><tr><th scope="row">Exile one</th><td>Gone</td><td class="y">Lives</td></tr><tr><th scope="row">Exile all</th><td>Gone</td><td>Gone</td></tr><tr><th scope="row">All get −X/−X, to 0 toughness</th><td>Gone</td><td>Gone</td></tr><tr><th scope="row">You sacrifice it</th><td>Gone</td><td>Gone</td></tr></tbody></table>
-    <p class="soft">“One” means an opponent's spell or ability targets it.</p></div></details>
+<section id="rules" aria-label="Rules" hidden>
+  <h1 class="vh">Rules</h1>
+  <nav class="sub" aria-label="Rules pages"><a href="#rules" aria-current="page">Rules</a><a href="#build">Deck building</a><a href="#print">Print</a></nav>
+  <div class="lose"><div><b>0</b><span>life</span></div><div><b>21</b><span>combat damage from one commander</span></div><div><b>10</b><span>poison counters</span></div><div><b>No</b><span>card left when you have to draw</span></div></div>
+  <div id="rlist"></div>
 </section>
 
-<section id="words" role="tabpanel" aria-labelledby="t-words" hidden>
-  <div class="find"><input id="q" type="search" placeholder="Search keywords, like blight" aria-label="Search keywords" autocomplete="off"><div class="chips" id="chips" role="group" aria-label="Filter"></div></div>
+<section id="words" aria-label="Keywords" hidden>
+  <h1 class="vh">Keywords</h1>
+  <div class="find"><input id="q" type="search" placeholder="Search keywords, like blight" aria-label="Search keywords" autocomplete="off"></div>
+  <div class="chips" id="chips" role="group" aria-label="Filter"></div>
   <p class="soft" id="kcount" role="status" style="margin:2px 0 10px"></p>
   <div class="kws" id="kws"></div>
 </section>
 
-<section id="build" role="tabpanel" aria-labelledby="t-build" hidden>
+<section id="build" aria-label="Deck building" hidden>
+  <h1 class="vh">Commander deck building</h1>
+  <nav class="sub" aria-label="Rules pages"><a href="#rules">Rules</a><a href="#build" aria-current="page">Deck building</a><a href="#print">Print</a></nav>
   <div class="panel" style="margin-top:0"><h2 style="font-size:25px;margin-bottom:4px">A 100-card starting point</h2><p class="soft" style="margin-bottom:12px">One copy of each card, except basic lands. The mix is a rule of thumb.</p><div class="mix" id="mix" role="img" aria-label="1 commander, 37 lands, 10 ramp, 10 card draw, 8 targeted removal, 3 board wipes, 31 theme cards"></div><div class="mixl" id="mixl" style="margin-top:14px"></div></div>
   <details class="panel"><summary>Commanders and color identity</summary><div><ul class="pl"><li><b>Who can be a commander:</b> legendary creatures, legendary Vehicles, legendary Spacecraft with power and toughness, or a card that says so.</li><li><b>Counts for color identity:</b> mana symbols in the cost and rules text, on both faces. Hybrid mana counts as both colors.</li><li><b>Doesn't count:</b> symbols that appear only in reminder text.</li></ul></div></details>
-  <details class="panel" open><summary>Brackets</summary><div><p class="soft">Beta guidelines, as <a href="https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026">updated December 14, 2026</a>. “Safe turns” is roughly how many you can expect before you might lose.</p><div class="br" id="br"></div></div></details>
-  <details class="panel"><summary>The 59 Game Changers</summary><div class="gc" id="gc"></div></details>
+  <details class="panel" id="brackets"><summary>Brackets</summary><div><p class="soft">Beta guidelines, as <a href="https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026">updated December 14, 2026</a>. “Safe turns” is roughly how many you can expect before you might lose.</p><div class="br" id="br"></div></div></details>
+  <details class="panel" id="gamechangers"><summary>The 59 Game Changers</summary><div class="gc" id="gc"></div></details>
 </section>
 
-<section id="print" role="tabpanel" aria-labelledby="t-print" hidden>
+<section id="print" aria-label="Print" hidden>
+  <h1 class="vh">Printable sheets</h1>
+  <nav class="sub" aria-label="Rules pages"><a href="#rules">Rules</a><a href="#build">Deck building</a><a href="#print" aria-current="page">Print</a></nav>
   <div class="prints">
-    <article class="panel"><h2>Commander cheat sheet</h2><p class="soft">Playing on the front. Deck building, brackets and Game Changers on the back.</p><div class="pv"><img src="cheatsheets/commander-cheat-sheet-1.webp" width="612" height="792" loading="lazy" alt="Front: ways to lose, turn order, commander tax and keywords"><img src="cheatsheets/commander-cheat-sheet-2.webp" width="612" height="792" loading="lazy" alt="Back: deck mix, color identity, brackets and Game Changers"></div><div class="row"><a class="act main" href="cheatsheets/commander-cheat-sheet.pdf">Open PDF</a><a class="act" href="cheatsheets/commander-cheat-sheet.pdf" download>Download</a></div></article>
-    <article class="panel"><h2>Rarer keywords</h2><p class="soft">85 less common keywords, A to Z across both sides, with new words from 2026 marked.</p><div class="pv"><img src="cheatsheets/keyword-cheat-sheet-1.webp" width="612" height="792" loading="lazy" alt="Front: keywords from Adapt to Incubate"><img src="cheatsheets/keyword-cheat-sheet-2.webp" width="612" height="792" loading="lazy" alt="Back: keywords from Infect to Wither"></div><div class="row"><a class="act main" href="cheatsheets/keyword-cheat-sheet.pdf">Open PDF</a><a class="act" href="cheatsheets/keyword-cheat-sheet.pdf" download>Download</a></div></article>
+    <article class="panel"><h2>Commander cheat sheet</h2><p class="soft">Playing on the front. Deck building, brackets and Game Changers on the back.</p><div class="pv"><img src="cheatsheets/commander-cheat-sheet-1.webp" width="612" height="792" loading="lazy" alt="Front: ways to lose, turn order, commander tax and keywords"><img src="cheatsheets/commander-cheat-sheet-2.webp" width="612" height="792" loading="lazy" alt="Back: deck mix, color identity, brackets and Game Changers"></div><div class="row"><a class="act main" href="cheatsheets/commander-cheat-sheet.pdf" target="_blank" rel="noopener">Open PDF</a><a class="act" href="cheatsheets/commander-cheat-sheet.pdf" download>Download</a></div></article>
+    <article class="panel"><h2>Rarer keywords</h2><p class="soft">85 less common keywords, A to Z across both sides, with new words from 2026 marked.</p><div class="pv"><img src="cheatsheets/keyword-cheat-sheet-1.webp" width="612" height="792" loading="lazy" alt="Front: keywords from Adapt to Incubate"><img src="cheatsheets/keyword-cheat-sheet-2.webp" width="612" height="792" loading="lazy" alt="Back: keywords from Infect to Wither"></div><div class="row"><a class="act main" href="cheatsheets/keyword-cheat-sheet.pdf" target="_blank" rel="noopener">Open PDF</a><a class="act" href="cheatsheets/keyword-cheat-sheet.pdf" download>Download</a></div></article>
   </div>
   <p class="soft" style="margin-top:14px">Each prints on one sheet of US Letter paper. Choose double-sided and 100% scale.</p>
 </section>
@@ -209,6 +212,8 @@ footer{max-width:900px;margin:0 auto;padding:0 max(4vw,12px) 28px;color:var(--so
 
 <dialog id="sheet" aria-label="Player details"><div class="dh"><input id="pname" maxlength="14" aria-label="Player name" autocomplete="off"><button class="act main" id="done">Done</button></div><div class="db" id="sbody"></div></dialog>
 
+<script src="ref.js"></script>
+<script src="app.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -261,7 +266,7 @@ function paint(){
     el.querySelector('.life').textContent = p.l;
     const dead = el.querySelector('.dead'); dead.hidden = !w; dead.textContent = w ? 'Out: ' + w : '';
     const b = []; if (i === S.mo) b.push('<span>Monarch</span>'); if (i === S.it) b.push('<span>Initiative</span>');
-    if (cd) b.push(`<span class="${cd >= 15 ? 'hot' : ''}">Cmdr ${cd}/21</span>`); if (p.po) b.push(`<span class="${p.po >= 7 ? 'hot' : ''}">Poison ${p.po}</span>`);
+    if (cd) b.push(`<span class="${cd >= 15 ? 'hot' : ''}">Cmdr ${cd}</span>`); if (p.po) b.push(`<span class="${p.po >= 7 ? 'hot' : ''}">Poison ${p.po}</span>`);
     if (p.tx[0]) b.push(`<span>Tax +${p.tx[0] * 2}</span>`); if (p.pt && p.tx[1]) b.push(`<span>Tax 2 +${p.tx[1] * 2}</span>`);
     if (p.en) b.push(`<span>Energy ${p.en}</span>`); if (p.ex) b.push(`<span>Exp ${p.ex}</span>`); if (p.ra) b.push(`<span>Rad ${p.ra}</span>`);
     el.querySelector('.bad').innerHTML = b.join('');
@@ -319,9 +324,9 @@ $('#pname').addEventListener('keydown', e => { if (e.key === 'Enter') $('#sheet'
 $('#done').onclick = () => $('#sheet').close();
 $('#sheet').addEventListener('click', e => { if (e.target === $('#sheet')) $('#sheet').close(); });
 
-$('#phases').innerHTML = PH.map((p, i) => `<button data-p="${i}">${i + 1} : ${p[0]}</button>`).join('');
+$('#phases').innerHTML = PH.map((p, i) => `<button data-p="${i}"><i>${i + 1}</i> ${p[0]}</button>`).join('');
 $('#phases').onclick = e => { const b = e.target.closest('button'); if (b) change(() => { S.ph = +b.dataset.p; }); };
-$('#next').onclick = () => { change(() => { const n = S.p.length; let k = S.a, i = 0; do { k = (k + 1) % n; if (k === S.f) S.t++; } while (++i < n && why(S.p[k])); S.a = k; S.ph = 0; S.sc = 0; }); $('#phases').scrollLeft = 0; };
+$('#next').onclick = () => { change(() => { const n = S.p.length; let k = S.a, i = 0; do { k = (k + 1) % n; if (k === S.f) S.t++; } while (++i < n && why(S.p[k])); S.a = k; S.ph = 0; S.sc = 0; }); };
 $('#undo').onclick = () => { if (!past.length) return; S = JSON.parse(past.pop()); save(); build(); paint(); };
 $('#day').onclick = () => change(() => { S.d = S.d === 1 ? 2 : 1; });
 $$('[data-storm]').forEach(b => b.onclick = () => change(() => { S.sc = Math.max(0, S.sc + +b.dataset.storm); }));
@@ -345,134 +350,15 @@ if (!('wakeLock' in navigator)) $('#wakel').hidden = true;
 async function wake(){ try { lock = $('#wake').checked ? await navigator.wakeLock.request('screen') : (await lock?.release(), null); } catch(e){ $('#wake').checked = false; } }
 $('#wake').onchange = wake; document.addEventListener('visibilitychange', () => { if (!document.hidden && $('#wake').checked) wake(); });
 
-/* ---- keywords: [name, group, meaning, label, common] ---- */
-const GR = {C: ['Counters and size', '#1F66B5', '#fff', '<path d="M10 5v10M5 10h10"/>'], P: ['Paying', '#0F6B63', '#fff', '<circle cx="10" cy="10" r="4.5"/>'], G: ['Graveyard', '#14202E', '#fff', '<path d="M6 15.500V9a4 4 0 0 1 8 0v6.500M4.500 15.500h11"/>'], A: ['Combat', '#C2410C', '#fff', '<path d="M5.500 5.500l9 9M14.500 5.500l-9 9"/>'], T: ['Tokens and cards', '#8FBFEE', '#14202E', '<rect x="6.500" y="4.500" width="7" height="11" rx="1"/>'], S: ['Status and timing', '#FFB27A', '#14202E', '<path d="M6 4.500h8M6 15.500h8M7 4.500c0 4 6 7 6 11M13 4.500c0 4-6 7-6 11"/>']};
-const KW = [
-  ["Adapt N", "C", "No +1/+1 counters on it? Put N on.", "", 0],
-  ["Affinity", "P", "Costs 1 less for each of the named thing you control.", "", 0],
-  ["Afterlife N", "T", "Dies: make N 1/1 flying Spirits.", "", 0],
-  ["Airbend", "S", "Exile it. Its owner may cast it again for 2 mana.", "", 0],
-  ["Amass N", "C", "Put N +1/+1 counters on your Army. No Army? Make a 0/0 one first.", "", 0],
-  ["Annihilator N", "A", "When it attacks, the defending player sacrifices N permanents.", "", 0],
-  ["Ascend", "S", "At 10 permanents you get the city's blessing for the rest of the game.", "", 0],
-  ["Assimilate", "C", "Take control of it. It gets a +1/+1 counter and becomes a Borg artifact creature.", "Star Trek", 0],
-  ["Backup N", "C", "On entering, N +1/+1 counters go on any creature. Another creature also gains its abilities this turn.", "", 0],
-  ["Bargain", "P", "You may sacrifice an artifact, enchantment or token for a bonus.", "", 0],
-  ["Battlefront", "A", "Counts the different opponents you attacked this turn.", "Star Trek", 0],
-  ["Beam me up", "G", "Cast it from your graveyard by returning your creature to hand and paying the cost shown. Then exile it.", "Star Trek", 0],
-  ["Bestow", "P", "Cast it as an Aura instead.", "", 0],
-  ["Blight N", "C", "Put N −1/−1 counters on a creature you control.", "2026", 0],
-  ["Blitz", "P", "It has haste and draws a card when it dies. Sacrifice it at end of turn.", "", 0],
-  ["Cascade", "P", "Exile from the top until a cheaper nonland card. You may cast that free.", "", 0],
-  ["Casualty N", "P", "Sacrifice a creature with power N or more to copy the spell.", "", 0],
-  ["Changeling", "S", "It's every creature type.", "", 0],
-  ["Cloak", "S", "Face down 2/2 with ward 2.", "", 0],
-  ["Collect evidence N", "G", "Exile cards with total mana value N or more from your graveyard.", "", 0],
-  ["Connive", "T", "Draw, then discard. If you discarded a nonland, add a +1/+1 counter.", "", 0],
-  ["Convoke", "P", "Tap your creatures to help pay.", "", 0],
-  ["Craft", "S", "Exile it with the listed materials. It returns transformed.", "", 0],
-  ["Crew N", "A", "Tap creatures with total power N to make it a creature this turn.", "", 0],
-  ["Cycling", "T", "Pay and discard it to draw a card.", "", 0],
-  ["Dash", "P", "It has haste and returns to your hand at the end step.", "", 0],
-  ["Deathtouch", "A", "Any damage it deals to a creature is lethal.", "", 1],
-  ["Defender", "A", "It can't attack.", "", 1],
-  ["Delve", "P", "Exile cards from your graveyard to help pay.", "", 0],
-  ["Dethrone", "C", "Gets a +1/+1 counter when it attacks the player with the most life.", "", 0],
-  ["Discover N", "P", "Exile until a nonland card of value N or less. Cast it free or take it.", "", 0],
-  ["Disguise", "S", "Cast it face down for 3 as a 2/2 with ward 2. Flip it later for its cost.", "", 0],
-  ["Disturb", "G", "Cast it from your graveyard, transformed.", "", 0],
-  ["Double strike", "A", "Deals first-strike damage, then regular damage too.", "", 1],
-  ["Dredge N", "G", "Instead of drawing, mill N and return this to your hand.", "", 0],
-  ["Earthbend N", "C", "Your land becomes a 0/0 creature with haste and N +1/+1 counters.", "", 0],
-  ["Empower Jace N", "T", "Make a Jace token if you have none. Add N loyalty to it.", "2026", 0],
-  ["Endure N", "C", "Choose N +1/+1 counters on it, or an N/N Spirit token.", "", 0],
-  ["Enlist", "A", "When it attacks, tap a creature that isn't attacking to add its power.", "", 0],
-  ["Escape", "G", "Cast it from your graveyard for its escape cost.", "", 0],
-  ["Eternalize", "G", "Exile it from your graveyard to make a 4/4 token copy.", "", 0],
-  ["Evoke", "P", "Cast it for this cost, but sacrifice it when it enters.", "", 0],
-  ["Evolve", "C", "Gets a +1/+1 counter when a bigger creature enters under your control.", "", 0],
-  ["Exert", "A", "Take the bonus. It won't untap in your next untap step.", "", 0],
-  ["Exhaust", "S", "You can use this ability only once.", "", 0],
-  ["Exploit", "T", "Enters: may sacrifice a creature.", "", 0],
-  ["Explore", "C", "Reveal your top card. Take a land. If it's not one, add a +1/+1 counter; you may mill it.", "", 0],
-  ["Extort", "P", "When you cast a spell, pay one white or black to drain each opponent 1.", "", 0],
-  ["Face a dilemma", "S", "You choose one or more modes of a spell or ability.", "Star Trek", 0],
-  ["Federation", "T", "Counts creature types among your non-Borg creatures.", "Star Trek", 0],
-  ["Firebending N", "A", "When it attacks, add N red mana that lasts through combat.", "", 0],
-  ["First strike", "A", "Deals combat damage before creatures without it.", "", 1],
-  ["Flash", "S", "You can cast it any time you could cast an instant.", "", 1],
-  ["Flashback", "G", "Cast it from your graveyard for this cost, then exile it.", "", 0],
-  ["Flying", "A", "Can be blocked only by creatures with flying or reach.", "", 1],
-  ["Forage", "G", "Exile three cards from your graveyard or sacrifice a Food.", "", 0],
-  ["Foretell", "S", "Pay 2 to exile it face down. Cast it on a later turn for its foretell cost.", "", 0],
-  ["Gift", "P", "Promise an opponent a gift to improve the spell.", "", 0],
-  ["Goad", "A", "Until your next turn it must attack each combat, and attack someone other than you if it can.", "", 1],
-  ["Harmonize", "G", "Cast it from your graveyard. Tap a creature to cut the cost by its power. Then exile it.", "", 0],
-  ["Haste", "A", "It can attack and use tap abilities right away.", "", 1],
-  ["Hexproof", "S", "Opponents can't target it.", "", 1],
-  ["Impending N", "S", "It isn't a creature until its N time counters are gone.", "", 0],
-  ["Increment", "C", "Gets a +1/+1 counter if you spend more mana on a spell than its power or toughness.", "2026", 0],
-  ["Incubate N", "T", "Make an Incubator with N +1/+1 counters. Pay 2 to turn it into a 0/0 creature.", "", 0],
-  ["Indestructible", "S", "Damage and \"destroy\" effects don't kill it.", "", 1],
-  ["Infect", "C", "Deals damage as poison to players and −1/−1 counters to creatures.", "", 0],
-  ["Kicker", "P", "Pay extra for a bigger effect.", "", 0],
-  ["Lifelink", "C", "You gain life equal to the damage it deals.", "", 1],
-  ["Madness", "G", "When you discard it, you may cast it for this cost.", "", 0],
-  ["Manifest dread", "S", "Look at your top two cards. One enters face down as a 2/2, one goes to the graveyard.", "", 0],
-  ["Menace", "A", "It can't be blocked except by two or more creatures.", "", 1],
-  ["Mill N", "G", "Put the top N cards of a library into its graveyard.", "", 1],
-  ["Mobilize N", "A", "When it attacks, make N attacking 1/1 Warriors. Sacrifice them at the end step.", "", 0],
-  ["Morph", "S", "Cast it face down for 3 as a 2/2. Flip it later for its cost.", "", 0],
-  ["Mutate", "S", "Merge it with your non-Human creature. Keep all abilities.", "", 0],
-  ["Myriad", "A", "When it attacks, make a copy attacking each other opponent. Exile them after combat.", "", 0],
-  ["Ninjutsu", "A", "Pay and return an unblocked attacker to hand. This enters attacking in its place.", "", 0],
-  ["Offspring", "T", "Pay extra to also get a 1/1 token copy.", "", 0],
-  ["Overload", "P", "Pay this cost to affect each one instead of one target.", "", 0],
-  ["Paradigm", "S", "After it first resolves, cast it free in each of your first main phases.", "2026", 0],
-  ["Persist", "G", "Dies with no −1/−1 counter? It returns with one.", "", 0],
-  ["Phase out", "S", "Treat it as if it doesn't exist until its controller's next untap step.", "", 0],
-  ["Plot", "S", "Pay to exile it now. Cast it free on a later turn.", "", 0],
-  ["Power-up", "S", "Usable only once. It costs less on the turn the card enters.", "2026", 0],
-  ["Prepared", "S", "Once per time it's prepared, cast a copy of the creature's spell.", "2026", 0],
-  ["Proliferate", "C", "Choose any players and permanents with counters. Each gets one more of each kind it already has.", "", 1],
-  ["Protection", "S", "Sources with that quality can't damage, block, target, enchant or equip it.", "", 1],
-  ["Prototype", "P", "Cast it smaller for less mana.", "", 0],
-  ["Prowess", "C", "Gets +1/+1 this turn when you cast a noncreature spell.", "", 0],
-  ["Reach", "A", "It can block creatures with flying.", "", 1],
-  ["Rebound", "S", "Cast it from hand, then again free on your next upkeep.", "", 0],
-  ["Recruit", "T", "Draw, then discard. If you discarded a nonland, make a 1/1 Soldier.", "2026", 0],
-  ["Riot", "C", "Enters with your choice of a +1/+1 counter or haste.", "", 0],
-  ["Saddle N", "A", "Tap creatures with total power N or more to saddle the Mount this turn.", "", 0],
-  ["Scry N", "T", "Look at your top N cards. Keep any on top in any order and put the rest on the bottom.", "", 1],
-  ["Seek out", "T", "Triggers when you draw your second card each turn.", "Star Trek", 0],
-  ["Shroud", "S", "Nobody can target it, not even you.", "", 0],
-  ["Sneak", "A", "Cast it during blocks by returning an unblocked attacker to hand. It enters attacking.", "2026", 0],
-  ["Split second", "S", "Nobody can respond with spells, or abilities other than mana abilities.", "", 0],
-  ["Spree", "P", "Pay for each mode you choose.", "", 0],
-  ["Squad", "T", "Pay extra any number of times. Get a token copy for each.", "", 0],
-  ["Station", "C", "Tap another creature to add charge counters equal to its power.", "", 0],
-  ["Storied", "S", "Control three artifacts, Sagas or legends to get your story for the rest of the game.", "2026", 0],
-  ["Storm", "T", "Copy it for each spell cast before it this turn.", "", 0],
-  ["Strange new worlds", "T", "Counts your lands with different names.", "Star Trek", 0],
-  ["Support N", "C", "Put a +1/+1 counter on each of up to N other creatures.", "", 0],
-  ["Surveil N", "T", "Look at your top N cards. Keep any on top in any order and put the rest in your graveyard.", "", 1],
-  ["Suspect", "A", "It has menace and can't block.", "", 0],
-  ["Suspend N", "S", "Exile it with N time counters. Lose one each upkeep, then cast free.", "", 0],
-  ["Teamwork N", "P", "You may tap creatures with total power N or more as an extra cost.", "2026", 0],
-  ["The Ring tempts you", "S", "Pick a Ring-bearer. It gains another ability each time, up to four.", "", 0],
-  ["Toxic N", "A", "Its combat damage to a player also gives N poison counters.", "", 0],
-  ["Training", "C", "Gets a +1/+1 counter when it attacks with a stronger creature.", "", 0],
-  ["Trample", "A", "Extra combat damage carries over to the player. With deathtouch, 1 damage per blocker is enough.", "", 1],
-  ["Undying", "G", "Dies with no +1/+1 counter? It returns with one.", "", 0],
-  ["Unearth", "G", "Return it from your graveyard with haste. Exile it at end of turn.", "", 0],
-  ["Vigilance", "A", "It attacks without tapping.", "", 1],
-  ["Vivid", "T", "Counts the colors among your permanents, up to five.", "2026", 0],
-  ["Ward N", "S", "When an opponent targets it, their spell or ability is countered unless they pay N.", "", 1],
-  ["Warp", "S", "Cast it for this cost. It's exiled at the end step, and you can cast it again later.", "", 0],
-  ["Waterbend", "P", "Tap your artifacts and creatures to help pay.", "", 0],
-  ["Wither", "C", "Deals damage to creatures as −1/−1 counters.", "", 0]
-];
-const icon = g => `<svg viewBox="0 0 20 20" role="img" aria-label="${GR[g][0]}"><rect width="20" height="20" rx="5" fill="${GR[g][1]}"/><g fill="none" stroke="${GR[g][2]}" stroke-width="2">${GR[g][3]}</g></svg>`;
+ /* ---- rules, from ref.js ---- */
+const cell = v => `<td${v === 'Lives' ? ' class="y"' : ''}>${esc(v)}</td>`;
+const rule = r => `<details class="panel" id="r-${r.id}"><summary>${esc(r.title)}</summary><div>${r.kind === 'steps' ? `<ol class="turn">${r.rows.map(x => `<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ol>`
+  : r.kind === 'table' ? `<table><thead><tr>${r.rows[0].map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${r.rows.slice(1).map(x => `<tr><th scope="row">${esc(x[0])}</th>${x.slice(1).map(cell).join('')}</tr>`).join('')}</tbody></table>`
+  : `<ul class="pl">${r.rows.map(x => `<li><b>${esc(x[0])}:</b> ${esc(x[1])}</li>`).join('')}</ul>`}${r.note ? `<p class="soft">${esc(r.note)}</p>` : ''}</div></details>`;
+$('#rlist').innerHTML = [...new Set(RULES.map(r => r.group))].map(g => `<h2 class="gh">${esc(g)}</h2>${RULES.filter(r => r.group === g).map(rule).join('')}`).join('');
+
+/* ---- keywords, from ref.js ---- */
+const icon = kwIcon;
 let kf = 'all';
 const FIL = [['all', 'All'], ['common', 'Common'], ['2026', 'New in 2026'], ['Star Trek', 'Star Trek'], ...Object.entries(GR).map(([k, v]) => [k, v[0]])];
 $('#chips').innerHTML = FIL.map(([k, l]) => `<button data-f="${k}">${l}</button>`).join('');
@@ -487,25 +373,24 @@ function words(){
 $('#q').oninput = words; $('#chips').onclick = e => { const b = e.target.closest('button'); if (b){ kf = b.dataset.f; words(); } };
 
 /* ---- deck building ---- */
-const MIX = [['Commander', 1, 'or 2 partners', '#E8590C'], ['Lands', 37, '35–38', '#14202E'], ['Ramp', 10, '8–12', '#1F66B5'], ['Card draw', 10, '8–12', '#8FBFEE'], ['Targeted removal', 8, '6–10', '#8A2C06'], ['Board wipes', 3, '2–4', '#FFB27A'], ['Theme and wins', 31, '25–35', '#EEF2F6']];
 $('#mix').innerHTML = MIX.map(m => `<i style="background:${m[3]}"></i>`.repeat(m[1])).join('');
 $('#mixl').innerHTML = MIX.map(m => `<i style="background:${m[3]}"></i><b>${m[1]}</b><span>${m[0]}</span><em>${m[2]}</em>`).join('');
-const BR = [['1 Exhibition', 'None', 'No', 'One at most', 'No', 'About 9'], ['2 Battlecruiser', 'None', 'No', 'One at most', 'No', 'About 8'], ['3 Clash', 'Up to 3, no fast mana', 'No', 'One at most', 'No', 'About 7'], ['4 High-Power', 'Up to 6, max 3 fast mana', 'Yes', 'Yes', 'No', 'About 5'], ['5 Unlimited', 'Any number (includes cEDH)', 'Yes', 'Yes', 'Yes', 'Any']];
 $('#br').innerHTML = BR.map(b => `<div><h3>${b[0]}</h3><p><b>Game Changers:</b> ${b[1]}<br><b>Two-card combos:</b> ${b[2]}<br><b>Extra turns:</b> ${b[3]}<br><b>Mass land denial:</b> ${b[4]}<br><b>Safe turns:</b> ${b[5]}</p></div>`).join('');
-const GC = [['Fast mana', "Ancient Tomb; Chrome Mox; Gaea's Cradle; Gemstone Caverns; Grim Monolith; Lion's Eye Diamond; Mana Vault; Mishra's Workshop; Mox Amber; Mox Diamond; Mox Opal; Serra's Sanctum"], ['Tutors', 'Crop Rotation; Demonic Consultation; Demonic Tutor; Enlightened Tutor; Entomb; Gamble; Gifts Ungiven; Imperial Seal; Intuition; Mystical Tutor; Natural Order; Survival of the Fittest; Tainted Pact; Vampiric Tutor; Worldly Tutor'], ['Resources', "Bolas's Citadel; Field of the Dead; Griselbrand; Jeska's Will; Mana Drain; Necropotence; Rhystic Study; Seedborn Muse; Smothering Tithe; Sylvan Primordial; The One Ring"], ['Disruption', "Aura Shards; Braids, Cabal Minion; Cyclonic Rift; Drannith Magistrate; Farewell; Fierce Guardianship; Force of Will; Glacial Chasm; Grand Arbiter Augustin IV; Humility; Narset, Parter of Veils; Notion Thief; Opposition Agent; Orcish Bowmasters; Teferi's Protection; Tergrid, God of Fright; The Tabernacle at Pendrell Vale"], ['Combo pieces', "Ad Nauseam; Displacer Kitten; Thassa's Oracle; Underworld Breach"]].map(([t, c]) => [t, c.split('; ')]);
 $('#gc').innerHTML = '<p class="soft">Sol Ring isn\'t one. It\'s fine in every bracket.</p>' + GC.map(([t, c]) => `<div><h3>${c.length} ${t}</h3><p>${c.map(esc).join(' · ')}</p></div>`).join('');
 
-/* ---- tabs ---- */
-const TABS = $$('.tabs button'), ids = TABS.map(b => b.dataset.t);
-function tab(t, push){
-  if (!ids.includes(t)) t = 'track';
-  for (const b of TABS){ const on = b.dataset.t === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $('#' + b.dataset.t).hidden = !on; }
-  setC(CT, t); if (push){ history.replaceState(null, '', '#' + t); window.scrollTo({top: 0}); }
+/* ---- sections: #track, #rules, #words, #build, #print. #rules/<id> opens one rule, #build/<id> one panel, #words/<text> searches ---- */
+const PAGES = {track: ['life', 'Life counter'], rules: ['rules', 'Rules'], words: ['words', 'Keywords'], build: ['rules', 'Deck building'], print: ['rules', 'Print']};
+function tab(){
+  let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch(e){}
+  let [t, ...more] = h.split('/'); more = more.join('/'); if (!PAGES[t]) t = PAGES[getC(CT)] ? getC(CT) : 'track';
+  for (const k in PAGES) $('#' + k).hidden = k !== t;
+  APP.nav(PAGES[t][0]); document.title = PAGES[t][1] + ' · Deck Library'; setC(CT, t);
+  const hit = more && document.getElementById(t === 'rules' ? 'r-' + more : t === 'build' ? more : '');
+  if (t === 'words' && more){ $('#q').value = more; kf = 'all'; words(); }
+  if (hit){ hit.open = true; hit.scrollIntoView({block: 'start'}); } else window.scrollTo({top: 0});
 }
-$('.tabs').onclick = e => { const b = e.target.closest('button'); if (b) tab(b.dataset.t, true); };
-$('.tabs').onkeydown = e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!d) return; const i = (ids.indexOf(document.activeElement.dataset.t) + d + ids.length) % ids.length; tab(ids[i], true); TABS[i].focus(); };
-window.addEventListener('hashchange', () => tab(location.hash.slice(1)));
-words(); paint(); save(); tab(location.hash.slice(1) || getC(CT));
+window.addEventListener('hashchange', tab);
+words(); paint(); save(); tab();
 }
 </script>
 </body>

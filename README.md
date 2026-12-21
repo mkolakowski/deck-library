@@ -1,10 +1,23 @@
 # Deck Library
 
-**Browse the decks: [mkolakowski.github.io/deck-library/](https://mkolakowski.github.io/deck-library/)**
+**Open it: [mkolakowski.github.io/deck-library/](https://mkolakowski.github.io/deck-library/)**
 
-Magic: The Gathering decks built for a self-hosted [Playmat](https://github.com/arcanite24/playmat) server.
-Each deck has its card art, a mana curve, a sortable card list, a click-to-zoom view, and a `.dck` download
-that imports straight into Playmat.
+A pocket reference for Magic: The Gathering, plus the decks built for a self-hosted
+[Playmat](https://github.com/arcanite24/playmat) server. It installs as an app and works offline.
+
+- **Home:** one search across rules, keywords, Game Changers, decks and every card in them, with card lookup on Scryfall
+  (text, legality, rulings, and which of the decks run it).
+- **[Life](https://mkolakowski.github.io/deck-library/cheatsheet.html#track):** life for 1 to 6 players, commander damage, poison,
+  tax, energy, experience, rad, monarch, initiative, turn and phase, storm, day/night, dice and undo. It saves in a cookie on the device.
+- **[Rules](https://mkolakowski.github.io/deck-library/cheatsheet.html#rules):** turn order, timing, the stack, combat, formats and Commander rules,
+  with deck building (brackets, Game Changers) and two printable sheets:
+  [Commander cheat sheet](cheatsheets/commander-cheat-sheet.pdf) and [rarer keywords](cheatsheets/keyword-cheat-sheet.pdf).
+- **[Keywords](https://mkolakowski.github.io/deck-library/cheatsheet.html#words):** 123 keywords, searchable.
+- **[Decks](https://mkolakowski.github.io/deck-library/#library):** card art, mana curve, play guide, mulligan practice and a `.dck` download
+  that imports straight into Playmat.
+
+**Install it:** on an iPhone, open the site in Safari, tap Share, then **Add to Home Screen**. In Chrome, use **Install** in the menu.
+The installed app keeps its own life totals, separate from the browser's.
 
 Card data and images load live from [Scryfall](https://scryfall.com). Magic: The Gathering and its card art
 are © Wizards of the Coast. This is an unofficial fan page.
@@ -65,16 +78,6 @@ master set, with each card's art loaded live from Scryfall. It has two plans:
 - **One XXL binder:** all 864 cards in a Vault X 16-Pocket Exo-Tec Zip Binder XXL (4×4 pockets, 1,088 capacity).
 
 The plans live in `binders/star-trek.json` and `binders/star-trek-xxl.json`.
-
-## Commander cheat sheet
-
-[Commander cheat sheet](https://mkolakowski.github.io/deck-library/cheatsheet.html) is a phone-friendly page for the table:
-
-- **Life:** life totals for 1 to 6 players, with commander damage, poison, tax, energy, experience, rad, monarch, initiative,
-  turn and phase, storm count, day/night, dice and undo. It saves in a cookie on the device.
-- **Rules, Keywords, Build:** turn order, common rules questions, 123 searchable keywords, brackets and Game Changers.
-- **Print:** two double-sided US Letter PDFs: [Commander cheat sheet](cheatsheets/commander-cheat-sheet.pdf) and
-  [rarer keywords](cheatsheets/keyword-cheat-sheet.pdf).
 
 ## Publishing with GitHub Pages
 

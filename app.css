@@ -1,0 +1,60 @@
+/* Shared shell for every page: fonts, navigation, safe areas and the pieces more than one page uses.
+   Loaded after each page's own <style>, so it wins ties.
+
+   One nav, three shapes:
+     phone        bar at the bottom, under the thumb
+     short, wide  rail on the left (a phone on its side, the iPhone Duo's cover screen in landscape)
+     roomy        bar across the top
+   --nb, --nl and --nt are the space each shape takes at the bottom, left and top. */
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--nb:57px;--nl:0px;--nt:0px;--pad:12px;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--bad:light-dark(#b9412f,#e07a63)}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--nt) + 70px)}
+body{padding:calc(var(--nt) + var(--st)) var(--sr) calc(var(--nb) + var(--sb)) calc(var(--nl) + var(--sl));-webkit-tap-highlight-color:transparent}
+button,a,summary,label,select{touch-action:manipulation}
+main{padding:14px var(--pad) 28px;max-width:1240px;margin:0 auto}
+footer{padding:0 var(--pad) 28px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.shell{position:fixed;z-index:7;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:0 var(--sr) var(--sb) var(--sl);view-transition-name:shell}
+.shell .brand{display:none}
+.shell nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.shell nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:56px;color:var(--soft);text-decoration:none;font:600 16px/1.1 "Barlow Condensed",Inter,sans-serif;box-shadow:inset 0 3px 0 transparent}
+.shell nav svg,.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.shell nav a[aria-current]{color:var(--ink);box-shadow:inset 0 3px 0 var(--brass)}
+.shell nav a:focus-visible{outline-offset:-3px}
+
+@media(min-width:500px) and (max-height:480px){
+  :root{--nb:0px;--nl:68px}
+  .shell{top:0;right:auto;width:calc(var(--nl) + var(--sl));border-top:0;border-right:1px solid var(--line);padding:var(--st) 0 var(--sb) var(--sl)}
+  .shell nav{grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);height:100%}
+  .shell nav a{min-height:44px;font-size:14.5px;box-shadow:inset 3px 0 0 transparent}
+  .shell nav a[aria-current]{box-shadow:inset 3px 0 0 var(--brass)}
+}
+@media(min-width:760px) and (min-height:481px){
+  :root{--nb:0px;--nt:57px;--pad:max(3vw,20px)}
+  .shell{top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:var(--st) calc(max(3vw,20px) + var(--sr)) 0 calc(max(3vw,20px) + var(--sl))}
+  .shell .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 24px/1 "Barlow Condensed",Inter,sans-serif;white-space:nowrap}
+  .shell .brand img{width:32px;height:32px}
+  .shell nav{display:flex;gap:2px}
+  .shell nav a{flex-direction:row;gap:7px;padding:0 13px;font-size:19px;box-shadow:inset 0 -3px 0 transparent}
+  .shell nav a[aria-current]{box-shadow:inset 0 -3px 0 var(--brass)}
+  main{padding-top:22px;padding-bottom:48px}
+}
+
+/* page heading: one line, so a short screen keeps its room for content */
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin:0 0 8px}
+.ph h1{margin:0;font:700 clamp(28px,5vw,38px)/1.05 "Barlow Condensed",Inter,sans-serif}
+.ph a,.ph .link{font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:none;white-space:nowrap}
+
+.kws{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.kw{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 10px}
+.kw svg{width:24px;height:24px;margin-top:1px}.kw h3{margin:0;font:700 20px/1.05 "Barlow Condensed",Inter,sans-serif}.kw h3 small{font:600 12px Inter,sans-serif;color:var(--brass);margin-left:6px}.kw p{font-size:15px;line-height:1.4;margin:2px 0 0}
+
+/* messages from app.js: a new version, or being offline */
+#appmsg{position:fixed;z-index:20;left:calc(var(--nl) + var(--sl) + 10px);right:calc(var(--sr) + 10px);bottom:calc(var(--nb) + var(--sb) + 10px);margin:0 auto;max-width:440px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#appmsg button{min-height:44px;border:0;border-radius:9px;padding:0 16px;background:var(--brass);color:#1b1305;font:600 15px Inter,sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.14s}}

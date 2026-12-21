@@ -2,18 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deck Library</title>
-<meta name="description" content="Magic: The Gathering decks built for a Playmat server, with card art and .dck downloads.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%226%22 y=%223%22 width=%2220%22 height=%2226%22 rx=%223%22 fill=%22%231f4a33%22/%3E%3Crect x=%229%22 y=%226%22 width=%2214%22 height=%2210%22 rx=%221%22 fill=%22%23e0b04f%22/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="A pocket reference for Magic: The Gathering: rules, keywords, card lookup, a life counter, and a library of decks. Works offline.">
+<meta name="theme-color" content="#e9efe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1a14" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Deck Library">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 /* VOICE: a collector's own deck box, practical and proud, built to play from.
-   IDEA: a deck box shelf on playmat felt: the library is a shelf of boxes; a deck opens onto the mat.
-   PICTURE: the cards themselves: deck boxes on the shelf, then a gallery of sleeved cards with their printing's art.
-   COLOUR and TYPE: playmat felt green field, ivory card stock, brass accent; Barlow Condensed labels, Inter body.
-   LAYOUT: library home (filters, search, sort, deck box grid) and deck page (header, curve, actions, gallery/list). */
+   IDEA: a deck box shelf on playmat felt. Home is the reference: one search over rules, keywords, cards and decks. The library is a shelf of boxes; a deck opens onto the mat.
+   COLOUR and TYPE: playmat felt green, ivory card stock, brass accent; Barlow Condensed labels, Inter body.
+   Shell, nav, safe areas and shared pieces: app.css. Reference data: ref.js. */
 :root{color-scheme:light dark;
   --bg:light-dark(#e9efe8,#0f1a14);--felt:light-dark(#1f4a33,#163826);--felt2:light-dark(#2b5e42,#1d4630);
   --card:light-dark(#fffdf7,#1b2620);--ink:light-dark(#16201a,#e8eee9);--soft:light-dark(#566559,#9fb0a5);
@@ -23,16 +26,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.lab,th,.box b{font-family:"Barlow Condensed",Inter,sans-serif}
 a{color:inherit}
-.top{background:radial-gradient(120% 140% at 20% 0%,var(--felt2),var(--felt));color:var(--on-felt);padding:22px max(5vw,16px)}
-.top .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto}
-.top h1{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:700}
-.top h1 a{text-decoration:none}
-.top p{margin:4px 0 0;opacity:.85;max-width:62ch;font-size:15px}
-.switch{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.switch select{background:rgba(255,255,255,.12);color:var(--on-felt);border-color:rgba(255,255,255,.25);max-width:min(78vw,340px)}
-.switch select option,.switch select optgroup{color:#16201a;background:#fffdf7}
-.navl{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:var(--on-felt);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}.navl:hover{background:rgba(255,255,255,.2)}.switch .switch{flex:1 1 auto}
-main{padding:24px max(5vw,16px) 56px;max-width:1240px;margin:0 auto}
+.jump{flex:1;max-width:340px}
 #backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;background:center 25%/cover no-repeat;opacity:0;transition:opacity .5s;-webkit-mask-image:linear-gradient(to bottom,#000 0,rgba(0,0,0,.55) 45%,transparent 90%);mask-image:linear-gradient(to bottom,#000 0,rgba(0,0,0,.55) 45%,transparent 90%)}
 #backdrop.on{opacity:.22}
 @media(prefers-reduced-motion:reduce){#backdrop{transition:none}}
@@ -181,7 +175,7 @@ td a{white-space:nowrap}
 .empty{padding:28px;text-align:center;color:var(--soft)}
 .zoom{position:fixed;inset:0;z-index:8;background:rgba(6,12,9,.86);display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:center;justify-items:center;padding:16px;gap:10px}
 .zoom[hidden]{display:none}
-.zoom .pic{width:min(94vw,560px,calc((100vh - 140px) * 488 / 680));height:auto;aspect-ratio:488/680;border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:20px;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.zoom .pic{width:min(100%,560px,calc((100dvh - 156px - var(--st) - var(--sb)) * 488 / 680));height:auto;aspect-ratio:488/680;border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:20px;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .zoom .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .zoom .pic .nm{font:700 30px/1.05 "Barlow Condensed",sans-serif}.zoom .pic .ty{font-size:15px;opacity:.9}.zoom .pic .tx{font-size:16px;line-height:1.45;background:rgba(0,0,0,.3);border-radius:8px;padding:10px}
 .zoom .zb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;color:#f3efe2;font-size:15px}
@@ -189,26 +183,78 @@ td a{white-space:nowrap}
 .zoom .zb .zt{padding:0 6px;text-align:center}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
-footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:13px}
+footer{max-width:1240px;margin:0 auto;color:var(--soft);font-size:13px}
 .act[href]{display:inline-flex;align-items:center;text-decoration:none}
 @media(prefers-reduced-motion:reduce){.toast,.box{transition:none}}
 @media(max-width:820px){.head{grid-template-columns:1fr}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.stack tr.gh,.stack tr.sh{display:block;padding:0}.stack tr.gh td,.stack tr.sh td{padding:8px 10px}.stack tr.gh td::before,.stack tr.sh td::before{content:none}.grid{gap:12px}.grid[data-size=S]{grid-template-columns:repeat(3,minmax(0,1fr))}.grid[data-size=M]{grid-template-columns:repeat(2,minmax(0,1fr))}.grid[data-size=L]{grid-template-columns:minmax(0,300px);justify-content:center}.grid[data-size=XL]{grid-template-columns:minmax(0,1fr)}.switch{width:100%}.switch select{max-width:none;flex:1}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.stack tr.gh,.stack tr.sh{display:block;padding:0}.stack tr.gh td,.stack tr.sh td{padding:8px 10px}.stack tr.gh td::before,.stack tr.sh td::before{content:none}.grid{gap:12px}.grid[data-size=S]{grid-template-columns:repeat(3,minmax(0,1fr))}.grid[data-size=M]{grid-template-columns:repeat(2,minmax(0,1fr))}.grid[data-size=L]{grid-template-columns:minmax(0,300px);justify-content:center}.grid[data-size=XL]{grid-template-columns:minmax(0,1fr)}}
+/* library controls: search and view on one line, filters in one row that scrolls sideways */
+.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad)*-1) 6px;padding:2px var(--pad)}.filters::-webkit-scrollbar{display:none}
+.filters .chip{flex:none;min-height:40px;padding:0 13px;font-size:14px;border-radius:99px}.filters i{flex:none;width:1px;background:var(--line);margin:6px 3px}
+.lrow{display:flex;gap:8px;align-items:center;margin:0 0 8px}.lrow input{flex:1}.lrow .count{flex:1;margin:0}.lrow select{min-height:40px;font-size:15px}
+.dtop{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 10px}.dtop .back{margin:0;white-space:nowrap}
+@media(max-width:600px),(max-height:480px){
+  .drow .meta>span:last-child{display:none}
+  .drow{min-height:80px;gap:11px}.drow .mid{padding:8px 0 4px}.drow .meta{padding-bottom:8px}.shelf{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}.box .lid{height:150px}
+  .head{gap:14px}.head h2{font-size:31px}.pitch{margin:6px 0 10px}.stats{gap:8px 18px}.stats b{font-size:23px}.note{margin-top:4px}
+  .guide,.rating{margin-top:12px;padding-inline:14px}.rating{padding-block:12px}.bar2{margin-top:16px;padding-top:14px;gap:8px}.bar2 input[type=search]{flex:1 0 100%;order:-1}.bar2 select{flex:1 1 40%}
+}
+@media(max-height:480px) and (min-width:500px){.zoom{grid-template:minmax(0,1fr)/auto minmax(0,220px);justify-content:center;gap:18px}.zoom .pic{width:calc((100dvh - 32px) * 488 / 680)}.head{grid-template-columns:minmax(0,1fr)}.drow{grid-template-columns:110px minmax(0,1fr) auto}.drow .meta{grid-column:auto;flex-direction:column;align-items:flex-end;padding-bottom:0}}
+.zoom{padding:calc(16px + var(--st)) calc(16px + var(--sr)) calc(12px + var(--sb)) calc(16px + var(--sl))}
+.toast{bottom:calc(var(--nb) + var(--sb) + 14px);z-index:21}
+
+/* home: search first, then one screen of doors */
+.hsearch{position:sticky;top:calc(var(--nt) + var(--st));z-index:4;background:var(--bg);margin:-4px calc(var(--pad)*-1) 4px;padding:4px var(--pad) 8px}
+.hsearch form{position:relative;max-width:720px}.hsearch input{width:100%;min-height:50px;border-radius:14px;font-size:17px;padding:0 14px 0 44px;border:1.5px solid var(--line)}
+.hsearch svg{position:absolute;left:14px;top:14px;color:var(--soft);pointer-events:none}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.door{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:center;align-content:center;min-height:84px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none}
+.door .ic{width:26px;height:26px;color:var(--brass)}.door b{font:700 21px/1.05 "Barlow Condensed",Inter,sans-serif}
+.door span{grid-column:1/-1;color:var(--soft);font-size:13.5px;line-height:1.3;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.door.main{background:radial-gradient(130% 150% at 15% 0%,var(--felt2),var(--felt));color:var(--on-felt);border-color:transparent}.door.main span{color:inherit;opacity:.88}.door.main .ic{color:#e0b04f}
+.door:hover{border-color:var(--brass)}
+@media(min-width:560px){.doors{grid-template-columns:repeat(4,minmax(0,1fr))}.door{min-height:104px}}
+@media(min-width:560px) and (max-width:759px){.door{grid-template-columns:minmax(0,1fr);gap:5px 0;align-content:start}.door span{white-space:normal;margin-top:0}}
+@media(max-height:480px){.door{min-height:92px}}
+.h2{font:700 24px/1.1 "Barlow Condensed",Inter,sans-serif;margin:20px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.h2 a,.h2 small{font:600 14px Inter,sans-serif;color:var(--soft)}
+.mini{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;min-height:52px;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-decoration:none}
+.line b{font:700 19px/1.1 "Barlow Condensed",Inter,sans-serif}.line p{grid-column:1/-1;margin:0;color:var(--soft);font-size:14.5px;line-height:1.4}.line p b{font:600 14.5px Inter,sans-serif;color:var(--ink)}.line small{color:var(--soft);font-size:13px}
+.line.deck{grid-template-columns:56px minmax(0,1fr) auto;padding:0 12px 0 0;overflow:hidden;min-height:58px}.line.deck .th{align-self:stretch;position:relative;overflow:hidden}.line.deck img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+#look{width:100%;margin-top:14px;min-height:50px}
+.hits{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));margin-top:8px}
+.hit{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 12px;align-items:center;padding:6px 12px 6px 6px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-decoration:none;min-height:100px}
+.hit img,.hit i{width:64px;aspect-ratio:488/680;border-radius:4px;display:block;background:var(--felt)}.hit b{font:700 19px/1.1 "Barlow Condensed",Inter,sans-serif;display:block}.hit small{color:var(--soft);font-size:13px;display:block;line-height:1.35;margin-top:2px}
+.cardpg{display:grid;gap:12px 14px;grid-template-columns:min(40%,150px) minmax(0,1fr)}.cardpg .rest{grid-column:1/-1}
+@media(min-width:560px){.cardpg{grid-template-columns:minmax(180px,34%) minmax(0,1fr);grid-template-rows:auto 1fr;gap:10px 22px}.cardpg .pics{grid-row:1/3}.cardpg .rest{grid-column:2}}
+.cardpg .pic{width:100%;max-width:320px;aspect-ratio:488/680;border:0;padding:0;border-radius:4.6%/3.3%;overflow:hidden;display:block;margin:0 auto 10px;background:var(--felt);cursor:zoom-in}.cardpg .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.cardpg h1{font:700 30px/1.05 "Barlow Condensed",Inter,sans-serif;margin:0}.cardpg .ty{color:var(--soft);margin:2px 0 10px}
+.cardpg .leg{margin:0 0 10px}.cardpg .orc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px;white-space:pre-line;line-height:1.5}.cardpg .orc b{display:block}
+.leg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.leg span{font-size:13.5px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:4px 9px;background:var(--card)}.leg .no{color:var(--soft);font-weight:400;text-decoration:line-through}.leg .ban{color:var(--bad)}.leg .gc{background:var(--brass);border-color:var(--brass);color:#1b1305}
+.cardpg .guide ul{margin:0;padding:0 0 14px 18px;font-size:15px}.cardpg .guide li{margin:0 0 8px}.cardpg .guide li small{color:var(--soft)}
+.inst{margin-top:18px}.inst ol{margin:0;padding:0 0 6px 22px}.inst p{margin:0 0 14px;color:var(--soft);font-size:14.5px}.inst .act{margin:0 0 14px}
 </style>
+<link rel="stylesheet" href="app.css">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent.replace(/[▲▼]/g,'').trim()||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="top">
-  <div class="row">
-    <div><h1><a href="#library">Deck Library</a></h1><p id="intro">Magic: The Gathering decks built for a Playmat server.</p></div>
-    <div class="switch"><a class="navl" href="binders.html">Binders</a><a class="navl" href="cheatsheet.html">Cheat sheet</a><label class="switch"><select id="jump" aria-label="Jump to a deck"><option value="library">All decks</option></select></label></div>
-  </div>
+<header class="shell">
+  <a class="brand" href="./"><img src="icons/icon.svg" alt="" width="32" height="32">Deck Library</a>
+  <nav aria-label="Main">
+    <a data-n="home" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+    <a data-n="life" href="cheatsheet.html#track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.600A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.400C19 15.600 12 20 12 20z"/></svg>Life</a>
+    <a data-n="rules" href="cheatsheet.html#rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2zM12 6v14"/></svg>Rules</a>
+    <a data-n="words" href="cheatsheet.html#words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18L7.5 6h1L13 18M4.6 14h6.8M20.5 12v6"/><circle cx="17.7" cy="15" r="2.8"/></svg>Keywords</a>
+    <a data-n="decks" href="./#library"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="11" height="14" rx="2"/><path d="M9 3h9a2 2 0 0 1 2 2v12"/></svg>Decks</a>
+  </nav>
 </header>
 <div id="backdrop" aria-hidden="true"></div>
-<main id="main"><div class="empty">Loading decks…</div></main>
+<main id="main"><div class="empty">Loading…</div></main>
 <footer>Card data and images from <a href="https://scryfall.com">Scryfall</a>. Magic: The Gathering cards and art © Wizards of the Coast; this is an unofficial fan page, not endorsed by Wizards or Scryfall.</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Card"><div class="pic" id="zpic"></div><div class="zb"><button id="zprev" aria-label="Previous card">←</button><span class="zt" id="zt"></span><button id="znext" aria-label="Next card">→</button><a id="zs" href="#">Scryfall</a><button id="zx">Close</button></div></div>
+<script src="ref.js"></script>
+<script src="app.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -218,7 +264,7 @@ const FORMATS = ['Standard', 'Pioneer', 'Modern', 'Legacy', 'Vintage', 'Commande
 const TYPES = ['Creature', 'Planeswalker', 'Battle', 'Instant', 'Sorcery', 'Artifact', 'Enchantment', 'Land'];
 const store = {get(k, d){ try { return JSON.parse(localStorage.getItem('decklib.' + k)) ?? d; } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem('decklib.' + k, JSON.stringify(v)); } catch(e){} }};
 let INDEX = [], DCK = {}, CACHE = {}, SHOWN = [], ZI = -1, ZL = null;
-const lib = Object.assign({fmt: 'All', tag: 'All', q: '', sort: 'updated', view: 'grid'}, store.get('lib', {}));
+const lib = Object.assign({fmt: 'All', tag: 'All', q: '', sort: 'updated', view: innerWidth < 600 ? 'list' : 'grid'}, store.get('lib', {}), {q: ''});
 const tagsOf = d => Array.isArray(d.tags) ? d.tags : [];
 const tagPills = d => tagsOf(d).map(t => `<span class="tag">#${esc(t)}</span>`).join('');
 const st = {view: store.get('view', 'gallery'), size: store.get('size', 'M'), group: store.get('group', 'type'), sec: 'All', q: '', sort: {key: 'mv', dir: 1}};
@@ -322,9 +368,111 @@ function fillJump(cur){
 }
 const counts = d => { const c = DCK[d.id] ? parseDck(DCK[d.id], d.format) : []; return {main: c.filter(x => x.sec !== 'Sideboard').reduce((a, x) => a + x.q, 0), side: c.filter(x => x.sec === 'Sideboard').reduce((a, x) => a + x.q, 0)}; };
 
-/* ---------- library home ---------- */
+/* ---------- home: the reference ---------- */
+let HQ = '', LOOK = null;
+const ic = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const IC = {find: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>', life: '<path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.6 12 20 12 20z"/>',
+  rules: '<path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2zM12 6v14"/>', words: '<path d="M3 18L7.5 6h1L13 18M4.6 14h6.8M20.5 12v6"/><circle cx="17.7" cy="15" r="2.8"/>',
+  build: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', decks: '<rect x="4" y="7" width="11" height="14" rx="2"/><path d="M9 3h9a2 2 0 0 1 2 2v12"/>', binders: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18M12 8h4M12 12h4"/>', print: '<path d="M7 9V4h10v5M7 17H4v-8h16v8h-3M7 14h10v6H7z"/>'};
+/* The tracker's cookie is written by cheatsheet.html; see pack() there. */
+function gameLine(){
+  try { const m = document.cookie.split('; ').find(c => c.startsWith('decklib_tracker=')); const a = JSON.parse(decodeURIComponent(m.slice(16)));
+    const l = a[12].map(p => +p[1]); return a[2] > 1 || l.some(v => v !== a[1]) ? `Turn ${+a[2]} · ${l.join(' / ')}` : 'Damage, poison, tax'; } catch(e){ return 'Damage, poison, tax'; }
+}
+const door = (href, icon, title, text, main) => `<a class="door${main ? ' main' : ''}" href="${href}">${ic(IC[icon])}<b>${title}</b><span>${esc(text)}</span></a>`;
+const faceImg = d => { const f = d.face && SCRY[key(d.face.set, d.face.num)]; return f ? safeImg(f.img) : ''; };
+const deckLine = (d, note) => `<a class="line deck" href="#${esc(d.id)}"><span class="th" style="background:${lidBg(d.colors)}">${faceImg(d) ? `<img src="${esc(artCrop(faceImg(d)))}" alt="" loading="lazy">` : ''}</span><b>${esc(d.title)}</b><small>${esc(note || d.format)}</small></a>`;
+function renderHome(){
+  document.title = 'Deck Library'; setBackdrop(null);
+  const [, p, has] = hashParts(); if (has && p.get('q') !== HQ){ HQ = p.get('q') || ''; LOOK = null; }
+  $('#main').innerHTML = `<h1 class="vh">Magic reference</h1>
+  <div class="hsearch"><form id="hform" role="search">${ic(IC.find)}<input type="search" id="hq" value="${esc(HQ)}" placeholder="Rules, keywords, cards, decks" aria-label="Search rules, keywords, cards and decks" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></form></div>
+  <div id="hres"></div>`;
+  homeResults();
+}
+const installHtml = () => APP.standalone ? '' : `<details class="guide inst" id="install"><summary>Install as an app</summary>${APP.prompt ? '<button class="act main" id="doinstall">Install</button>' : APP.ios ? '<ol><li>Open this page in Safari and tap the Share button.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Keep <b>Open as Web App</b> on, then tap Add.</li></ol>' : '<ol><li>Open your browser’s menu.</li><li>Choose <b>Install</b> or <b>Add to Home Screen</b>.</li></ol>'}<p>It opens full screen and works offline. Card pictures you have already seen stay available. The app keeps its own life totals, separate from the browser’s.</p></details>`;
+function homeDefault(){
+  const recent = [...INDEX].sort((a, b) => b.updated.localeCompare(a.updated) || a.title.localeCompare(b.title)).slice(0, 4);
+  return `<div class="doors">${door('cheatsheet.html#track', 'life', 'Life counter', gameLine(), true)}${door('cheatsheet.html#rules', 'rules', 'Rules', 'Turns, stack, combat')}${door('cheatsheet.html#words', 'words', 'Keywords', KW.length + ' explained')}${door('cheatsheet.html#build', 'build', 'Deck building', 'Deck mix and brackets')}${door('#library', 'decks', 'Decks', INDEX.length ? INDEX.length + ' to browse' : 'Browse them all')}${door('binders.html', 'binders', 'Binders', 'Star Trek master set')}${door('cheatsheet.html#rules/formats', 'rules', 'Formats', 'Deck sizes and life')}${door('cheatsheet.html#print', 'print', 'Print', 'Two cheat sheets, PDF')}</div>
+  ${recent.length ? `<h2 class="h2">Recently updated decks <a href="#library">All ${INDEX.length}</a></h2><div class="mini">${recent.map(d => deckLine(d)).join('')}</div>` : ''}${installHtml()}`;
+}
+/* Which of the decks run a card: name -> {name, set, num, ids}. Built once the lists are in. */
+let RUNS = null;
+function runs(){
+  if (RUNS && RUNS.n === Object.keys(DCK).length) return RUNS.m; const m = new Map();
+  for (const d of INDEX) if (DCK[d.id]) for (const c of parseDck(DCK[d.id], d.format)){ const k = c.name.toLowerCase(); let r = m.get(k); if (!r) m.set(k, r = {name: c.name, set: c.set, num: c.num, ids: []}); if (!r.ids.includes(d.id)) r.ids.push(d.id); }
+  RUNS = {n: Object.keys(DCK).length, m}; return m;
+}
+const cardHref = (set, num) => '#card/' + encodeURIComponent(String(set).toLowerCase()) + '/' + encodeURIComponent(num);
+const flat = v => v.toLowerCase().replace(/[’‘]/g, "'").replace(/−/g, '-');
+function homeResults(){
+  const el = $('#hres'); if (!el) return; const q = flat(HQ.trim());
+  const h = '#home' + (HQ.trim() ? '?q=' + encodeURIComponent(HQ.trim()) : ''); if (HQ.trim() || hashParts()[2]) if (location.hash !== h) history.replaceState(history.state, '', h);
+  if (!q){ const open = $('#install')?.open; el.innerHTML = homeDefault(); if (open) $('#install').open = true; return; }
+  const rank = t => { t = flat(t); return t === q ? 0 : t.startsWith(q) ? 1 : t.split(/[^a-z0-9']+/).some(w => w.startsWith(q)) ? 2 : t.includes(q) ? 3 : 9; };
+  const best = (list, name) => list.map(x => [rank(name(x)), x]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const words = best(KW, k => k[0]); if (words.length < 6 && q.length > 2) words.push(...KW.filter(k => !words.includes(k) && flat(k[2]).includes(q)));
+  const rules = RULES.map(r => { const row = (r.kind === 'table' ? r.rows.slice(1) : r.rows).filter(x => flat(x.join(' ')).includes(q)); return {r, row, t: rank(r.title)}; }).filter(x => x.t < 9 || (q.length > 2 && x.row.length)).sort((a, b) => a.t - b.t);
+  const gc = q.length > 2 ? GC.flatMap(([t, c]) => c.filter(n => rank(n) < 4).map(n => [n, t])) : [];
+  const decks = best(INDEX, d => d.title + ' ' + d.pitch + ' ' + tagsOf(d).join(' '));
+  const mine = q.length > 2 ? best([...runs().values()], c => c.name) : [];
+  const more = (n, k, href) => n > k ? `<a href="${href}">All ${n}</a>` : '';
+  const parts = [];
+  if (words.length) parts.push(`<h2 class="h2">Keywords ${more(words.length, 4, 'cheatsheet.html#words/' + encodeURIComponent(HQ.trim()))}</h2><div class="kws">${words.slice(0, 4).map(k => `<div class="kw">${kwIcon(k[1])}<div><h3>${esc(k[0])}${k[3] ? `<small>${esc(k[3])}</small>` : ''}</h3><p>${esc(k[2])}</p></div></div>`).join('')}</div>`);
+  if (rules.length) parts.push(`<h2 class="h2">Rules</h2><div class="mini">${rules.slice(0, 4).map(({r, row}) => `<a class="line" href="cheatsheet.html#rules/${r.id}"><b>${esc(r.title)}</b><small>Open</small>${row.length ? `<p><b>${esc(row[0][0])}:</b> ${esc(r.kind === 'table' ? r.rows[0].slice(1).map((h, i) => h + ' ' + row[0][i + 1].toLowerCase()).join(', ') : row[0][1])}</p>` : ''}</a>`).join('')}</div>`);
+  if (gc.length) parts.push(`<h2 class="h2">Game Changers</h2><div class="mini">${gc.slice(0, 4).map(([n, t]) => `<a class="line" href="cheatsheet.html#build/gamechangers"><b>${esc(n)}</b><small>${esc(t)}</small></a>`).join('')}</div>`);
+  if (mine.length) parts.push(`<h2 class="h2">Cards in your decks <small>${mine.length}</small></h2><div class="mini">${mine.slice(0, 6).map(c => `<a class="line" href="${esc(cardHref(c.set, c.num))}"><b>${esc(c.name)}</b><small>${c.ids.length} deck${c.ids.length > 1 ? 's' : ''}</small></a>`).join('')}</div>`);
+  if (decks.length) parts.push(`<h2 class="h2">Decks ${more(decks.length, 4, '#library?q=' + encodeURIComponent(HQ.trim()))}</h2><div class="mini">${decks.slice(0, 4).map(d => deckLine(d)).join('')}</div>`);
+  const look = !LOOK ? `<button class="act main" id="look">Look up “${esc(HQ.trim())}” on Scryfall</button>` : LOOK.busy ? '<div class="empty">Asking Scryfall…</div>' : LOOK.error ? `<div class="empty">${esc(LOOK.error)}</div><button class="act" id="look">Try again</button>`
+    : `<h2 class="h2">Cards on Scryfall <small>${LOOK.total > LOOK.cards.length ? `First ${LOOK.cards.length} of ${LOOK.total}` : LOOK.total}</small></h2><div class="hits">${LOOK.cards.map(c => { const u = safeImg((c.image_uris || c.card_faces?.[0]?.image_uris || {}).small); return `<a class="hit" href="${esc(cardHref(c.set, c.collector_number))}">${u ? `<img src="${esc(u)}" alt="" loading="lazy">` : '<i></i>'}<span><b>${esc(c.name)}</b><small>${esc(c.type_line || '')}</small></span></a>`; }).join('')}</div>`;
+  if (LOOK && !LOOK.busy && !LOOK.error) parts.unshift(look); else parts.push(look);
+  el.innerHTML = (parts.length === 1 && !LOOK ? '<p class="empty" style="padding:14px 0 0;text-align:left">Nothing here matches. It might be a card.</p>' : '') + parts.join('');
+}
+/* One request per lookup, and only when asked for. */
+const API = 'https://api.scryfall.com/', FOUND = {};
+async function ask(path){ const r = await fetch(API + path, {headers: {Accept: 'application/json'}}); if (r.status === 404) return null; if (!r.ok) throw new Error(r.status); return r.json(); }
+async function lookup(){
+  const q = HQ.trim(); if (!q) return; $('#hq')?.blur(); LOOK = {busy: true}; homeResults(); let out;
+  try { const r = await ask('cards/search?q=' + encodeURIComponent(q)); const cards = (r?.data || []).slice(0, 24);
+    const low = q.toLowerCase(); cards.sort((a, b) => (b.name.toLowerCase() === low) - (a.name.toLowerCase() === low) || b.name.toLowerCase().startsWith(low) - a.name.toLowerCase().startsWith(low));
+    for (const c of cards) FOUND[cardHref(c.set, c.collector_number)] = c;
+    out = cards.length ? {cards, total: r.total_cards || cards.length} : {error: `Scryfall has no card matching “${q}”.`}; }
+  catch(e){ out = {error: navigator.onLine === false ? 'You’re offline, so new cards can’t be looked up.' : 'Scryfall didn’t answer.'}; }
+  if (HQ.trim() !== q) return; LOOK = out; if (route() === 'home'){ homeResults(); window.scrollTo({top: 0}); }
+}
+const mana = v => String(v || '').replace(/[{}]+/g, ' ').trim().replace(/\s+/g, ' ');
+async function renderCard(){
+  const [h] = hashParts(), [, set, num] = h.split('/'), href = cardHref(set, num); setBackdrop(null);
+  const back = `<div class="dtop"><a class="back" href="#home${HQ.trim() ? '?q=' + encodeURIComponent(HQ.trim()) : ''}">← ${HQ.trim() ? 'Results' : 'Home'}</a></div>`;
+  if (!FOUND[href]){
+    $('#main').innerHTML = back + '<div class="empty">Asking Scryfall…</div>'; let c, why = 'Scryfall doesn’t know that card.';
+    try { c = await ask(`cards/${encodeURIComponent(set)}/${encodeURIComponent(num)}`); } catch(e){ why = navigator.onLine === false ? 'You’re offline, and this card hasn’t been looked up before.' : 'Scryfall didn’t answer. Try again in a moment.'; }
+    if (hashParts()[0] !== h) return; if (!c){ $('#main').innerHTML = back + `<div class="empty">${why}</div>`; return; } FOUND[href] = c;
+  }
+  const c = FOUND[href], faces = c.card_faces?.length ? c.card_faces : [c], pics = (c.image_uris ? [c] : faces).map(f => safeImg(f.image_uris?.normal)).filter(Boolean);
+  const L = c.legalities || {}, run = [...runs().values()].filter(r => r.name === c.name || c.name.startsWith(r.name + ' //')).flatMap(r => r.ids);
+  document.title = c.name + ' · Deck Library';
+  $('#main').innerHTML = `${back}<div class="cardpg"><div class="pics">${pics.map((u, i) => `<button class="pic" data-pic="${i}" aria-label="Enlarge ${esc(c.name)}"><img src="${esc(u)}" alt=""></button>`).join('') || '<div class="pic"></div>'}</div><div>
+    <h1>${esc(c.name)}</h1><p class="ty">${esc([mana(faces[0].mana_cost), faces[0].type_line || c.type_line].filter(Boolean).join(' · '))}</p></div><div class="rest">
+    ${faces.map((f, i) => `${i ? `<h2 class="h2" style="margin:0 0 2px">${esc(f.name)}</h2><p class="ty">${esc([mana(f.mana_cost), f.type_line].filter(Boolean).join(' · '))}</p>` : ''}${f.oracle_text || f.power != null || f.loyalty ? `<div class="orc">${esc(f.oracle_text || '')}${f.power != null ? `<b>${esc(f.power)}/${esc(f.toughness)}</b>` : f.loyalty ? `<b>Loyalty ${esc(f.loyalty)}</b>` : ''}</div>` : ''}`).join('')}
+    <div class="leg" aria-label="Legal in">${c.game_changer ? '<span class="gc">Game Changer</span>' : ''}${['standard', 'pioneer', 'modern', 'legacy', 'vintage', 'commander', 'pauper'].map(f => { const v = L[f], n = f[0].toUpperCase() + f.slice(1); return v === 'legal' ? `<span>${n}</span>` : v === 'restricted' ? `<span>${n}: 1 copy</span>` : v === 'banned' ? `<span class="ban">${n}: banned</span>` : `<span class="no" aria-label="${n}: not legal">${n}</span>`; }).join('')}</div>
+    <details class="guide" id="rulings" style="margin:0"><summary>Rulings</summary><div id="rul"></div></details>
+    ${run.length ? `<h2 class="h2">In ${run.length} of your decks</h2><div class="mini">${INDEX.filter(d => run.includes(d.id)).map(d => deckLine(d)).join('')}</div>` : ''}
+    <p class="note" style="margin-top:12px"><a href="${esc(/^https:\/\/scryfall\.com\//.test(c.scryfall_uri || '') ? c.scryfall_uri : 'https://scryfall.com')}" target="_blank" rel="noopener">See it on Scryfall</a></p></div></div>`;
+}
+async function rulings(){
+  const [h] = hashParts(), [, set, num] = h.split('/'), el = $('#rul'); if (el.dataset.done) return; el.innerHTML = '<p class="empty" style="padding:0 0 14px">Asking Scryfall…</p>';
+  try { const r = await ask(`cards/${encodeURIComponent(set)}/${encodeURIComponent(num)}/rulings`); if (!el.isConnected) return; el.dataset.done = 1;
+    el.innerHTML = r?.data?.length ? `<ul>${r.data.map(x => `<li>${esc(x.comment)} <small>${esc(x.published_at)}</small></li>`).join('')}</ul>` : '<p class="note" style="padding-bottom:14px">No rulings for this card.</p>'; }
+  catch(e){ el.innerHTML = '<p class="note" style="padding-bottom:14px">Scryfall didn’t answer. Close and open this to try again.</p>'; }
+}
+document.addEventListener('submit', e => { if (e.target.id === 'hform'){ e.preventDefault(); lookup(); } });
+addEventListener('app-installable', () => { if (route() === 'home') homeResults(); });
+
+/* ---------- library ---------- */
 function renderLibrary(){
-  fillJump('library'); document.title = 'Deck Library'; setBackdrop(null);
+  const sx = $('.filters')?.scrollLeft || 0;
+  document.title = 'Decks · Deck Library'; setBackdrop(null);
   const fmts = ['All', ...FORMATS.filter(f => INDEX.some(d => d.format === f))];
   const tags = [...new Set(INDEX.flatMap(tagsOf))].sort();
   if (lib.tag !== 'All' && !tags.includes(lib.tag)) lib.tag = 'All';
@@ -332,14 +480,12 @@ function renderLibrary(){
   const list = INDEX.filter(d => (lib.fmt === 'All' || d.format === lib.fmt) && (lib.tag === 'All' || tagsOf(d).includes(lib.tag)) && (!q || (d.title + ' ' + d.pitch + ' ' + tagsOf(d).join(' ')).toLowerCase().includes(q)))
     .sort(lib.sort === 'name' ? (a, b) => a.title.localeCompare(b.title) : lib.sort === 'format' ? (a, b) => a.format.localeCompare(b.format) || a.title.localeCompare(b.title) : lib.sort === 'power' ? (a, b) => powerOf(b) - powerOf(a) || a.title.localeCompare(b.title) : (a, b) => b[lib.sort].localeCompare(a[lib.sort]) || a.title.localeCompare(b.title));
   $('#main').innerHTML = `
-  <div class="tools">${fmts.map(f => `<button class="chip" data-fmt="${esc(f)}" aria-pressed="${lib.fmt === f}">${esc(f)} ${f === 'All' ? INDEX.length : INDEX.filter(d => d.format === f).length}</button>`).join('')}</div>
-  ${tags.length ? `<div class="tools tags">${['All', ...tags].map(t => `<button class="chip" data-tag="${esc(t)}" aria-pressed="${lib.tag === t}">${t === 'All' ? 'All tags' : '#' + esc(t)} ${t === 'All' ? INDEX.length : INDEX.filter(d => tagsOf(d).includes(t)).length}</button>`).join('')}</div>` : ''}
-  <div class="tools">
-    <input type="search" id="lq" placeholder="Search decks and themes" value="${esc(lib.q)}" aria-label="Search decks">
-    <span class="seg" role="group" aria-label="Deck view">${[['grid', 'Grid'], ['list', 'List']].map(([k, l]) => `<button data-lview="${k}" aria-pressed="${lib.view === k}">${l}</button>`).join('')}</span>
-    <select id="lsort" aria-label="Sort decks">${[['updated', 'Recently updated'], ['added', 'Newest'], ['name', 'Name'], ['format', 'Format'], ['power', 'Power']].map(([k, l]) => `<option value="${k}" ${lib.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
-  </div>
-  <div class="count">${list.length} of ${INDEX.length} decks</div>
+  <div class="ph"><h1>Decks</h1><a href="binders.html">Binders →</a></div>
+  <div class="lrow"><input type="search" id="lq" placeholder="Search decks and themes" value="${esc(lib.q)}" aria-label="Search decks">
+    <span class="seg" role="group" aria-label="Deck view">${[['grid', 'Grid'], ['list', 'List']].map(([k, l]) => `<button data-lview="${k}" aria-pressed="${lib.view === k}">${l}</button>`).join('')}</span></div>
+  <div class="filters" role="group" aria-label="Filter decks">${fmts.map(f => `<button class="chip" data-fmt="${esc(f)}" aria-pressed="${lib.fmt === f}">${esc(f)} ${f === 'All' ? INDEX.length : INDEX.filter(d => d.format === f).length}</button>`).join('')}${tags.length ? '<i></i>' + tags.map(t => `<button class="chip" data-tag="${esc(lib.tag === t ? 'All' : t)}" aria-pressed="${lib.tag === t}">#${esc(t)} ${INDEX.filter(d => tagsOf(d).includes(t)).length}</button>`).join('') : ''}</div>
+  <div class="lrow"><div class="count" role="status">${list.length} of ${INDEX.length} decks</div>
+    <select id="lsort" aria-label="Sort decks">${[['updated', 'Recently updated'], ['added', 'Newest'], ['name', 'Name'], ['format', 'Format'], ['power', 'Power']].map(([k, l]) => `<option value="${k}" ${lib.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
   ${list.length ? (lib.view === 'list' ? `<div class="rows">${list.map(d => { const n = counts(d); const f = d.face && SCRY[key(d.face.set, d.face.num)]; const img = f ? safeImg(f.img) : '';
     return `<a class="drow" href="#${esc(d.id)}"><div class="th" style="background:${lidBg(d.colors)}">${img ? `<img src="${esc(artCrop(img))}" alt="" loading="lazy">` : ''}</div>
       <div class="mid"><div class="ln"><b>${esc(d.title)}</b></div><div class="ln"><span class="fmt">${esc(d.format)}</span>${tagPills(d)}</div><p>${esc(d.pitch)}</p></div>
@@ -349,7 +495,7 @@ function renderLibrary(){
       <div class="in"><b>${esc(d.title)}</b>${tagsOf(d).length ? `<div class="tagrow">${tagPills(d)}</div>` : ''}<p>${esc(d.pitch)}</p>
       <div class="ft"><span class="pips">${colorPips(d.colors)}</span>${powerBadge(d)}<span>${n.main ? `${n.main}${n.side ? ' + ' + n.side : ''} cards · ` : ''}${esc(fmtDate(d.updated))}</span></div></div></a>`; }).join('')}</div>`)
     : '<div class="empty">No decks match. Clear the search or pick another format or tag.</div>'}`;
-  syncUrl();
+  $('.filters').scrollLeft = sx; syncUrl();
 }
 
 /* ---------- deck page ---------- */
@@ -560,7 +706,7 @@ function guideHtml(d){
     </div></details>`;
 }
 async function renderDeck(id){
-  fillJump(id); $('#main').innerHTML = '<div class="empty">Opening deck and fetching cards from Scryfall…</div>';
+  $('#main').innerHTML = '<div class="empty">Opening deck and fetching cards from Scryfall…</div>';
   let d; try { d = await loadDeck(id); } catch(e){ $('#main').innerHTML = '<div class="empty">That deck didn’t load. <a href="#library">Back to all decks</a></div>'; return; }
   if (route() !== id) return;
   document.title = d.title + ' · Deck Library'; setBackdrop(d);
@@ -568,7 +714,7 @@ async function renderDeck(id){
   const secs = ['All', ...['Commander', 'Main', 'Sideboard'].filter(x => d.cards.some(c => c.sec === x))];
   if (!secs.includes(st.sec)) st.sec = 'All';
   $('#main').innerHTML = `
-  <a class="back" href="#library">← All decks</a>
+  <div class="dtop"><a class="back" href="#library">← All decks</a><select id="jump" class="jump" aria-label="Jump to a deck"></select></div>
   <section class="head"><div>
     <span class="fmt">${esc(d.format)}</span>${tagsOf(d).map(t => `<button class="tag" data-gotag="${esc(t)}" title="Show all #${esc(t)} decks">#${esc(t)}</button>`).join('')}
     <h2>${esc(d.title)}</h2><p class="pitch">${esc(d.pitch)}</p>
@@ -601,7 +747,7 @@ async function renderDeck(id){
   </div>
   ${secs.length > 2 ? `<div class="tabs" role="tablist" aria-label="Deck sections">${secs.map(x => `<button role="tab" id="tab-${x}" data-sec="${x}" aria-selected="${st.sec === x}" aria-controls="body" tabindex="${st.sec === x ? 0 : -1}">${x === 'All' ? 'All<span class="w">&nbsp;cards</span>' : esc(secName(x, d))}<span class="n">${qty(x === 'All' ? d.cards : d.cards.filter(c => c.sec === x))}</span></button>`).join('')}</div>` : ''}
   <div id="body" ${secs.length > 2 ? `role="tabpanel" aria-labelledby="tab-${st.sec}"` : ''}>${body(d)}</div>`;
-  syncUrl();
+  fillJump(id); syncUrl();
 }
 
 /* ---------- zoom ---------- */
@@ -611,21 +757,24 @@ function zoomTo(i){
   p.style.background = `linear-gradient(160deg,${a},${b})`;
   p.innerHTML = img ? `<img src="${esc(img)}" alt="${esc(c.name)}">` : `<div><div class="nm">${esc(c.name)}</div><div class="ty">${esc(c.type)}</div></div>${c.text ? `<div class="tx">${esc(c.text)}</div>` : '<div></div>'}<div class="ty" style="align-self:flex-end;font-weight:700">${esc(c.pt)}</div>`;
   $('#zt').textContent = ZL ? `${c.name} · ${ZI + 1} of ${LST.length}` : `${c.q} × ${c.name}${c.set ? ` · ${c.set} #${c.num}` : ''} · ${ZI + 1} of ${LST.length}`;
+  for (const x of ['#zprev', '#znext']) $(x).hidden = LST.length < 2; if (LST.length < 2) $('#zt').textContent = c.name;
   $('#zs').href = scryLink(c); const z = $('#zoom'); if (z.hidden){ z.hidden = false; $('#zx').focus(); }
 }
 function zoomClose(){ const z = $('#zoom'); if (z.hidden) return; z.hidden = true; (ZL ? null : document.querySelector(`.art[data-z="${ZI}"]`))?.focus(); ZI = -1; ZL = null; }
 
 /* ---------- routing + events ---------- */
 /* The address reflects the current choices: #<deck>?view=&size=&group=&section=&sort=&dir=&q= or #library?view=&format=&tag=&sort=&q=.
+   #home?q= is a search on the home page and #card/<set>/<number> a looked-up card; anything unknown shows home.
    A link with a ?query is applied as-is (missing values mean defaults); a bare #<deck> keeps the viewer's own saved choices. */
 const hashParts = () => { const h = location.hash.slice(1); const i = h.indexOf('?'); let r = i < 0 ? h : h.slice(0, i); try { r = decodeURIComponent(r); } catch(e){} return [r, new URLSearchParams(i < 0 ? '' : h.slice(i + 1)), i >= 0]; };
-const route = () => { const h = hashParts()[0]; return INDEX.some(d => d.id === h) ? h : 'library'; };
+const route = () => { const h = hashParts()[0]; return h === 'library' || INDEX.some(d => d.id === h) ? h : /^card\/[^/]+\/[^/]+$/.test(h) ? 'card' : 'home'; };
 const LIB_SORTS = ['updated', 'added', 'name', 'format', 'power'], CARD_SORTS = ['mv', 'name', 'main', 'q', 'printing', 'sec'];
 function applyUrl(r){
+  if (r === 'home' || r === 'card') return false;
   const [, p, has] = hashParts(); if (!has) return false;
   const g = (k, ok, dflt) => { const v = p.get(k); return v != null && ok(v) ? v : dflt; };
   if (r === 'library'){
-    lib.view = g('view', v => ['grid', 'list'].includes(v), 'grid'); lib.fmt = g('format', v => INDEX.some(d => d.format === v), 'All');
+    lib.view = g('view', v => ['grid', 'list'].includes(v), lib.view); lib.fmt = g('format', v => INDEX.some(d => d.format === v), 'All');
     lib.tag = g('tag', v => INDEX.some(d => tagsOf(d).includes(v)), 'All'); lib.sort = g('sort', v => LIB_SORTS.includes(v), 'updated'); lib.q = g('q', () => true, '');
   } else {
     st.view = g('view', v => ['gallery', 'list'].includes(v), 'gallery') === 'list' ? 'table' : 'gallery';
@@ -636,7 +785,8 @@ function applyUrl(r){
   return true;
 }
 function syncUrl(){
-  const r = route(), p = new URLSearchParams(), put = (k, v, d) => { if (v !== d) p.set(k, v); };
+  const r = route(); if (r === 'home' || r === 'card') return;
+  const p = new URLSearchParams(), put = (k, v, d) => { if (v !== d) p.set(k, v); };
   if (r === 'library'){ p.set('view', lib.view); put('format', lib.fmt, 'All'); put('tag', lib.tag, 'All'); put('sort', lib.sort, 'updated'); put('q', lib.q.trim(), ''); }
   else { p.set('view', st.view === 'table' ? 'list' : 'gallery'); if (st.view !== 'table') put('size', st.size, 'M'); put('group', st.group, 'type'); put('section', st.sec, 'All');
     put('sort', st.sort.key, 'mv'); if (st.sort.dir < 0) p.set('dir', 'desc'); put('q', st.q.trim(), ''); }
@@ -644,7 +794,8 @@ function syncUrl(){
   if (location.hash !== h) history.replaceState(history.state, '', h);
 }
 let shown = null;
-function show(){ const r = route(); const fromUrl = applyUrl(r); if (r !== shown && !fromUrl){ st.sec = 'All'; st.q = ''; } shown = r; if (r === 'library') renderLibrary(); else renderDeck(r); }
+function show(){ const r = route(); const fromUrl = applyUrl(r); if (r !== shown && !fromUrl){ st.sec = 'All'; st.q = ''; } shown = r; APP.nav(r === 'home' || r === 'card' ? 'home' : 'decks');
+  if (r === 'home') renderHome(); else if (r === 'card') renderCard(); else if (r === 'library') renderLibrary(); else renderDeck(r); }
 const cur = () => CACHE[route()];
 function selectTab(x, focus){ st.sec = x; document.querySelectorAll('.tabs [role=tab]').forEach(b => { const on = b.dataset.sec === x; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); }); const p = $('#body'); if (p.hasAttribute('role')) p.setAttribute('aria-labelledby', 'tab-' + x); rerenderBody(); }
 function rerenderBody(){ const d = cur(); if (d) $('#body').innerHTML = body(d); syncUrl(); }
@@ -665,6 +816,9 @@ document.addEventListener('click', async e => {
   if (t.id === 'zprev') return zoomTo(ZI - 1); if (t.id === 'znext') return zoomTo(ZI + 1); if (t.id === 'zx') return zoomClose();
   if (t.dataset.size){ st.size = t.dataset.size; store.set('size', st.size); document.querySelectorAll('[data-size]').forEach(x => { if (x.tagName === 'BUTTON') x.setAttribute('aria-pressed', x.dataset.size === st.size); else x.dataset.size = st.size; }); syncUrl(); return; }
   if (t.dataset.sec){ selectTab(t.dataset.sec); return; }
+  if (t.id === 'look') return lookup();
+  if (t.dataset.pic !== undefined){ const c = FOUND[cardHref(...hashParts()[0].split('/').slice(1))], f = c.image_uris ? [c] : c.card_faces; ZL = f.map(x => ({...trim({...c, ...x, card_faces: null}), q: 1, set: c.set, num: c.collector_number})); zoomTo(+t.dataset.pic); return; }
+  if (t.id === 'doinstall'){ APP.prompt?.prompt(); return; }
   if (t.dataset.fmt){ lib.fmt = t.dataset.fmt; store.set('lib', lib); renderLibrary(); }
   else if (t.dataset.lview){ lib.view = t.dataset.lview; store.set('lib', lib); renderLibrary(); }
   else if (t.dataset.tag){ lib.tag = t.dataset.tag; store.set('lib', lib); renderLibrary(); }
@@ -694,21 +848,23 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'q'){ st.q = e.target.value; rerenderBody(); }
+  if (e.target.id === 'hq'){ HQ = e.target.value; LOOK = null; homeResults(); }
   if (e.target.id === 'lq'){ lib.q = e.target.value; store.set('lib', lib); const pos = e.target.selectionStart; renderLibrary(); const i = $('#lq'); i.focus(); i.setSelectionRange(pos, pos); }
 });
 document.addEventListener('toggle', e => { if (e.target.id === 'guide'){ store.set('guideOpen', e.target.open); return; }
+  if (e.target.id === 'rulings'){ if (e.target.open) rulings(); return; }
   if (e.target.id === 'mull'){ store.set('mullOpen', e.target.open); const d = cur(); if (e.target.open && d && !MULL[d.id]){ deal(d, 0); renderMull(); } return; } const g = e.target.dataset?.g; if (!g) return; const c = new Set(store.get('closed', [])); e.target.open ? c.delete(g) : c.add(g); store.set('closed', [...c].slice(-200)); }, true);
 addEventListener('hashchange', () => { zoomClose(); show(); window.scrollTo({top: 0}); });
 
 (async () => {
+  const early = /^#?(home|card\/|$)/.test(location.hash); if (early) show(); /* no need to wait for the deck list */
   try {
     INDEX = await (await fetch('decks/manifest.json', {cache: 'no-cache'})).json();
-    $('#intro').textContent = `${INDEX.length} Magic: The Gathering decks built for a Playmat server, each at its latest version.`;
-    show();
+    if (!early) show(); else if (route() === 'home') homeResults();
     await Promise.all(INDEX.map(d => getDck(d).catch(() => {})));
     try { await scryfall(INDEX.filter(d => d.face).map(d => ({set: d.face.set, num: d.face.num, name: ''}))); } catch(e){}
-    if (route() === 'library') renderLibrary();
-  } catch(e){ $('#main').innerHTML = '<div class="empty">The deck list didn’t load. Reload the page to try again.</div>'; }
+    if (route() === 'library' && document.activeElement?.id !== 'lq') renderLibrary(); else if (route() === 'home') homeResults(); else if (route() === 'card') renderCard();
+  } catch(e){ if (route() !== 'home') $('#main').innerHTML = '<div class="empty">The deck list didn’t load. Reload the page to try again.</div>'; }
 })();
 }
 </script>

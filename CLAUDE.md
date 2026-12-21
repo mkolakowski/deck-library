@@ -1,12 +1,16 @@
 # Deck Library: notes for Claude
 
-A static GitHub Pages site listing Magic: The Gathering decks built for Matthew's self-hosted **Playmat** server
-(a browser client for the XMage rules engine). Each deck is a `.dck` file. The page reads those files and pulls
+A static GitHub Pages site: a Magic: The Gathering reference first (rules, keywords, card lookup, life counter), and the decks
+built for Matthew's self-hosted **Playmat** server (a browser client for the XMage rules engine). It is an installable, offline web app. Each deck is a `.dck` file. The page reads those files and pulls
 card data and images live from the Scryfall API, so there is no build step and no art to commit.
 
 ## Layout
 
-- `index.html`: the whole site (one file: styles, markup, script).
+- `index.html`: home (search and card lookup), the deck list and the deck pages.
+- `cheatsheet.html`: life counter, rules, keywords, deck building, print. `binders.html`: binder plans.
+- `app.css`: shared fonts, navigation, safe areas. `app.js`: service worker, update notice, current nav link.
+- `ref.js`: the reference data (`KW`, `RULES`, `MIX`, `BR`, `GC`), read by both the home search and `cheatsheet.html`.
+- `sw.js`, `manifest.webmanifest`, `icons/`, `fonts/`: the installable app (see "App and small screens").
 - `decks/manifest.json`: one entry per deck, in the order they were added.
 - `decks/<id>.dck`: the deck itself, in XMage's .dck format.
 - `decks/guides/<id>.json`: the deck's "How to play" notes.
@@ -83,22 +87,37 @@ card data and images live from the Scryfall API, so there is no build step and n
 - `star-trek.json` is the three-binder plan, `star-trek-xxl.json` the one-binder plan; both are listed in `PLANS` in
   `binders.html`. When a plan changes, regenerate its JSON and keep every (binder, side, pocket) unique.
 
-## Cheat sheet page
+## Reference pages
 
-- `cheatsheet.html` is one file, phone first, in the same look as `index.html`. Tabs: Life, Rules, Keywords, Build, Print
-  (`#track`, `#rules`, `#words`, `#build`, `#print`).
+- `index.html` routes: `#home` (`?q=` is a search), `#card/<set>/<number>`, `#library`, `#<deck-id>`. An unknown hash shows home.
+  Deck links in the README use `#<deck-id>`, so keep them working.
+- Home search is local and instant. Scryfall is asked only when someone presses Enter or taps "Look up".
+- `cheatsheet.html` sections: `#track`, `#rules`, `#words`, `#build`, `#print`. `#rules/<id>` opens one rule, `#build/brackets` and
+  `#build/gamechangers` a panel, `#words/<text>` a search.
 - The tracker saves in cookies, by Matthew's choice (not localStorage): `decklib_tracker` holds the whole game as a packed
-  JSON array (`pack()` / `unpack()`), `decklib_cheat_tab` the last tab. Keep it under 4 KB, and raise the version number in
-  both functions if the shape changes; an unreadable cookie falls back to a new game.
+  JSON array (`pack()` / `unpack()`; `gameLine()` in `index.html` reads it too), `decklib_cheat_tab` the last section. Keep it
+  under 4 KB, and raise the version number in both functions if the shape changes; an unreadable cookie falls back to a new game.
 - `KW` rows are `[name, group, meaning, label, common]`, sorted by name. Groups: C counters, P paying, G graveyard, A combat,
-  T tokens and cards, S status and timing. Meanings are short paraphrases of the official rules, never copied text.
+  T tokens and cards, S status and timing. `RULES` entries are described at the top of that array. Everything is a short
+  paraphrase of the official rules, never copied text.
 - `cheatsheets/` holds the printable PDFs and their `.webp` previews. They are exported from a separate design, so a rules
-  change (brackets, Game Changers, keywords) must be made in both the page and the PDFs. Check the current bracket
+  change (brackets, Game Changers, keywords) must be made in both `ref.js` and the PDFs. Check the current bracket
   announcement on the web first.
+
+## App and small screens
+
+- The design target is the iPhone Duo's cover display. Safari gives a page 382 × 580 there (594 × 368 on its side), 669 × 867 on
+  the inner display (951 × 585 on its side) and 385 × 571 in split view. The life board, turn controls included, must fit 382 × 580
+  without scrolling, with up to 6 players. Also check 320 wide and a desktop size, in light and dark.
+- `app.css` turns one nav into a bottom bar (phones), a left rail (short and wide) or a top bar (roomy). `--nb`, `--nl`, `--nt` are the
+  space it takes. Use `--st`, `--sr`, `--sb`, `--sl` for safe areas, each side on its own: the Duo's left and right differ.
+- `sw.js` needs no version bump. Pages and scripts load from the cache, refresh in the background, and offer a reload if they
+  changed; decks and binder plans are network first. Add any new page, script, style or font to `FILES` in `sw.js`.
+- The `<header class="shell">` markup is the same in all three pages. Change it in all three.
 
 ## Things to keep
 
-- The site must keep working with no build step: plain HTML, CSS and JavaScript, no frameworks.
+- The site must keep working with no build step: plain HTML, CSS and JavaScript, no frameworks, no other hosts than Scryfall.
 - Card data comes from `https://api.scryfall.com/cards/collection` (batches of 75, by set and collector number,
   falling back to name), images from `cards.scryfall.io`. Respect Scryfall's guidance: keep the page's request rate
   low (it batches and caches in localStorage for 14 days), and keep the footer credit.
