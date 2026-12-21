@@ -66,6 +66,16 @@ master set, with each card's art loaded live from Scryfall. It has two plans:
 
 The plans live in `binders/star-trek.json` and `binders/star-trek-xxl.json`.
 
+## Commander cheat sheet
+
+[Commander cheat sheet](https://mkolakowski.github.io/deck-library/cheatsheet.html) is a phone-friendly page for the table:
+
+- **Life:** life totals for 1 to 6 players, with commander damage, poison, tax, energy, experience, rad, monarch, initiative,
+  turn and phase, storm count, day/night, dice and undo. It saves in a cookie on the device.
+- **Rules, Keywords, Build:** turn order, common rules questions, 123 searchable keywords, brackets and Game Changers.
+- **Print:** two double-sided US Letter PDFs: [Commander cheat sheet](cheatsheets/commander-cheat-sheet.pdf) and
+  [rarer keywords](cheatsheets/keyword-cheat-sheet.pdf).
+
 ## Publishing with GitHub Pages
 
 1. In the repository, go to **Settings → Pages**.

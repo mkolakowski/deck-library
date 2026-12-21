@@ -83,6 +83,19 @@ card data and images live from the Scryfall API, so there is no build step and n
 - `star-trek.json` is the three-binder plan, `star-trek-xxl.json` the one-binder plan; both are listed in `PLANS` in
   `binders.html`. When a plan changes, regenerate its JSON and keep every (binder, side, pocket) unique.
 
+## Cheat sheet page
+
+- `cheatsheet.html` is one file, phone first, in the same look as `index.html`. Tabs: Life, Rules, Keywords, Build, Print
+  (`#track`, `#rules`, `#words`, `#build`, `#print`).
+- The tracker saves in cookies, by Matthew's choice (not localStorage): `decklib_tracker` holds the whole game as a packed
+  JSON array (`pack()` / `unpack()`), `decklib_cheat_tab` the last tab. Keep it under 4 KB, and raise the version number in
+  both functions if the shape changes; an unreadable cookie falls back to a new game.
+- `KW` rows are `[name, group, meaning, label, common]`, sorted by name. Groups: C counters, P paying, G graveyard, A combat,
+  T tokens and cards, S status and timing. Meanings are short paraphrases of the official rules, never copied text.
+- `cheatsheets/` holds the printable PDFs and their `.webp` previews. They are exported from a separate design, so a rules
+  change (brackets, Game Changers, keywords) must be made in both the page and the PDFs. Check the current bracket
+  announcement on the web first.
+
 ## Things to keep
 
 - The site must keep working with no build step: plain HTML, CSS and JavaScript, no frameworks.
