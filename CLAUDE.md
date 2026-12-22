@@ -95,7 +95,8 @@ card data and images live from the Scryfall API, so there is no build step and n
 - `cheatsheet.html` sections: `#track`, `#rules`, `#words`, `#build`, `#print`. `#rules/<id>` opens one rule, `#build/brackets` and
   `#build/gamechangers` a panel, `#words/<text>` a search.
 - The life counter has two modes, two separate games: **Whole table** (`decklib_tracker`) and **Just me** (`decklib_me`: player 0 is
-  you, the others are opponents kept for commander damage; your counters sit on the board, and one joins it as soon as it isn't 0).
+  you, the others are opponents kept for commander damage; your counters sit on the board as compact tiles, three across on the
+  cover screen, tap a half for −1 or +1. Every type shows by default except the two named counters, which join once named or not 0).
   `decklib_mode` says which is open; `#track/me` and `#track/table` switch. Both save in cookies, by Matthew's choice (not
   localStorage), as a packed JSON array (`pack()` / `unpack()`, now version 2; version 1 still loads; `gameLine()` in `index.html`
   reads them too). `decklib_undo` holds the open mode's undo steps, `decklib_cheat_tab` the last section. Keep each cookie under
