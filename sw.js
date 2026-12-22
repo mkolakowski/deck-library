@@ -1,5 +1,5 @@
 /* Offline support. No version number to bump: pages update themselves.
-   - Pages, styles, scripts: answered from the cache at once, then refreshed. If one changed, open pages are told ("updated").
+   - Pages, styles, scripts: answered from the cache at once, then refreshed. If one's content changed, open pages are told ("updated").
    - Decks and binder plans (decks/, binders/): network first, so a new deck shows straight away; the cache is the fallback.
    - Card pictures: kept once seen, newest 400. Scryfall lookups: network first, last 80 kept.
    - Scryfall's POST batches are never cached here; the pages keep those in localStorage. */
@@ -36,12 +36,24 @@ let told = 0;
 async function tell(){ if (told) return; told = setTimeout(async () => { told = 0; for (const c of await self.clients.matchAll({type: 'window'})) c.postMessage('updated'); }, 900); }
 const mark = r => r.headers.get('etag') || r.headers.get('last-modified') || '';
 
+/* GitHub Pages builds ETags from publish time and size, and every publish touches every file, so a changed ETag
+   only means "maybe". The bytes decide: a publish that only adds a deck leaves the app files as they were. */
+const tag = r => mark(r).replace(/^W\//, '');
+async function same(a, b){
+  const [x, y] = await Promise.all([a.arrayBuffer(), b.arrayBuffer()]);
+  if (x.byteLength !== y.byteLength) return false;
+  const p = new Uint8Array(x), q = new Uint8Array(y);
+  for (let i = 0; i < p.length; i++) if (p[i] !== q[i]) return false;
+  return true;
+}
 async function shell(e, url){
   const c = await caches.open(SHELL), old = await c.match(url);
   const next = fresh(url).then(async r => {
     if (!r.ok) return r;
-    const was = old && mark(old), now = mark(r); await c.put(url, r.clone());
-    if (was && now && was.replace(/^W\//, '') !== now.replace(/^W\//, '')) tell();
+    const prev = old && tag(old) && tag(r) && tag(old) !== tag(r) ? await c.match(url) : null;
+    const changed = prev && !(await same(prev, r.clone()));
+    await c.put(url, r.clone());
+    if (changed) tell();
     return r;
   });
   if (!old) return next;
