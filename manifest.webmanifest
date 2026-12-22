@@ -17,6 +17,7 @@
   ],
   "shortcuts": [
     {"name": "Life counter", "url": "cheatsheet.html#track", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "My life", "url": "cheatsheet.html#track/me", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
     {"name": "Keywords", "url": "cheatsheet.html#words", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
     {"name": "Decks", "url": "./#library", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
   ]

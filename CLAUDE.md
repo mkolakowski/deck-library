@@ -94,9 +94,13 @@ card data and images live from the Scryfall API, so there is no build step and n
 - Home search is local and instant. Scryfall is asked only when someone presses Enter or taps "Look up".
 - `cheatsheet.html` sections: `#track`, `#rules`, `#words`, `#build`, `#print`. `#rules/<id>` opens one rule, `#build/brackets` and
   `#build/gamechangers` a panel, `#words/<text>` a search.
-- The tracker saves in cookies, by Matthew's choice (not localStorage): `decklib_tracker` holds the whole game as a packed
-  JSON array (`pack()` / `unpack()`; `gameLine()` in `index.html` reads it too), `decklib_cheat_tab` the last section. Keep it
-  under 4 KB, and raise the version number in both functions if the shape changes; an unreadable cookie falls back to a new game.
+- The life counter has two modes, two separate games: **Whole table** (`decklib_tracker`) and **Just me** (`decklib_me`: player 0 is
+  you, the others are opponents kept for commander damage; your counters sit on the board, and one joins it as soon as it isn't 0).
+  `decklib_mode` says which is open; `#track/me` and `#track/table` switch. Both save in cookies, by Matthew's choice (not
+  localStorage), as a packed JSON array (`pack()` / `unpack()`, now version 2; version 1 still loads; `gameLine()` in `index.html`
+  reads them too). `decklib_undo` holds the open mode's undo steps, `decklib_cheat_tab` the last section. Keep each cookie under
+  4 KB and all of them together well under 8 KB, since every request to the site sends them. Raise the version in both functions
+  if the shape changes; an unreadable cookie falls back to a new game.
   `decklib_undo` (also by Matthew's choice, over session or local storage) keeps undo across reloads: `[1, sig, steps]`, the newest packed
   steps that fit under 3.9 KB (about 10 with 4 players, 6 with 6), and `sig()` of the game they lead to. It is read only when that
   matches the game in `decklib_tracker`; in memory undo still goes back 60 steps.

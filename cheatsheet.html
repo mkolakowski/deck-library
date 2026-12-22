@@ -70,8 +70,30 @@ button{touch-action:manipulation}
 .phases button i{font-style:normal;display:block;font-size:13px;color:var(--soft)}
 .phases button[aria-pressed=true],.phases button[aria-pressed=true] i{background:var(--felt);border-color:var(--felt);color:var(--on-felt)}
 @media(min-width:600px){.phases button{font-size:18px}.phases button i{display:inline;font-size:inherit}.phases button i::after{content:" :"}}
+/* Just me: one life total, your counters on the board, a short turn bar */
+.mode{display:flex;margin:0 0 10px}.mode button{flex:1 1 0;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 18px/1 "Barlow Condensed",Inter,sans-serif;cursor:pointer}
+.mode button:first-child{border-radius:10px 0 0 10px}.mode button:last-child{border-radius:0 10px 10px 0;border-left:0}.mode button[aria-pressed=true]{background:var(--felt);border-color:var(--felt);color:var(--on-felt)}
+.ctrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ctr{--c:var(--line);display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:stretch;min-height:56px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;overflow:hidden;-webkit-user-select:none;user-select:none}
+.ctr button{border:0;background:none;color:var(--ink);font:600 24px/1 Inter,sans-serif;cursor:pointer;padding:0;-webkit-touch-callout:none}.ctr button:active{background:var(--line)}
+.ctr div{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;text-align:center}
+.ctr b{font:700 27px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.ctr span{font-size:12.5px;line-height:1.2;color:var(--soft);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.ctr.hot b{color:var(--bad)}.ctr.out{opacity:.55}
+.ctrs h3{grid-column:1/-1;margin:2px 0 -2px 2px;font:600 13px/1.2 Inter,sans-serif;color:var(--soft)}
+.ctr.add{border-left-width:1px;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--soft);font:600 15px Inter,sans-serif;cursor:pointer}
+#track.me .tiles{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(118px,1fr)}
+#track.me .phases,#track.me #flipl,#track.me #auto2{display:none}
+#track.me .bad{min-height:0}
+.opp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;margin:0 0 6px}.opp input[type=text]{min-height:44px;width:100%}
+.opp label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft);cursor:pointer}.opp label input{width:20px;height:20px;accent-color:var(--brass)}
+.shows{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 12px}
+#meset h3{font-size:19px;margin:14px 0 6px}
+@media(min-width:600px){.ctrs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:760px) and (min-height:481px){#track.me .board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr) auto;align-items:start}#track.me .tiles{grid-row:1/3;height:100%}#track.me .ctrs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Cover screen on its side, or a phone in landscape: tiles left, turn panel right */
-@media(min-width:500px) and (max-height:480px){.board{display:grid;grid-template-columns:minmax(0,1fr) 172px}.board .tiles{grid-auto-rows:minmax(104px,1fr)}.board .panel{display:flex;flex-direction:column;justify-content:space-between;padding:10px}.turnbar{grid-template-columns:44px minmax(0,1fr)}.turnbar>div{grid-column:1/-1;order:-1}.phases{grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0 0}.phases button{min-height:38px;font-size:16px}.phases button i{display:inline;font-size:inherit}.phases button i::after{content:" :"}.phases button:last-child{grid-column:1/-1}}
+@media(min-width:500px) and (max-height:480px){.board{display:grid;grid-template-columns:minmax(0,1fr) 172px}.board .tiles{grid-auto-rows:minmax(104px,1fr)}.board .panel{display:flex;flex-direction:column;justify-content:space-between;padding:10px}.turnbar{grid-template-columns:44px minmax(0,1fr)}.turnbar>div{grid-column:1/-1;order:-1}.phases{grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0 0}.phases button{min-height:38px;font-size:16px}.phases button i{display:inline;font-size:inherit}.phases button i::after{content:" :"}.phases button:last-child{grid-column:1/-1}
+  #track.me .board{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr) auto;align-items:start}#track.me .tiles{grid-row:1/3;height:100%}#track.me .ctrs{max-height:calc(100svh - var(--nt) - var(--st) - var(--sb) - 96px);overflow-y:auto}#track.me .board .panel{display:block}#track.me .turnbar{grid-template-columns:minmax(0,1fr) auto auto}#track.me .turnbar>div{grid-column:auto;order:0}.ctr{min-height:46px}.ctr b{font-size:24px}}
 .roll{font:700 20px "Barlow Condensed",sans-serif}.roll:not(:empty){margin-top:10px}
 .storm{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
 .storm button,.step button{border:0;background:none;color:var(--ink);width:46px;min-height:46px;font-size:22px;font-weight:600;cursor:pointer}
@@ -149,12 +171,14 @@ footer{max-width:1000px;margin:0 auto;color:var(--soft);font-size:13px}
   <h1 class="vh">Life counter</h1>
   <div class="board">
   <div class="tiles" id="tiles"></div>
+  <div class="ctrs" id="ctrs" role="group" aria-label="Your counters" hidden></div>
   <div class="panel">
     <div class="turnbar"><div><b id="tline"></b><span class="soft" id="phint"></span></div><button class="act" id="undo" aria-label="Undo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11H9"/></svg></button><button class="act main" id="next">Next turn</button></div>
     <div class="phases" id="phases" role="group" aria-label="Phase"></div>
   </div>
   </div>
   <div class="panel">
+    <div class="mode" role="group" aria-label="Life counter mode"><button data-mode="table">Whole table</button><button data-mode="me">Just me</button></div>
     <div class="row">
       <button class="act" data-roll="20">D20</button><button class="act" data-roll="6">D6</button><button class="act" data-roll="coin">Coin</button><button class="act" data-roll="player">Who starts?</button>
       <button class="act" id="day"></button>
@@ -163,15 +187,16 @@ footer{max-width:1000px;margin:0 auto;color:var(--soft);font-size:13px}
     <div class="roll" id="roll" role="status" aria-live="polite"></div>
   </div>
   <details class="panel" id="setup"><summary>Game setup</summary><div>
-    <label class="fld">Players<select id="count"></select></label>
+    <label class="fld"><span id="countl">Players</span><select id="count"></select></label>
     <label class="fld">Starting life<select id="start"><option>20</option><option>25</option><option>30</option><option>40</option></select></label>
     <label class="chk"><input type="checkbox" id="auto">Commander damage also lowers life</label>
-    <label class="chk"><input type="checkbox" id="flip">Turn the top row around, for a phone lying on the table</label>
+    <label class="chk" id="flipl"><input type="checkbox" id="flip">Turn the top row around, for a phone lying on the table</label>
+    <div id="meset" hidden></div>
     <label class="chk" id="wakel"><input type="checkbox" id="wake">Keep the screen on</label>
     <div class="row"><button class="act main" id="reset">New game</button><button class="act" id="reset2" hidden>Yes, reset everyone</button><button class="act" id="reset3" hidden>Cancel</button></div>
     <p class="soft" id="saved"></p>
   </div></details>
-  <p class="soft" style="margin-top:12px">Tap − or + for 1. Hold for 10. Tap a name for commander damage, poison, tax and more.</p>
+  <p class="soft" style="margin-top:12px" id="howto"></p>
 </section>
 
 <section id="rules" aria-label="Rules" hidden>
@@ -222,15 +247,25 @@ const COLORS = ['#1f5a3c', '#1d4a7a', '#7d2a1a', '#54337a', '#6f4d12', '#3b4a52'
 const PH = [['Untap', 'Nobody can respond'], ['Upkeep', 'Upkeep triggers'], ['Draw', 'Draw one card'], ['Main 1', 'Spells and a land'], ['Combat', 'Attack any opponents'], ['Main 2', 'Same as Main 1'], ['End', 'End triggers, then discard down to 7']];
 
 /* ---- cookies: everything the tracker knows lives in one cookie, well under the 4 KB limit ---- */
-const CK = 'decklib_tracker', CT = 'decklib_cheat_tab', PATH = location.pathname.replace(/[^/]*$/, '') || '/';
+/* Whole table and Just me are two separate games: decklib_tracker and decklib_me. decklib_mode says which one is open.
+   They share one undo cookie (decklib_undo), so switching modes drops the other mode's undo steps but never its game. */
+const CM = 'decklib_mode', CT = 'decklib_cheat_tab', PATH = location.pathname.replace(/[^/]*$/, '') || '/';
 const getC = k => { const m = document.cookie.split('; ').find(c => c.startsWith(k + '=')); return m ? m.slice(k.length + 1) : ''; };
 const setC = (k, v) => { document.cookie = `${k}=${v}; path=${PATH}; max-age=31536000; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`; };
 const int = (v, d, lo, hi) => Number.isFinite(+v) && v !== null && v !== '' ? Math.max(lo, Math.min(hi, Math.trunc(+v))) : d;
+let ME = getC(CM) === 'me', CK = ME ? 'decklib_me' : 'decklib_tracker';
 const newP = (i, n, life) => ({n: 'Player ' + (i + 1), l: life, po: 0, pt: 0, tx: [0, 0], en: 0, ex: 0, ra: 0, cd: Array.from({length: n}, () => [0, 0])});
-const fresh = (n = 4, life = 40) => ({st: life, t: 1, a: 0, f: 0, mo: -1, it: -1, d: 0, sc: 0, ph: 0, auto: 1, flip: 0, p: Array.from({length: n}, (_, i) => newP(i, n, life))});
-function pack(s){ return [1, s.st, s.t, s.a, s.f, s.mo, s.it, s.d, s.sc, s.ph, s.auto, s.flip, s.p.map(p => [p.n, p.l, p.po, p.pt, p.tx, p.en, p.ex, p.ra, p.cd.flat()])]; }
+const fresh = (n = 4, life = 40) => ({st: life, t: 1, a: 0, f: 0, mo: -1, it: -1, d: 0, sc: 0, ph: 0, auto: 1, flip: 0, sp: 0, rg: 0, c: [['', 0], ['', 0]], sh: ['po', 'tx'], p: Array.from({length: n}, (_, i) => newP(i, n, life))});
+/* In Just me, player 0 is you and the rest are your opponents, kept for commander damage and their names */
+const meName = (p, i) => { if (/^(Player \d|$)/.test(p.n)) p.n = i ? 'Opponent ' + i : 'You'; return p; };
+const freshMe = (n = 4, life = 40) => { const s = fresh(n, life); s.p.forEach(meName); return s; };
+/* Counters Just me can put on the board. sh lists the ones shown; a counter joins it as soon as it isn't 0. */
+const SHOW = [['po', 'Poison'], ['tx', 'Commander tax'], ['en', 'Energy'], ['ex', 'Experience'], ['ra', 'Rad'], ['sp', 'Speed'], ['rg', 'Ring tempted'], ['c0', ''], ['c1', '']];
+const cname = (k, x = S) => k[0] === 'c' && k.length === 2 ? x.c[+k[1]][0] || 'Counter ' + (+k[1] + 1) : SHOW.find(v => v[0] === k)[1];
+/* Version 2 adds a[13]: [speed, ring, counter 1 name, value, counter 2 name, value, shown counters]. Version 1 still loads. */
+function pack(s){ return [2, s.st, s.t, s.a, s.f, s.mo, s.it, s.d, s.sc, s.ph, s.auto, s.flip, s.p.map(p => [p.n, p.l, p.po, p.pt, p.tx, p.en, p.ex, p.ra, p.cd.flat()]), [s.sp, s.rg, s.c[0][0], s.c[0][1], s.c[1][0], s.c[1][1], s.sh.join(' ')]]; }
 function unpack(a){
-  if (!Array.isArray(a) || a[0] !== 1 || !Array.isArray(a[12]) || !a[12].length || a[12].length > 6) return null;
+  if (!Array.isArray(a) || (a[0] !== 1 && a[0] !== 2) || !Array.isArray(a[12]) || !a[12].length || a[12].length > 6) return null;
   const n = a[12].length, s = fresh(n, int(a[1], 40, 1, 999));
   s.t = int(a[2], 1, 1, 999); s.a = int(a[3], 0, 0, n - 1); s.f = int(a[4], 0, 0, n - 1); s.mo = int(a[5], -1, -1, n - 1); s.it = int(a[6], -1, -1, n - 1);
   s.d = int(a[7], 0, 0, 2); s.sc = int(a[8], 0, 0, 999); s.ph = int(a[9], 0, 0, 6); s.auto = a[10] ? 1 : 0; s.flip = a[11] ? 1 : 0;
@@ -238,9 +273,12 @@ function unpack(a){
     p.n = String(q[0] ?? p.n).slice(0, 14) || p.n; p.l = int(q[1], s.st, -999, 9999); p.po = int(q[2], 0, 0, 99); p.pt = q[3] ? 1 : 0;
     p.tx = [0, 1].map(k => int(q[4]?.[k], 0, 0, 99)); p.en = int(q[5], 0, 0, 999); p.ex = int(q[6], 0, 0, 999); p.ra = int(q[7], 0, 0, 999);
     p.cd = p.cd.map((_, j) => [int(q[8]?.[j * 2], 0, 0, 99), int(q[8]?.[j * 2 + 1], 0, 0, 99)]); return p; });
+  const x = Array.isArray(a[13]) ? a[13] : [];
+  s.sp = int(x[0], 0, 0, 4); s.rg = int(x[1], 0, 0, 99); s.c = [[x[2], x[3]], [x[4], x[5]]].map(([n, v]) => [String(n ?? '').slice(0, 14), int(v, 0, -99, 999)]);
+  if (typeof x[6] === 'string') s.sh = x[6].split(' ').filter(k => SHOW.some(v => v[0] === k));
   return s;
 }
-function load(){ try { return unpack(JSON.parse(decodeURIComponent(getC(CK)))) || fresh(); } catch(e){ return fresh(); } }
+function load(){ const f = ME ? freshMe : fresh; try { const s = unpack(JSON.parse(decodeURIComponent(getC(CK)))); if (s && ME) s.p.forEach(meName); return s || f(); } catch(e){ return f(); } }
 /* Undo history: up to 60 steps in memory; the newest that fit go in a second cookie (CU) so a reload keeps them.
    It holds [1, signature of the game they lead to, packed steps oldest first] and is used only when the signature matches. */
 const CU = 'decklib_undo', UNDO_MAX = 3900;
@@ -267,19 +305,20 @@ function save(){
   const v = encodeURIComponent(JSON.stringify(pack(S))); setC(CK, v); keepUndo();
   $('#saved').textContent = getC(CK) === v ? 'Saved in a cookie on this device. It survives a reload or closing the browser.' : 'Cookies are blocked here, so the tracker will reset when you leave the page.';
 }
-let S = load(); const past = loadUndo();
+let S = load(); let past = loadUndo();
 function change(fn){ past.push(JSON.stringify(S)); if (past.length > 60) past.shift(); fn(); save(); paint(); }
 
 /* ---- tracker ---- */
 const why = p => p.l <= 0 ? '0 life' : p.po >= 10 ? '10 poison' : p.cd.some(c => c[0] >= 21 || c[1] >= 21) ? '21 commander damage' : '';
+const VIS = () => ME ? 1 : S.p.length;
 function build(){
-  const n = S.p.length, two = n > 1;
+  const n = VIS(), two = n > 1;
   $('#tiles').dataset.n = n;
-  $('#tiles').innerHTML = S.p.map((p, i) => `<div class="tile" data-i="${i}" style="--c:${COLORS[i]}"><button class="nm"><span></span><em>More</em></button><div class="mid"><button class="dn" data-d="-1">−</button><button class="up" data-d="1">+</button><div class="life" aria-live="polite"></div><div class="delta" aria-hidden="true"></div></div><div class="bad"></div><div class="dead" hidden></div></div>`).join('');
+  $('#tiles').innerHTML = S.p.slice(0, n).map((p, i) => `<div class="tile" data-i="${i}" style="--c:${COLORS[i]}"><button class="nm"><span></span><em>More</em></button><div class="mid"><button class="dn" data-d="-1">−</button><button class="up" data-d="1">+</button><div class="life" aria-live="polite"></div><div class="delta" aria-hidden="true"></div></div><div class="bad"></div><div class="dead" hidden></div></div>`).join('');
 }
 function paint(){
-  if ($$('.tile').length !== S.p.length) build();
-  const n = S.p.length; $('#tiles').classList.toggle('flip2', n === 2 && !!S.flip);
+  if ($$('.tile').length !== VIS()) build();
+  const n = VIS(); $('#tiles').classList.toggle('flip2', n === 2 && !!S.flip);
   $$('.tile').forEach((el, i) => {
     const p = S.p[i], w = why(p), cd = Math.max(0, ...p.cd.flat());
     el.classList.toggle('turn', i === S.a && n > 1); el.classList.toggle('out', !!w); el.classList.toggle('flip', !!S.flip && n > 1 && i < (n === 2 ? 1 : 2));
@@ -288,15 +327,19 @@ function paint(){
     el.querySelector('.life').textContent = p.l;
     const dead = el.querySelector('.dead'); dead.hidden = !w; dead.textContent = w ? 'Out: ' + w : '';
     const b = []; if (i === S.mo) b.push('<span>Monarch</span>'); if (i === S.it) b.push('<span>Initiative</span>');
-    if (cd) b.push(`<span class="${cd >= 15 ? 'hot' : ''}">Cmdr ${cd}</span>`); if (p.po) b.push(`<span class="${p.po >= 7 ? 'hot' : ''}">Poison ${p.po}</span>`);
+    if (!ME){ if (cd) b.push(`<span class="${cd >= 15 ? 'hot' : ''}">Cmdr ${cd}</span>`); if (p.po) b.push(`<span class="${p.po >= 7 ? 'hot' : ''}">Poison ${p.po}</span>`);
     if (p.tx[0]) b.push(`<span>Tax +${p.tx[0] * 2}</span>`); if (p.pt && p.tx[1]) b.push(`<span>Tax 2 +${p.tx[1] * 2}</span>`);
-    if (p.en) b.push(`<span>Energy ${p.en}</span>`); if (p.ex) b.push(`<span>Exp ${p.ex}</span>`); if (p.ra) b.push(`<span>Rad ${p.ra}</span>`);
+    if (p.en) b.push(`<span>Energy ${p.en}</span>`); if (p.ex) b.push(`<span>Exp ${p.ex}</span>`); if (p.ra) b.push(`<span>Rad ${p.ra}</span>`); }
     el.querySelector('.bad').innerHTML = b.join('');
   });
-  $('#tline').textContent = n > 1 ? `Turn ${S.t} · ${S.p[S.a].n}` : `Turn ${S.t}`; $('#phint').textContent = `${PH[S.ph][0]}: ${PH[S.ph][1]}`;
+  $('#tline').textContent = n > 1 ? `Turn ${S.t} · ${S.p[S.a].n}` : ME ? `Your turn ${S.t}` : `Turn ${S.t}`;
+  $('#phint').textContent = ME ? 'Tap Next turn when yours starts' : `${PH[S.ph][0]}: ${PH[S.ph][1]}`;
+  if (ME) ctrs();
+  $('#count').value = S.p.length; $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.mode === 'me') === ME));
+  $$('#meset [data-show]').forEach(c => c.checked = S.sh.includes(c.dataset.show));
   $$('#phases button').forEach((b, i) => b.setAttribute('aria-pressed', i === S.ph));
   $('#undo').disabled = !past.length; $('#day').textContent = ['Day or night', 'Day', 'Night'][S.d]; $('#day').setAttribute('aria-pressed', !!S.d); $('#storm').textContent = 'Storm ' + S.sc;
-  $('#count').value = n; $('#start').value = S.st; $('#auto').checked = !!S.auto; $('#flip').checked = !!S.flip;
+  $('#start').value = S.st; $('#auto').checked = !!S.auto; $('#flip').checked = !!S.flip;
   if ($('#sheet').open) sheet();
 }
 const deltas = {};
@@ -321,6 +364,31 @@ $('#tiles').addEventListener('click', e => {
   if (e.target.closest('.nm')) openSheet(i);
 });
 
+/* Your counters, Just me only: commander damage from each opponent, then the shown counters, then a button for the rest */
+function ctrs(){
+  const p = S.p[0], c = [], cell = (k, v, label, col, hot, out, al = k.startsWith('cd') ? label + ' commander damage' : label) => `<div class="ctr${hot ? ' hot' : ''}${out ? ' out' : ''}"${col ? ` style="--c:${col}"` : ''}><button data-c="${k}" data-s="-1" aria-label="${esc(al)}: one less">−</button><div><b>${v}</b><span>${esc(label)}</span></div><button data-c="${k}" data-s="1" aria-label="${esc(al)}: one more">+</button></div>`;
+  S.p.forEach((o, j) => { if (j) for (const k of o.pt ? [0, 1] : [0]) c.push(cell(`cd-${j}-${k}`, p.cd[j][k], `${o.n}${o.pt ? (k ? ' 2nd' : ' 1st') : ''}`, COLORS[j], p.cd[j][k] >= 15, false)); });
+  if (c.length) c.unshift('<h3>Commander damage from</h3>');
+  for (const [k] of SHOW) if (S.sh.includes(k)){
+    if (k === 'tx'){ c.push(cell('tx-0', '+' + p.tx[0] * 2, p.pt ? 'Tax 1st' : 'Cmdr tax')); if (p.pt) c.push(cell('tx-1', '+' + p.tx[1] * 2, 'Tax 2nd')); }
+    else c.push(cell(k, val(k), cname(k), '', k === 'po' && p.po >= 7, false));
+  }
+  const hid = SHOW.filter(([k]) => !S.sh.includes(k)).length;
+  $('#ctrs').innerHTML = c.join('') + (hid ? `<button class="ctr add" id="more">+ ${hid} more</button>` : '');
+}
+const val = k => k[0] === 'c' && k.length === 2 ? S.c[+k[1]][1] : k === 'sp' || k === 'rg' ? S[k] : S.p[0][k];
+function bump(who, key, d){
+  const [k, x, y] = key.split('-'), p = S.p[who], add = (v, lo, hi) => Math.max(lo, Math.min(hi, v + d));
+  if (k === 'cd'){ const old = p.cd[x][y]; p.cd[x][y] = add(old, 0, 99); if (S.auto) p.l -= p.cd[x][y] - old; }
+  else if (k === 'tx') p.tx[x] = add(p.tx[x], 0, 99);
+  else if (k === 'sp') S.sp = add(S.sp, 0, 4); else if (k === 'rg') S.rg = add(S.rg, 0, 99);
+  else if (k === 'c0' || k === 'c1') S.c[+k[1]][1] = add(S.c[+k[1]][1], -99, 999);
+  else p[k] = add(p[k], 0, k === 'po' ? 99 : 999);
+  const sk = k === 'tx' ? 'tx' : k; if (ME && !who && SHOW.some(v => v[0] === sk) && !S.sh.includes(sk) && (sk === 'tx' ? p.tx[x] : val(sk))) S.sh.push(sk);
+}
+$('#ctrs').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) change(() => bump(0, b.dataset.c, +b.dataset.s)); else if (e.target.closest('#more')) openSheet(0); });
+$('#ctrs').addEventListener('contextmenu', e => e.preventDefault());
+
 let WHO = 0;
 function openSheet(i){ WHO = i; $('#pname').value = S.p[i].n; sheet(); $('#sheet').showModal(); $('#done').focus(); $('#sheet').scrollTop = 0; }
 const step = (k, label, v, note, hot) => `<div class="step${hot ? ' hot' : ''}"><span>${esc(label)}${note ? `<small>${esc(note)}</small>` : ''}</span><button data-k="${k}" data-s="-1" aria-label="${esc(label)}: one less">−</button><b>${v}</b><button data-k="${k}" data-s="1" aria-label="${esc(label)}: one more">+</button></div>`;
@@ -328,19 +396,18 @@ function sheet(){
   const p = S.p[WHO], act = document.activeElement?.dataset, key = act?.k && [act.k, act.s];
   const cmd = S.p.flatMap((o, j) => j === WHO ? [] : [0, 1].filter(k => !k || o.pt).map(k => step(`cd-${j}-${k}`, o.n + (o.pt ? (k ? ', 2nd commander' : ', 1st commander') : ''), p.cd[j][k], '', p.cd[j][k] >= 15)));
   $('#sbody').innerHTML = (cmd.length ? `<h3>Commander damage taken</h3><p class="soft">21 from one commander and you're out.${S.auto ? ' Life goes down too.' : ''}</p>${cmd.join('')}` : '')
-    + `<h3>Counters</h3>${step('po', 'Poison', p.po, '10 and you\'re out', p.po >= 7)}${step('en', 'Energy', p.en)}${step('ex', 'Experience', p.ex)}${step('ra', 'Rad', p.ra)}`
+    + `<h3>Counters</h3>${step('po', 'Poison', p.po, '10 and you\'re out', p.po >= 7)}${step('en', 'Energy', p.en)}${step('ex', 'Experience', p.ex)}${step('ra', 'Rad', p.ra)}${ME && !WHO ? step('sp', 'Speed', S.sp, 'Up 1 on your turn when an opponent loses life. Max 4') + step('rg', 'The Ring tempted you', S.rg) + step('c0', cname('c0'), S.c[0][1], 'Name it in Game setup') + step('c1', cname('c1'), S.c[1][1], 'Name it in Game setup') : ''}`
     + `<h3>Commander tax</h3>${step('tx-0', p.pt ? '1st commander casts' : 'Casts from command zone', p.tx[0], `Next cast costs +${p.tx[0] * 2}`)}${p.pt ? step('tx-1', '2nd commander casts', p.tx[1], `Next cast costs +${p.tx[1] * 2}`) : ''}`
-    + `<label class="chk"><input type="checkbox" data-g="pt" ${p.pt ? 'checked' : ''}>Has two commanders (partners)</label><div class="row" style="margin-top:10px"><button class="act" data-g="mo" aria-pressed="${S.mo === WHO}">Monarch</button><button class="act" data-g="it" aria-pressed="${S.it === WHO}">Initiative</button><button class="act" data-g="a" aria-pressed="${S.a === WHO}">It's their turn</button></div>`;
+    + `<label class="chk"><input type="checkbox" data-g="pt" ${p.pt ? 'checked' : ''}>Has two commanders (partners)</label><div class="row" style="margin-top:10px"><button class="act" data-g="mo" aria-pressed="${S.mo === WHO}">Monarch</button><button class="act" data-g="it" aria-pressed="${S.it === WHO}">Initiative</button>${ME ? '' : `<button class="act" data-g="a" aria-pressed="${S.a === WHO}">It's their turn</button>`}</div>`;
   if (key) $(`#sbody [data-k="${key[0]}"][data-s="${key[1]}"]`)?.focus();
 }
 $('#sbody').addEventListener('click', e => {
   const b = e.target.closest('[data-k]'), g = e.target.closest('button[data-g]');
-  if (b){ const [k, x, y] = b.dataset.k.split('-'), d = +b.dataset.s; change(() => { const p = S.p[WHO], add = (v, m = 999) => Math.max(0, Math.min(m, v + d));
-    if (k === 'cd'){ const old = p.cd[x][y]; p.cd[x][y] = add(old, 99); if (S.auto) p.l -= p.cd[x][y] - old; } else if (k === 'tx') p.tx[x] = add(p.tx[x], 99); else p[k] = add(p[k], k === 'po' ? 99 : 999); }); }
+  if (b) change(() => bump(WHO, b.dataset.k, +b.dataset.s));
   if (g) change(() => { const k = g.dataset.g; if (k === 'a') S.a = WHO; else S[k] = S[k] === WHO ? -1 : WHO; });
 });
 $('#sbody').addEventListener('change', e => { if (e.target.dataset.g === 'pt') change(() => { S.p[WHO].pt = e.target.checked ? 1 : 0; if (!S.p[WHO].pt){ S.p[WHO].tx[1] = 0; for (const o of S.p) o.cd[WHO][1] = 0; } }); });
-$('#pname').addEventListener('input', () => { S.p[WHO].n = $('#pname').value.trim().slice(0, 14) || 'Player ' + (WHO + 1); save(); paint(); });
+$('#pname').addEventListener('input', () => { S.p[WHO].n = $('#pname').value.trim().slice(0, 14) || (ME ? (WHO ? 'Opponent ' + WHO : 'You') : 'Player ' + (WHO + 1)); save(); paint(); });
 $('#pname').addEventListener('focus', () => $('#pname').select());
 $('#pname').addEventListener('keydown', e => { if (e.key === 'Enter') $('#sheet').close(); });
 $('#done').onclick = () => $('#sheet').close();
@@ -348,8 +415,8 @@ $('#sheet').addEventListener('click', e => { if (e.target === $('#sheet')) $('#s
 
 $('#phases').innerHTML = PH.map((p, i) => `<button data-p="${i}"><i>${i + 1}</i> ${p[0]}</button>`).join('');
 $('#phases').onclick = e => { const b = e.target.closest('button'); if (b) change(() => { S.ph = +b.dataset.p; }); };
-$('#next').onclick = () => { change(() => { const n = S.p.length; let k = S.a, i = 0; do { k = (k + 1) % n; if (k === S.f) S.t++; } while (++i < n && why(S.p[k])); S.a = k; S.ph = 0; S.sc = 0; }); };
-$('#undo').onclick = () => { if (!past.length) return; S = JSON.parse(past.pop()); save(); build(); paint(); };
+$('#next').onclick = () => { if (ME) return change(() => { S.t++; S.ph = 0; S.sc = 0; }); change(() => { const n = S.p.length; let k = S.a, i = 0; do { k = (k + 1) % n; if (k === S.f) S.t++; } while (++i < n && why(S.p[k])); S.a = k; S.ph = 0; S.sc = 0; }); };
+$('#undo').onclick = () => { if (!past.length) return; S = JSON.parse(past.pop()); save(); build(); paint(); meSetup(); };
 $('#day').onclick = () => change(() => { S.d = S.d === 1 ? 2 : 1; });
 $$('[data-storm]').forEach(b => b.onclick = () => change(() => { S.sc = Math.max(0, S.sc + +b.dataset.storm); }));
 const rnd = n => { const a = new Uint32Array(1), m = Math.floor(2 ** 32 / n) * n; do crypto.getRandomValues(a); while (a[0] >= m); return a[0] % n; };
@@ -358,14 +425,34 @@ $$('[data-roll]').forEach(b => b.onclick = () => { const r = b.dataset.roll; let
   else if (r === 'player'){ const i = rnd(S.p.length); if (S.t === 1) change(() => { S.a = S.f = i; }); t = S.p[i].n + (S.t === 1 ? ' starts' : ' was picked'); }
   else t = `D${r}: ${rnd(+r) + 1}`;
   $('#roll').textContent = t; });
-$('#count').innerHTML = [1, 2, 3, 4, 5, 6].map(n => `<option>${n}</option>`).join('');
-$('#count').onchange = e => { const n = +e.target.value; change(() => { S.p = Array.from({length: n}, (_, i) => { const p = S.p[i] || newP(i, n, S.st); p.cd = Array.from({length: n}, (_, j) => p.cd[j] || [0, 0]); return p; }); for (const k of ['a', 'f']) if (S[k] >= n) S[k] = 0; for (const k of ['mo', 'it']) if (S[k] >= n) S[k] = -1; }); };
+const counts = () => { $('#countl').textContent = ME ? 'Opponents' : 'Players'; $('#count').innerHTML = (ME ? [2, 3, 4, 5, 6] : [1, 2, 3, 4, 5, 6]).map(n => `<option value="${n}">${ME ? n - 1 : n}</option>`).join(''); $('#count').value = S.p.length; };
+$('#count').onchange = e => { const n = +e.target.value; change(() => { S.p = Array.from({length: n}, (_, i) => { const p = S.p[i] || (ME ? meName(newP(i, n, S.st), i) : newP(i, n, S.st)); p.cd = Array.from({length: n}, (_, j) => p.cd[j] || [0, 0]); return p; }); for (const k of ['a', 'f']) if (S[k] >= n) S[k] = 0; for (const k of ['mo', 'it']) if (S[k] >= n) S[k] = -1; }); meSetup(); };
 $('#start').onchange = e => { const v = +e.target.value; change(() => { const old = S.st; S.st = v; const untouched = S.t === 1 && S.p.every(p => p.l === old); if (untouched) for (const p of S.p) p.l = v; }); };
 $('#auto').onchange = e => change(() => { S.auto = e.target.checked ? 1 : 0; });
 $('#flip').onchange = e => change(() => { S.flip = e.target.checked ? 1 : 0; });
+/* Just me setup: opponents' names and partners, names for the two spare counters, which counters show on the board */
+function meSetup(){
+  const el = $('#meset'); el.hidden = !ME; if (!ME){ el.innerHTML = ''; return; }
+  el.innerHTML = `<h3>Opponents</h3>${S.p.slice(1).map((o, i) => `<div class="opp"><input type="text" data-on="${i + 1}" value="${esc(o.n)}" maxlength="14" aria-label="Opponent ${i + 1} name" autocomplete="off"><label><input type="checkbox" data-op="${i + 1}" ${o.pt ? 'checked' : ''}>Partners</label></div>`).join('')}
+    <h3>On the board</h3><div class="shows">${SHOW.map(([k]) => `<label class="chk"><input type="checkbox" data-show="${k}" ${S.sh.includes(k) ? 'checked' : ''}>${esc(cname(k))}</label>`).join('')}</div>
+    <h3>Your own counters</h3>${[0, 1].map(i => `<div class="opp"><input type="text" data-cn="${i}" value="${esc(S.c[i][0])}" placeholder="Counter ${i + 1}, like +1/+1 on commander" maxlength="14" aria-label="Name of counter ${i + 1}" autocomplete="off"></div>`).join('')}`;
+}
+$('#meset').addEventListener('input', e => { const t = e.target, v = t.value.trim().slice(0, 14);
+  if (t.dataset.on){ S.p[+t.dataset.on].n = v || 'Opponent ' + t.dataset.on; save(); paint(); }
+  if (t.dataset.cn){ S.c[+t.dataset.cn][0] = v; save(); paint(); $$('#meset [data-show]').forEach(c => c.parentNode.lastChild.textContent = cname(c.dataset.show)); } });
+$('#meset').addEventListener('change', e => { const t = e.target;
+  if (t.dataset.op) change(() => { const j = +t.dataset.op; S.p[j].pt = t.checked ? 1 : 0; if (!t.checked) S.p[0].cd[j][1] = 0; });
+  if (t.dataset.show) change(() => { const k = t.dataset.show; S.sh = t.checked ? [...S.sh, k] : S.sh.filter(x => x !== k); }); });
+function setMode(me){
+  if (me === ME) return; save(); ME = me; setC(CM, me ? 'me' : ''); CK = ME ? 'decklib_me' : 'decklib_tracker';
+  S = load(); past = loadUndo(); $('#track').classList.toggle('me', ME); $('#ctrs').hidden = !ME; counts(); build(); paint(); meSetup(); save(); howto();
+}
+const howto = () => $('#howto').textContent = ME ? 'Tap − or + for 1. Hold the life total for 10. Counters you raise from 0 stay on the board. Tap More for the rest.' : 'Tap − or + for 1. Hold for 10. Tap a name for commander damage, poison, tax and more.';
+$$('[data-mode]').forEach(b => b.onclick = () => { setMode(b.dataset.mode === 'me'); window.scrollTo({top: 0, behavior: 'smooth'}); });
+$('#track').classList.toggle('me', ME); $('#ctrs').hidden = !ME; counts(); meSetup(); howto();
 const ask = on => { $('#reset').hidden = on; $('#reset2').hidden = $('#reset3').hidden = !on; };
 $('#reset').onclick = () => { ask(true); $('#reset2').focus(); }; $('#reset3').onclick = () => ask(false);
-$('#reset2').onclick = () => { ask(false); change(() => { const old = S, n = old.p.length; S = fresh(n, old.st); S.auto = old.auto; S.flip = old.flip; S.p.forEach((p, i) => { p.n = old.p[i].n; p.pt = old.p[i].pt; }); }); $('#roll').textContent = ''; window.scrollTo({top: 0}); };
+$('#reset2').onclick = () => { ask(false); change(() => { const old = S, n = old.p.length; S = fresh(n, old.st); S.auto = old.auto; S.flip = old.flip; S.p.forEach((p, i) => { p.n = old.p[i].n; p.pt = old.p[i].pt; }); S.c = old.c.map(c => [c[0], 0]); S.sh = old.sh; }); $('#roll').textContent = ''; window.scrollTo({top: 0}); };
 
 let lock = null;
 if (!('wakeLock' in navigator)) $('#wakel').hidden = true;
@@ -408,6 +495,7 @@ function tab(){
   for (const k in PAGES) $('#' + k).hidden = k !== t;
   APP.nav(PAGES[t][0]); document.title = PAGES[t][1] + ' · Deck Library'; setC(CT, t);
   const hit = more && document.getElementById(t === 'rules' ? 'r-' + more : t === 'build' ? more : '');
+  if (t === 'track' && (more === 'me' || more === 'table')) setMode(more === 'me');
   if (t === 'words' && more){ $('#q').value = more; kf = 'all'; words(); }
   if (hit){ hit.open = true; hit.scrollIntoView({block: 'start'}); } else window.scrollTo({top: 0});
 }

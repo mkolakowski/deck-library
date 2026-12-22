@@ -376,8 +376,9 @@ const IC = {find: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>', 
   build: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', decks: '<rect x="4" y="7" width="11" height="14" rx="2"/><path d="M9 3h9a2 2 0 0 1 2 2v12"/>', binders: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18M12 8h4M12 12h4"/>', print: '<path d="M7 9V4h10v5M7 17H4v-8h16v8h-3M7 14h10v6H7z"/>'};
 /* The tracker's cookie is written by cheatsheet.html; see pack() there. */
 function gameLine(){
-  try { const m = document.cookie.split('; ').find(c => c.startsWith('decklib_tracker=')); const a = JSON.parse(decodeURIComponent(m.slice(16)));
-    const l = a[12].map(p => +p[1]); return a[2] > 1 || l.some(v => v !== a[1]) ? `Turn ${+a[2]} · ${l.join(' / ')}` : 'Damage, poison, tax'; } catch(e){ return 'Damage, poison, tax'; }
+  const get = k => { const m = document.cookie.split('; ').find(c => c.startsWith(k + '=')); return m ? m.slice(k.length + 1) : ''; }, me = get('decklib_mode') === 'me';
+  try { const a = JSON.parse(decodeURIComponent(get(me ? 'decklib_me' : 'decklib_tracker'))), l = a[12].map(p => +p[1]), moved = a[2] > 1 || l.some(v => v !== a[1]);
+    return me ? (moved ? `You: ${l[0]} · turn ${+a[2]}` : 'Just you: life and counters') : moved ? `Turn ${+a[2]} · ${l.join(' / ')}` : 'Damage, poison, tax'; } catch(e){ return me ? 'Just you: life and counters' : 'Damage, poison, tax'; }
 }
 const door = (href, icon, title, text, main) => `<a class="door${main ? ' main' : ''}" href="${href}">${ic(IC[icon])}<b>${title}</b><span>${esc(text)}</span></a>`;
 const faceImg = d => { const f = d.face && SCRY[key(d.face.set, d.face.num)]; return f ? safeImg(f.img) : ''; };

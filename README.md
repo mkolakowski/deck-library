@@ -7,8 +7,10 @@ A pocket reference for Magic: The Gathering, plus the decks built for a self-hos
 
 - **Home:** one search across rules, keywords, Game Changers, decks and every card in them, with card lookup on Scryfall
   (text, legality, rulings, and which of the decks run it).
-- **[Life](https://mkolakowski.github.io/deck-library/cheatsheet.html#track):** life for 1 to 6 players, commander damage, poison,
-  tax, energy, experience, rad, monarch, initiative, turn and phase, storm, day/night, dice and undo. It saves in a cookie on the device.
+- **[Life](https://mkolakowski.github.io/deck-library/cheatsheet.html#track):** two modes. **Whole table** tracks life for 1 to 6 players, commander damage, poison,
+  tax, energy, experience, rad, monarch, initiative, turn and phase, storm, day/night, dice and undo. **[Just me](https://mkolakowski.github.io/deck-library/cheatsheet.html#track/me)** is for your own phone:
+  your life, commander damage from each opponent, and your counters (poison, tax, energy, experience, rad, speed, the Ring and two of
+  your own) right on the screen. Each saves in a cookie on the device.
 - **[Rules](https://mkolakowski.github.io/deck-library/cheatsheet.html#rules):** turn order, timing, the stack, combat, formats and Commander rules,
   with deck building (brackets, Game Changers) and two printable sheets:
   [Commander cheat sheet](cheatsheets/commander-cheat-sheet.pdf) and [rarer keywords](cheatsheets/keyword-cheat-sheet.pdf).
