@@ -261,8 +261,8 @@ const int = (v, d, lo, hi) => Number.isFinite(+v) && v !== null && v !== '' ? Ma
 let ME = getC(CM) === 'me', CK = ME ? 'decklib_me' : 'decklib_tracker';
 const newP = (i, n, life) => ({n: 'Player ' + (i + 1), l: life, po: 0, pt: 0, tx: [0, 0], en: 0, ex: 0, ra: 0, cd: Array.from({length: n}, () => [0, 0])});
 const fresh = (n = 4, life = 40) => ({st: life, t: 1, a: 0, f: 0, mo: -1, it: -1, d: 0, sc: 0, ph: 0, auto: 1, flip: 0, sp: 0, rg: 0, c: [['', 0], ['', 0]], sh: SHOWN.slice(), p: Array.from({length: n}, (_, i) => newP(i, n, life))});
-/* Just me shows every counter type except the two you name yourself, which join once named or raised. */
-const SHOWN = ['po', 'tx', 'en', 'ex', 'ra', 'sp', 'rg'];
+/* Just me shows every counter type by default, the two you name yourself included: with 3 opponents that is 4 rows of 3. */
+const SHOWN = ['po', 'tx', 'en', 'ex', 'ra', 'sp', 'rg', 'c0', 'c1'];
 /* In Just me, player 0 is you and the rest are your opponents, kept for commander damage and their names */
 const meName = (p, i) => { if (/^(Player \d|$)/.test(p.n)) p.n = i ? 'Opponent ' + i : 'You'; return p; };
 const freshMe = (n = 4, life = 40) => { const s = fresh(n, life); s.p.forEach(meName); return s; };
@@ -282,7 +282,9 @@ function unpack(a){
     p.cd = p.cd.map((_, j) => [int(q[8]?.[j * 2], 0, 0, 99), int(q[8]?.[j * 2 + 1], 0, 0, 99)]); return p; });
   const x = Array.isArray(a[13]) ? a[13] : [];
   s.sp = int(x[0], 0, 0, 4); s.rg = int(x[1], 0, 0, 99); s.c = [[x[2], x[3]], [x[4], x[5]]].map(([n, v]) => [String(n ?? '').slice(0, 14), int(v, 0, -99, 999)]);
-  if (typeof x[6] === 'string') s.sh = x[6] === 'po tx' ? SHOWN.slice() : x[6].split(' ').filter(k => SHOW.some(v => v[0] === k)); /* 'po tx' was the old default */
+  if (typeof x[6] === 'string') s.sh = x[6].split(' ').filter(k => SHOW.some(v => v[0] === k));
+  /* earlier defaults ('po tx', then all but the named two) move up to the current one */
+  const was = [...s.sh].sort().join(' '); if (was === 'po tx' || was === 'en ex po ra rg sp tx') s.sh = SHOWN.slice();
   return s;
 }
 function load(){ const f = ME ? freshMe : fresh; try { const s = unpack(JSON.parse(decodeURIComponent(getC(CK)))); if (s && ME) s.p.forEach(meName); return s || f(); } catch(e){ return f(); } }
