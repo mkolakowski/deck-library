@@ -97,6 +97,9 @@ card data and images live from the Scryfall API, so there is no build step and n
 - The tracker saves in cookies, by Matthew's choice (not localStorage): `decklib_tracker` holds the whole game as a packed
   JSON array (`pack()` / `unpack()`; `gameLine()` in `index.html` reads it too), `decklib_cheat_tab` the last section. Keep it
   under 4 KB, and raise the version number in both functions if the shape changes; an unreadable cookie falls back to a new game.
+  `decklib_undo` (also by Matthew's choice, over session or local storage) keeps undo across reloads: `[1, sig, steps]`, the newest packed
+  steps that fit under 3.9 KB (about 10 with 4 players, 6 with 6), and `sig()` of the game they lead to. It is read only when that
+  matches the game in `decklib_tracker`; in memory undo still goes back 60 steps.
 - `KW` rows are `[name, group, meaning, label, common]`, sorted by name. Groups: C counters, P paying, G graveyard, A combat,
   T tokens and cards, S status and timing. `RULES` entries are described at the top of that array. Everything is a short
   paraphrase of the official rules, never copied text.

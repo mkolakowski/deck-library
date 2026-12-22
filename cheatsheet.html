@@ -241,11 +241,33 @@ function unpack(a){
   return s;
 }
 function load(){ try { return unpack(JSON.parse(decodeURIComponent(getC(CK)))) || fresh(); } catch(e){ return fresh(); } }
+/* Undo history: up to 60 steps in memory; the newest that fit go in a second cookie (CU) so a reload keeps them.
+   It holds [1, signature of the game they lead to, packed steps oldest first] and is used only when the signature matches. */
+const CU = 'decklib_undo', UNDO_MAX = 3900;
+const sig = s => { let h = 2166136261; for (const c of JSON.stringify(pack(s))) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0).toString(36); };
+function keepUndo(){
+  const steps = [], head = encodeURIComponent(JSON.stringify([1, sig(S), []])).length;
+  let size = head;
+  for (let i = past.length - 1; i >= 0; i--){
+    const a = pack(JSON.parse(past[i])), n = encodeURIComponent(JSON.stringify(a)).length + 3;
+    if (size + n > UNDO_MAX) break; steps.unshift(a); size += n;
+  }
+  let v = encodeURIComponent(JSON.stringify([1, sig(S), steps]));
+  while (v.length > UNDO_MAX && steps.length){ steps.shift(); v = encodeURIComponent(JSON.stringify([1, sig(S), steps])); }
+  setC(CU, steps.length ? v : '');
+}
+function loadUndo(){
+  try {
+    const a = JSON.parse(decodeURIComponent(getC(CU)));
+    if (!Array.isArray(a) || a[0] !== 1 || a[1] !== sig(S) || !Array.isArray(a[2])) return [];
+    return a[2].map(unpack).filter(Boolean).map(x => JSON.stringify(x)).slice(-60);
+  } catch(e){ return []; }
+}
 function save(){
-  const v = encodeURIComponent(JSON.stringify(pack(S))); setC(CK, v);
+  const v = encodeURIComponent(JSON.stringify(pack(S))); setC(CK, v); keepUndo();
   $('#saved').textContent = getC(CK) === v ? 'Saved in a cookie on this device. It survives a reload or closing the browser.' : 'Cookies are blocked here, so the tracker will reset when you leave the page.';
 }
-let S = load(); const past = [];
+let S = load(); const past = loadUndo();
 function change(fn){ past.push(JSON.stringify(S)); if (past.length > 60) past.shift(); fn(); save(); paint(); }
 
 /* ---- tracker ---- */
