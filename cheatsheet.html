@@ -109,12 +109,15 @@ details.panel>div{padding:0 0 16px;display:flex;flex-direction:column;gap:10px}
 .fld select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--brass);flex:none}
 
-dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:100%;max-width:560px;border-radius:18px 18px 0 0;margin:auto auto 0;max-height:88dvh;overflow:auto;box-shadow:0 -10px 40px rgba(0,0,0,.4)}
+/* The player sheet rises from the bottom but stops below the nav, so it never sits under the status icons in the top corner.
+   Done is at the bottom, under the thumb. */
+dialog{border:0;padding:0 var(--sr) 0 var(--sl);background:var(--card);color:var(--ink);width:100%;max-width:560px;border-radius:18px 18px 0 0;margin:auto auto 0;max-height:calc(100dvh - var(--nt) - var(--st) - 8px);overflow:auto;overscroll-behavior:contain;box-shadow:0 -10px 40px rgba(0,0,0,.4)}
 dialog::backdrop{background:rgba(6,12,9,.6)}
-@media(min-width:760px){dialog{margin:auto;border-radius:18px}}
-.dh{position:sticky;top:0;background:var(--card);display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);z-index:1}
-.dh input{flex:1;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-weight:600}
-.db{padding:6px 16px calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:760px){dialog{margin:auto;border-radius:18px;max-height:min(88dvh,calc(100dvh - 2 * (var(--nt) + var(--st))))}}
+.dh{position:sticky;top:0;background:var(--card);padding:12px 16px 10px;border-bottom:1px solid var(--line);z-index:1}
+.df{position:sticky;bottom:0;background:var(--card);padding:10px 16px calc(10px + var(--sb));border-top:1px solid var(--line);z-index:1}.df .act{width:100%;min-height:48px;font-size:17px}
+.dh input{width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-weight:600}
+.db{padding:6px 16px 16px}
 .db h3{font-size:20px;margin:16px 0 4px}
 .step{display:grid;grid-template-columns:minmax(0,1fr) 46px 52px 46px;align-items:center;border-bottom:1px solid var(--line);min-height:52px}
 .step span{overflow-wrap:anywhere}.step small{display:block;color:var(--soft);font-size:13px}
@@ -237,7 +240,7 @@ footer{max-width:1000px;margin:0 auto;color:var(--soft);font-size:13px}
 </main>
 <footer>Unofficial fan page, not endorsed by Wizards of the Coast. Magic: The Gathering © Wizards of the Coast. Keyword text is a short summary; the card and the official rules win. The tracker saves in a cookie on this device only.</footer>
 
-<dialog id="sheet" aria-label="Player details"><div class="dh"><input id="pname" maxlength="14" aria-label="Player name" autocomplete="off"><button class="act main" id="done">Done</button></div><div class="db" id="sbody"></div></dialog>
+<dialog id="sheet" aria-label="Player details"><div class="dh"><input id="pname" maxlength="14" aria-label="Player name" autocomplete="off"></div><div class="db" id="sbody"></div><div class="df"><button class="act main" id="done">Done</button></div></dialog>
 
 <script src="ref.js"></script>
 <script src="app.js"></script>
@@ -394,7 +397,7 @@ $('#ctrs').addEventListener('click', e => { const b = e.target.closest('[data-c]
 $('#ctrs').addEventListener('contextmenu', e => e.preventDefault());
 
 let WHO = 0;
-function openSheet(i){ WHO = i; $('#pname').value = S.p[i].n; sheet(); $('#sheet').showModal(); $('#done').focus(); $('#sheet').scrollTop = 0; }
+function openSheet(i){ WHO = i; $('#pname').value = S.p[i].n; sheet(); $('#sheet').showModal(); $('#done').focus({preventScroll: true}); $('#sheet').scrollTop = 0; }
 const step = (k, label, v, note, hot) => `<div class="step${hot ? ' hot' : ''}"><span>${esc(label)}${note ? `<small>${esc(note)}</small>` : ''}</span><button data-k="${k}" data-s="-1" aria-label="${esc(label)}: one less">−</button><b>${v}</b><button data-k="${k}" data-s="1" aria-label="${esc(label)}: one more">+</button></div>`;
 function sheet(){
   const p = S.p[WHO], act = document.activeElement?.dataset, key = act?.k && [act.k, act.s];
