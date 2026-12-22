@@ -1,4 +1,4 @@
-/* Shared by every page: turns on offline use, says when a new version is ready, and marks the current nav link. */
+/* Shared by every page: turns on offline use, loads new versions quietly, and marks the current nav link. */
 "use strict";
 const APP = {
   standalone: matchMedia('(display-mode: standalone)').matches || navigator.standalone === true,
@@ -16,7 +16,13 @@ const APP = {
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); APP.prompt = e; dispatchEvent(new Event('app-installable')); });
 addEventListener('appinstalled', () => { APP.prompt = null; dispatchEvent(new Event('app-installable')); });
 if ('serviceWorker' in navigator && location.protocol !== 'file:'){
-  navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'updated') APP.message('A new version is ready.', 'Reload', () => location.reload()); });
+  /* A new version is saved but this page is the old one: swap quietly when the app is put away or brought back,
+     never while it's being looked at. The tracker keeps its game in cookies, so a reload loses nothing. */
+  let waiting = false;
+  const swap = () => { if (waiting) location.reload(); };
+  navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'updated'){ waiting = true; if (document.hidden) swap(); } });
+  document.addEventListener('visibilitychange', swap);
+  addEventListener('pageshow', e => { if (e.persisted) swap(); });
   addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   if (APP.standalone) navigator.storage?.persist?.().catch(() => {});
 }

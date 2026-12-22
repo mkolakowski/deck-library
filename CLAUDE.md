@@ -8,7 +8,7 @@ card data and images live from the Scryfall API, so there is no build step and n
 
 - `index.html`: home (search and card lookup), the deck list and the deck pages.
 - `cheatsheet.html`: life counter, rules, keywords, deck building, print. `binders.html`: binder plans.
-- `app.css`: shared fonts, navigation, safe areas. `app.js`: service worker, update notice, current nav link.
+- `app.css`: shared fonts, navigation, safe areas. `app.js`: service worker, quiet updates, current nav link.
 - `ref.js`: the reference data (`KW`, `RULES`, `MIX`, `BR`, `GC`), read by both the home search and `cheatsheet.html`.
 - `sw.js`, `manifest.webmanifest`, `icons/`, `fonts/`: the installable app (see "App and small screens").
 - `decks/manifest.json`: one entry per deck, in the order they were added.
@@ -114,9 +114,10 @@ card data and images live from the Scryfall API, so there is no build step and n
   When the top safe area is tall (over 20px: the Duo's status bar keeps only time and Wi-Fi in the top-right corner), the nav moves up
   into it (`--stt` 0), keeps 120px clear on the right (`--rs`) and is `--nh` tall to clear the status icons; `--nt` is worked out so
   `calc(var(--nt) + var(--st))` still marks where the nav ends. Use `--st`, `--sr`, `--sb`, `--sl` for safe areas, each side on its own: the Duo's left and right differ.
-- `sw.js` needs no version bump. Pages and scripts load from the cache, refresh in the background, and offer a reload if their
-  content changed (compared byte for byte: GitHub Pages gives every file a new ETag on every publish, so ETags alone would
-  show the notice after a deck-only publish); decks and binder plans are network first. Add any new page, script, style or font to `FILES` in `sw.js`.
+- `sw.js` needs no version bump. Pages and scripts load from the cache and refresh in the background. When a file's content
+  changed (compared byte for byte: GitHub Pages gives every file a new ETag on every publish, so ETags alone would also fire
+  after a deck-only publish), `app.js` reloads the page by itself the next time it's hidden or shown again. There is no banner.
+  Decks and binder plans are network first. Add any new page, script, style or font to `FILES` in `sw.js`.
 - The `<header class="shell">` markup is the same in all three pages. Change it in all three.
 
 ## Things to keep
